@@ -5,9 +5,9 @@ Plataforma web modular para estudo de **Inglês (EN)**, **Chinês Mandarim (ZH)*
 ## Recursos
 
 - **Dashboard (`#/`)**: sequência diária (streak), XP total, meta diária, atalho para continuar estudando e cards de progresso dos 4 idiomas.
-- **Trilha até a Fluência (`#/en/roadmap`)**: guia visual por etapas (**A1 → A2 → B1 → B2–C1**) mostrando o progresso real nos **12 módulos por idioma** e um checklist persistente do que fazer **após concluir todos os módulos** para ganhar confiança real.
+- **Trilha até a Fluência (`#/en/roadmap`)**: guia visual por etapas (**A1 → A2 → B1 → B2–C1**) mostrando o progresso real nos **14 módulos por idioma** e um checklist persistente do que fazer **após concluir todos os módulos** para ganhar confiança real.
 - **Conversação Gratuita por Voz (`#/en/conversation`)**: simulador de roleplay 100% gratuito usando a **Web Speech Recognition API** e **Web Speech Synthesis API** nativas do navegador (microfone, feedback de semelhança, áudio normal/devagar e fallback por texto).
-- **Módulos por idioma (`#/en`, `#/zh`, `#/ko`, `#/fr`)**: 12 módulos organizados e paginados por idioma (**48 módulos** e **288 expressões nos módulos + 582 extras (870 cards para Flashcards e Quiz) com exemplos**).
+- **Módulos por idioma (`#/en`, `#/zh`, `#/ko`, `#/fr`)**: 14 módulos organizados e paginados por idioma (**56 módulos** e **288 expressões nos módulos + 582 extras (870 cards para Flashcards e Quiz) com exemplos**).
 - **Módulo dedicado (`#/en/m/1/lesson`)**: sub-abas para **Lição**, **Diálogo**, **Gramática & Cultura** e **Prática rápida** (mini-quiz).
 - **Biblioteca de Diálogos (`#/en/dialogues`)**: **168 diálogos nos módulos/biblioteca + 4.800 conversações na aba Conversar (10 cenários x 120 práticas por idioma)** (120 na biblioteca + 40 nos módulos, totalizando **659 falas**), com filtros combinados por nível, tema e situação, além de paginação.
 - **Dicionário Ao Vivo (`#/en/dictionary`)**: consulta em tempo real com definições, fonética IPA, sinônimos, exemplos e **pronúncia garantida** (áudio MP3 da API quando disponível ou síntese Web Speech API em modo normal/lento).
@@ -17,7 +17,8 @@ Plataforma web modular para estudo de **Inglês (EN)**, **Chinês Mandarim (ZH)*
   - **Tema Escuro como padrão**: interface já abre em modo escuro com alternância claro/escuro salva localmente.
 - **Web App Instalável (PWA)**: `manifest.json`, ícones PNG (`192x192` e `512x512`) e `sw.js` para instalar no celular ou desktop.
   - **Ler mais devagar**: botão dedicado de leitura lenta (`0.55x` / `0.7x`) em lições, diálogos, flashcards, lupa e dicionário.
-- **Laboratório (`#/en/lab`)**: 4 tons + lousa de caligrafia Hanzi (ZH), montador de sílabas Hangul + lousa (KO) e fonética/verbos (EN/FR).
+- **Laboratório Ampliado (`#/en/lab`)**: **3.873 itens** distribuídos em `lab_en.json` (868), `lab_zh.json` (847), `lab_ko.json` (1.431 — incluindo 399 sílabas Hangul e 1.000+ com batchim) e `lab_fr.json` (727), com busca, filtros por categoria, paginação, áudio normal/lento e lupa.
+- **Laboratório Clássico (`#/en/lab`)**: 4 tons + lousa de caligrafia Hanzi (ZH), montador de sílabas Hangul + lousa (KO) e fonética/verbos (EN/FR).
 - **Flashcards SRS (`#/en/flashcards`)**: repetição espaçada com atalhos (`Espaço` vira, `A` ouve normal, `S` ouve lento).
 - **Quiz Arena (`#/en/quiz`)**: Múltipla Escolha, Desafio de Escuta e Montar Frases.
 - **Configurações (`#/settings`)**: velocidade de voz (`0.5x` a `1.2x`), tema escuro, escala de fonte, SFX, meta diária e exportação/importação de backup JSON.

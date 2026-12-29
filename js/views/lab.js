@@ -1,7 +1,7 @@
 import { LANG_META, getLabExtra } from '../state.js';
 import { icon, escapeHtml, renderBreadcrumb } from '../ui.js';
 
-export const labFilterState = { group: 'Todos', page: 1 };
+export const labFilterState = { group: 'Todos', query: '', page: 1 };
 export const labState = {
   zhSelectedHanzi: 0,
   koConsonantIdx: 0,
@@ -272,8 +272,13 @@ function renderLabExtraSection(langId, meta) {
   if (!all.length) return '';
   const groups = ['Todos', ...Array.from(new Set(all.map(x => x.group)))];
   if (!groups.includes(labFilterState.group)) labFilterState.group = 'Todos';
-  const filtered = labFilterState.group === 'Todos' ? all : all.filter(x => x.group === labFilterState.group);
-  const perPage = 24;
+  const q = (labFilterState.query || '').trim().toLowerCase();
+  const filtered = all.filter(x => {
+    if (labFilterState.group !== 'Todos' && x.group !== labFilterState.group) return false;
+    if (!q) return true;
+    return (x.text || '').toLowerCase().includes(q) || (x.roman || '').toLowerCase().includes(q) || (x.pt || '').toLowerCase().includes(q) || (x.group || '').toLowerCase().includes(q);
+  });
+  const perPage = 36;
   const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
   labFilterState.page = Math.min(totalPages, Math.max(1, labFilterState.page || 1));
   const slice = filtered.slice((labFilterState.page - 1) * perPage, labFilterState.page * perPage);
@@ -284,14 +289,20 @@ function renderLabExtraSection(langId, meta) {
         <div>
           <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
             ${icon('science', `ms-md ${meta.textAccent}`)}
-            <span>Banco Prático Ampliado (${all.length} itens)</span>
+            <span>Banco Completo de Escrita & Fonética (${filtered.length} de ${all.length} itens)</span>
           </h2>
           <p class="text-xs text-slate-500 mt-0.5">Ouça normal, devagar ou abra na Lupa para inspecionar cada caractere ou sílaba.</p>
         </div>
         <span class="text-xs font-bold text-slate-500">Página ${labFilterState.page}/${totalPages}</span>
       </div>
 
-      <div class="flex flex-wrap gap-1.5">
+      <div class="relative">
+        <span class="ms ms-sm text-slate-400 absolute left-3 top-1/2 -translate-y-1/2">search</span>
+        <input id="lab-search" type="text" value="${escapeHtml(labFilterState.query || '')}"
+          placeholder="Buscar alfabeto, fonética, radical, prefixo, sufixo ou tradução..."
+          class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </div>
+      <div class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto pr-1">
         ${groups.map(g => `
           <button type="button" data-lab-group="${escapeHtml(g)}"
             class="px-3 py-1.5 rounded-full text-xs font-bold transition ${

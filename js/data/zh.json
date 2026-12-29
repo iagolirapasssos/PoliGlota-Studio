@@ -1208,6 +1208,166 @@
           "没毛病 funciona como 'tudo certo / concordo 100%'."
         ]
       }
+    },
+    {
+      "num": 13,
+      "title": "Escrita Formal, E-mails e Mensagens",
+      "level": "C1 · Escrita Formal",
+      "desc": "Escreva e-mails respeitosos, comunicados e relatórios em chinês mandarim com estrutura profissional.",
+      "items": [
+        {
+          "id": "zh-73",
+          "native": "您好！写信是为了询问...",
+          "roman": "Nín hǎo! Xiěxìn shì wèile xúnwèn...",
+          "pt": "Olá! Escrevo para perguntar sobre...",
+          "tip": "Use 您 (nín) em comunicações formais.",
+          "example": "您好！写信是为了询问课程安排。",
+          "examplePt": "Olá! Escrevo para saber a agenda do curso."
+        },
+        {
+          "id": "zh-74",
+          "native": "请查收附件。",
+          "roman": "Qǐng cháshōu fùjiàn.",
+          "pt": "Por favor, confira o anexo.",
+          "tip": "Frase essencial para envio de arquivos por e-mail.",
+          "example": "报告已更新，请查收附件。",
+          "examplePt": "O relatório foi atualizado, confira o anexo."
+        },
+        {
+          "id": "zh-75",
+          "native": "烦请确认一下。",
+          "roman": "Fánqǐng quèrèn yíxià.",
+          "pt": "Por gentileza, confirme.",
+          "tip": "烦请 torna o pedido muito polido na escrita.",
+          "example": "收到后烦请确认一下时间。",
+          "examplePt": "Ao receber, por gentileza confirme o horário."
+        },
+        {
+          "id": "zh-76",
+          "native": "期待您的回复。",
+          "roman": "Qīdài nín de huífù.",
+          "pt": "Aguardo sua resposta.",
+          "tip": "Fechamento padrão de e-mails formais.",
+          "example": "感谢支持，期待您的回复。",
+          "examplePt": "Obrigado pelo apoio, aguardo sua resposta."
+        },
+        {
+          "id": "zh-77",
+          "native": "顺颂商祺！",
+          "roman": "Shùn sòng shāngqí!",
+          "pt": "Atenciosamente (em negócios).",
+          "tip": "Despedida formal muito usada em correspondência comercial.",
+          "example": "此致，顺颂商祺！",
+          "examplePt": "Com os melhores cumprimentos!"
+        },
+        {
+          "id": "zh-78",
+          "native": "关于这个问题...",
+          "roman": "Guānyú zhège wèntí...",
+          "pt": "Em relação a este assunto...",
+          "tip": "关于 introduz claramente o tema do parágrafo.",
+          "example": "关于这个问题，我有两点建议。",
+          "examplePt": "Sobre este assunto, tenho duas sugestões."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "老师",
+          "native": "写正式邮件要用“您”而不是“你”。",
+          "roman": "Xiě zhèngshì yóujiàn yào yòng nín ér bú shì nǐ.",
+          "pt": "Em e-mails formais, use 'nín' em vez de 'nǐ'."
+        },
+        {
+          "speaker": "学生",
+          "native": "明白了！结尾可以写“期待您的回复”。",
+          "roman": "Míngbái le! Jiéwěi kěyǐ xiě qīdài nín de huífù.",
+          "pt": "Entendi! No final posso escrever 'aguardo sua resposta'."
+        }
+      ],
+      "grammar": {
+        "title": "Etiqueta da Escrita Formal em Chinês",
+        "points": [
+          "Prefira 您 (senhor/senhora), 附件 (anexo) e 查收 (verificar recebimento).",
+          "Use 第一 / 第二 / 最后 para organizar pontos em relatórios."
+        ]
+      }
+    },
+    {
+      "num": 14,
+      "title": "Redação Avançada e Coesão (Hanzi)",
+      "level": "C1–C2 · Redação",
+      "desc": "Escreva textos argumentativos coesos com conectores escritos (书面语) e estrutura clara.",
+      "items": [
+        {
+          "id": "zh-79",
+          "native": "此外，数据表明...",
+          "roman": "Cǐwài, shùjù biǎomíng...",
+          "pt": "Além disso, os dados mostram...",
+          "tip": "此外 (cǐwài) é a versão escrita formal de 还有.",
+          "example": "此外，每天练习能提高阅读速度。",
+          "examplePt": "Além disso, praticar todo dia melhora a leitura."
+        },
+        {
+          "id": "zh-80",
+          "native": "然而，问题依然存在。",
+          "roman": "Rán'ér, wèntí yīrán cúnzài.",
+          "pt": "No entanto, o problema ainda existe.",
+          "tip": "然而 é usado em textos formais no lugar de 但是.",
+          "example": "方法很好，然而需要坚持。",
+          "examplePt": "O método é ótimo, no entanto exige constância."
+        },
+        {
+          "id": "zh-81",
+          "native": "因此，我们需要调整计划。",
+          "roman": "Yīncǐ, wǒmen xūyào tiáozhěng jìhuà.",
+          "pt": "Portanto, precisamos ajustar o plano.",
+          "tip": "因此 conecta causa e consequência na escrita.",
+          "example": "时间有限，因此我们要突出重点。",
+          "examplePt": "O tempo é curto, portanto devemos focar no essencial."
+        },
+        {
+          "id": "zh-82",
+          "native": "尽管面临困难...",
+          "roman": "Jǐnguǎn miànlín kùnnán...",
+          "pt": "Apesar de enfrentar dificuldades...",
+          "tip": "Estrutura escrita: 尽管..., 仍然...",
+          "example": "尽管任务很重，我们仍然按时完成。",
+          "examplePt": "Apesar da tarefa pesada, concluímos no prazo."
+        },
+        {
+          "id": "zh-83",
+          "native": "例如，从日常对话开始。",
+          "roman": "Lìrú, cóng rìcháng duìhuà kāishǐ.",
+          "pt": "Por exemplo, começar por diálogos diários.",
+          "tip": "例如 é a forma formal de 比如.",
+          "example": "例如，每天写五句中文日记。",
+          "examplePt": "Por exemplo, escrever 5 frases por dia no diário."
+        },
+        {
+          "id": "zh-84",
+          "native": "综上所述...",
+          "roman": "Zōngshàng suǒshù...",
+          "pt": "Em resumo / Diante do exposto...",
+          "tip": "Expressão clássica para concluir redações.",
+          "example": "综上所述，持续练习是关键。",
+          "examplePt": "Em resumo, a prática contínua é a chave."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "编辑",
+          "native": "写作时多用“此外”、“然而”和“因此”，文章会更专业。",
+          "roman": "Xiězuò shí duō yòng cǐwài, rán'ér hé yīncǐ, wénzhāng huì gèng zhuānyè.",
+          "pt": "Ao escrever, use mais 'além disso', 'no entanto' e 'portanto' para soar mais profissional."
+        }
+      ],
+      "grammar": {
+        "title": "Fala vs. Escrita (口语 vs. 书面语)",
+        "points": [
+          "但是 -> 然而 | 所以 -> 因此 | 比如 -> 例如 | 还有 -> 此外",
+          "Use 综上所述 para fechar conclusões com elegância."
+        ]
+      }
     }
   ],
   "dialogues": [

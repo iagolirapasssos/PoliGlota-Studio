@@ -1,4 +1,4 @@
-const CACHE_NAME = 'poliglota-studio-v4';
+const CACHE_NAME = 'poliglota-studio-v5';
 const SHELL_ASSETS = [
   './',
   './index.html',

@@ -1223,6 +1223,191 @@
           "Pedir repetição natural: 'Hang on, say that again?' ou 'Wait, what was that?'"
         ]
       }
+    },
+    {
+      "num": 13,
+      "title": "Escrita Profissional, E-mails e Relatórios",
+      "level": "C1 · Escrita Formal",
+      "desc": "Escreva e-mails claros, propostas objetivas e relatórios profissionais com vocabulário preciso em inglês.",
+      "items": [
+        {
+          "id": "en-73",
+          "native": "I am writing to inquire about...",
+          "roman": "ai ém rai-tin tu in-kuai-ãr a-baut",
+          "pt": "Escrevo para perguntar/informar sobre...",
+          "tip": "Abertura clássica para e-mails formais.",
+          "example": "I am writing to inquire about the open position.",
+          "examplePt": "Escrevo para obter informações sobre a vaga aberta."
+        },
+        {
+          "id": "en-74",
+          "native": "Please find the document attached.",
+          "roman": "pliz faind dha dó-kiu-mãnt a-tétcht",
+          "pt": "Segue o documento em anexo.",
+          "tip": "Padrão internacional de e-mail corporativo.",
+          "example": "Please find the updated report attached.",
+          "examplePt": "Segue o relatório atualizado em anexo."
+        },
+        {
+          "id": "en-75",
+          "native": "Could you please clarify this point?",
+          "roman": "kud iu pliz klé-ri-fai dhis point?",
+          "pt": "Poderia esclarecer este ponto, por favor?",
+          "tip": "Forma diplomática de pedir detalhes sem soar ríspido.",
+          "example": "Could you please clarify the delivery date?",
+          "examplePt": "Poderia esclarecer a data de entrega?"
+        },
+        {
+          "id": "en-76",
+          "native": "I look forward to your reply.",
+          "roman": "ai luk fór-uard tu iur ri-plai",
+          "pt": "Aguardo o seu retorno.",
+          "tip": "Fechamento elegante e profissional.",
+          "example": "Thank you for your time. I look forward to your reply.",
+          "examplePt": "Obrigado pelo tempo. Aguardo o seu retorno."
+        },
+        {
+          "id": "en-77",
+          "native": "Best regards,",
+          "roman": "bést ri-gardz",
+          "pt": "Atenciosamente,",
+          "tip": "Mais natural que 'Yours faithfully' no dia a dia.",
+          "example": "Best regards, Alex.",
+          "examplePt": "Atenciosamente, Alex."
+        },
+        {
+          "id": "en-78",
+          "native": "In light of recent updates...",
+          "roman": "in lait óv ri-sãnt âp-deits",
+          "pt": "Diante das atualizações recentes...",
+          "tip": "Ótimo início de parágrafo em relatórios.",
+          "example": "In light of recent updates, we adjusted the timeline.",
+          "examplePt": "Diante das atualizações recentes, ajustamos o cronograma."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Editor",
+          "native": "How should I open a formal email to a new partner?",
+          "roman": "",
+          "pt": "Como devo abrir um e-mail formal para um novo parceiro?"
+        },
+        {
+          "speaker": "Mentor",
+          "native": "Use 'I am writing to inquire about...' and state your goal in the first two lines.",
+          "roman": "",
+          "pt": "Use 'I am writing to inquire about...' e diga seu objetivo nas duas primeiras linhas."
+        },
+        {
+          "speaker": "Editor",
+          "native": "And how do I close politely?",
+          "roman": "",
+          "pt": "E como encerro com educação?"
+        },
+        {
+          "speaker": "Mentor",
+          "native": "Finish with 'I look forward to your reply.' followed by 'Best regards,'.",
+          "roman": "",
+          "pt": "Termine com 'I look forward to your reply.' seguido de 'Best regards,'."
+        }
+      ],
+      "grammar": {
+        "title": "Estrutura de E-mail Formal",
+        "points": [
+          "Assunto claro + Saudação (Dear Name,) + Objetivo na frase 1.",
+          "Evite contrações (gonna/wanna/don't) em textos formais.",
+          "Use voz ativa e parágrafos curtos (2–3 linhas cada)."
+        ]
+      }
+    },
+    {
+      "num": 14,
+      "title": "Redação Avançada, Argumentação e Coesão",
+      "level": "C1–C2 · Redação",
+      "desc": "Construa parágrafos coesos, apresente argumentos com evidências e domine conectores de alto nível.",
+      "items": [
+        {
+          "id": "en-79",
+          "native": "Furthermore, evidence suggests that...",
+          "roman": "fãr-dhãr-mór, é-vi-dãns sâ-djésts dhét",
+          "pt": "Além disso, as evidências sugerem que...",
+          "tip": "Ideal para adicionar um segundo argumento forte.",
+          "example": "Furthermore, evidence suggests that daily reading boosts fluency.",
+          "examplePt": "Além disso, as evidências sugerem que ler diariamente aumenta a fluência."
+        },
+        {
+          "id": "en-80",
+          "native": "Nevertheless, challenges remain.",
+          "roman": "né-vãr-dha-lés, tché-lãn-djez ri-mein",
+          "pt": "No entanto, os desafios permanecem.",
+          "tip": "Marca contraste sofisticado em ensaios.",
+          "example": "The plan is solid; nevertheless, challenges remain.",
+          "examplePt": "O plano é sólido; no entanto, os desafios permanecem."
+        },
+        {
+          "id": "en-81",
+          "native": "Consequently, productivity increased.",
+          "roman": "kón-se-kuent-li, prôu-dâk-ti-vi-ti in-krist",
+          "pt": "Consequentemente, a produtividade aumentou.",
+          "tip": "Conecta causa e efeito de modo claro.",
+          "example": "We simplified the process. Consequently, productivity increased.",
+          "examplePt": "Simplificamos o processo. Consequentemente, a produtividade aumentou."
+        },
+        {
+          "id": "en-82",
+          "native": "Despite these limitations...",
+          "roman": "dis-pait dhiz li-mi-tei-xãnz",
+          "pt": "Apesar dessas limitações...",
+          "tip": "'Despite' é seguido de substantivo (sem 'of').",
+          "example": "Despite these limitations, the results are promising.",
+          "examplePt": "Apesar dessas limitações, os resultados são promissores."
+        },
+        {
+          "id": "en-83",
+          "native": "For instance, consider this case.",
+          "roman": "fór ins-tãns, kãn-si-dãr dhis keis",
+          "pt": "Por exemplo, considere este caso.",
+          "tip": "Mais formal que 'like' em textos escritos.",
+          "example": "For instance, many learners practice shadowing every morning.",
+          "examplePt": "Por exemplo, muitos estudantes praticam shadowing toda manhã."
+        },
+        {
+          "id": "en-84",
+          "native": "In conclusion, consistency wins.",
+          "roman": "in kãn-klu-jãn, kãn-sis-tãn-si uinz",
+          "pt": "Em conclusão, a constância vence.",
+          "tip": "Síntese final objetiva e memorável.",
+          "example": "In conclusion, consistency wins over intensity.",
+          "examplePt": "Em conclusão, a constância vence a intensidade."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Professor",
+          "native": "What makes an essay feel truly fluent?",
+          "roman": "",
+          "pt": "O que faz uma redação parecer realmente fluente?"
+        },
+        {
+          "speaker": "Student",
+          "native": "Clear transitions like 'furthermore', 'nevertheless', and 'consequently'.",
+          "roman": "",
+          "pt": "Transições claras como 'furthermore', 'nevertheless' e 'consequently'."
+        },
+        {
+          "speaker": "Professor",
+          "native": "Exactly! Always support each claim with a concrete example.",
+          "roman": "",
+          "pt": "Exatamente! Sempre apoie cada afirmação com um exemplo concreto."
+        }
+      ],
+      "grammar": {
+        "title": "Fórmula do Parágrafo Argumentativo (PEEL)",
+        "points": [
+          "Point (Ideia central) -> Evidence (Exemplo/dado) -> Explanation (Análise) -> Link (Conexão).",
+          "Varie os conectores para não repetir 'and', 'but' e 'so'."
+        ]
+      }
     }
   ],
   "dialogues": [

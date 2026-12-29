@@ -201,6 +201,17 @@ export async function loadExtras() {
   }
 }
 
+export async function loadLabBank(langId) {
+  if (labExtraCache[langId] && labExtraCache[langId].length > 250) return labExtraCache[langId];
+  try {
+    const res = await fetch(`js/data/lab_${langId}.json`);
+    if (res.ok) labExtraCache[langId] = await res.json();
+  } catch {
+    // Fallback to already cached labExtra
+  }
+  return labExtraCache[langId] || [];
+}
+
 export function getLabExtra(langId) {
   return labExtraCache[langId] || [];
 }

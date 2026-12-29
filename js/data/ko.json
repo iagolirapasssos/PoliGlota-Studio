@@ -1208,6 +1208,160 @@
           "Para versão polida de tudo acima, adicione -요 (ex.: 인정해요, 괜찮아요)."
         ]
       }
+    },
+    {
+      "num": 13,
+      "title": "Escrita Formal, E-mails e Relatórios",
+      "level": "C1 · Escrita Formal",
+      "desc": "Domine e-mails profissionais, polidez corporativa e escrita clara em Hangul.",
+      "items": [
+        {
+          "id": "ko-73",
+          "native": "안녕하세요, 문의드립니다.",
+          "roman": "Annyeonghaseyo, munuideurimnida.",
+          "pt": "Olá, entro em contato para uma consulta.",
+          "tip": "Abertura padrão em e-mails e solicitações.",
+          "example": "일정 관련하여 문의드립니다.",
+          "examplePt": "Entro em contato a respeito do cronograma."
+        },
+        {
+          "id": "ko-74",
+          "native": "첨부 파일 확인 부탁드립니다.",
+          "roman": "Cheombu pail hwagin butakdeurimnida.",
+          "pt": "Por favor, confira o arquivo em anexo.",
+          "tip": "첨부 = anexo.",
+          "example": "자료 보내드리오니 첨부 파일 확인 부탁드립니다.",
+          "examplePt": "Envio o material; favor conferir o anexo."
+        },
+        {
+          "id": "ko-75",
+          "native": "검토 후 회신 부탁드립니다.",
+          "roman": "Geomto hu hoesin butakdeurimnida.",
+          "pt": "Após revisar, aguardo retorno.",
+          "tip": "회신 = resposta formal por escrito.",
+          "example": "확인하시고 검토 후 회신 부탁드립니다.",
+          "examplePt": "Após verificar e revisar, favor retornar."
+        },
+        {
+          "id": "ko-76",
+          "native": "감사합니다. 드림.",
+          "roman": "Gamsahamnida. Deurim.",
+          "pt": "Obrigado. Atenciosamente.",
+          "tip": "드림 no final significa 'enviado respeitosamente por'.",
+          "example": "감사합니다. 이지수 드림.",
+          "examplePt": "Obrigado. Atenciosamente, Jisu Lee."
+        },
+        {
+          "id": "ko-77",
+          "native": "관련 내용을 공유드립니다.",
+          "roman": "Gwallyeon naeyongeul gongyudeurimnida.",
+          "pt": "Compartilho as informações relacionadas.",
+          "tip": "공유드리다 é mais polido que 공유하다.",
+          "example": "회의 관련 내용을 공유드립니다.",
+          "examplePt": "Compartilho o conteúdo referente à reunião."
+        },
+        {
+          "id": "ko-78",
+          "native": "양해 부탁드립니다.",
+          "roman": "Yanghae butakdeurimnida.",
+          "pt": "Peço a sua compreensão.",
+          "tip": "Essencial para avisos de atraso ou mudança.",
+          "example": "불편을 드려 죄송하며 양해 부탁드립니다.",
+          "examplePt": "Pedimos desculpas pelo transtorno e sua compreensão."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "멘토",
+          "native": "이메일에서는 -습니다/-ㅂ니다 체를 일관되게 쓰세요.",
+          "roman": "Imeireseoneun -seumnida/-mnida che-reul ilgwandoege sseuseyo.",
+          "pt": "Em e-mails, mantenha o estilo formal -습니다/-ㅂ니다 com consistência."
+        }
+      ],
+      "grammar": {
+        "title": "Polidez na Escrita Corporativa",
+        "points": [
+          "Prefira 드리다 (oferecer/dar humildemente): 문의드립니다, 공유드립니다.",
+          "Finalize com 이름 + 드림 (ou 올림)."
+        ]
+      }
+    },
+    {
+      "num": 14,
+      "title": "Redação Avançada e Coesão (Hangul)",
+      "level": "C1–C2 · Redação",
+      "desc": "Escreva ensaios no estilo escrito (-다/-ㄴ다) com conectores lógicos avançados.",
+      "items": [
+        {
+          "id": "ko-79",
+          "native": "또한, 중요한 점이 있다.",
+          "roman": "Ttohan, jungyohan jeomi itda.",
+          "pt": "Além disso, há um ponto importante.",
+          "tip": "Estilo escrito formal termina em -다 / -ㄴ다.",
+          "example": "또한, 매일 읽는 습관이 중요하다.",
+          "examplePt": "Além disso, o hábito diário de leitura é importante."
+        },
+        {
+          "id": "ko-80",
+          "native": "그러나 한계도 존재한다.",
+          "roman": "Geureona hangyedo jonjaehanda.",
+          "pt": "Contudo, também existem limitações.",
+          "tip": "그러나 = versão escrita de 하지만.",
+          "example": "효과는 크지만, 그러나 시간이 필요하다.",
+          "examplePt": "O efeito é grande, contudo requer tempo."
+        },
+        {
+          "id": "ko-81",
+          "native": "따라서 계획이 필요하다.",
+          "roman": "Ttaraseo gyehoegi piryohada.",
+          "pt": "Portanto, um plano é necessário.",
+          "tip": "따라서 = versão escrita formal de 그래서.",
+          "example": "따라서 단계별로 공부해야 한다.",
+          "examplePt": "Portanto, deve-se estudar por etapas."
+        },
+        {
+          "id": "ko-82",
+          "native": "불구하고 계속했다.",
+          "roman": "Bulguhago gyesokhaetda.",
+          "pt": "Apesar disso, continuou.",
+          "tip": "-(으)ㅁ에도 불구하고 = apesar de.",
+          "example": "어려움에도 불구하고 끝까지 해냈다.",
+          "examplePt": "Apesar das dificuldades, concluiu até o fim."
+        },
+        {
+          "id": "ko-83",
+          "native": "예를 들어, 매일 10분씩.",
+          "roman": "Yereul deureo, maeil 10bunssik.",
+          "pt": "Por exemplo, 10 minutos por dia.",
+          "tip": "Conector clássico para exemplificar.",
+          "example": "예를 들어, 짧은 문장을 써 본다.",
+          "examplePt": "Por exemplo, escreva frases curtas."
+        },
+        {
+          "id": "ko-84",
+          "native": "결론적으로 꾸준함이 답이다.",
+          "roman": "Gyeollonjeogeuro kkujunhami dabida.",
+          "pt": "Em conclusão, a constância é a resposta.",
+          "tip": "결론적으로 abre o último parágrafo.",
+          "example": "결론적으로 매일 실천하는 것이 중요하다.",
+          "examplePt": "Em conclusão, praticar diariamente é fundamental."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "교수",
+          "native": "에세이에는 '그러나', '따라서', '또한' 같은 접속사를 적절히 사용하세요.",
+          "roman": "Eseieneun geureona, ttaraseo, ttohan gateun jeopsoksareul jeokjeolhi sayonghaseyo.",
+          "pt": "Em ensaios, use adequadamente conectores como 'contudo', 'portanto' e 'além disso'."
+        }
+      ],
+      "grammar": {
+        "title": "Estilo Escrito (해라체: -다 / -ㄴ다)",
+        "points": [
+          "Artigos e redações usam terminações neutras: 있다, 한다, 중요하다.",
+          "Conectores formais: 또한 (além disso), 그러나 (contudo), 따라서 (portanto)."
+        ]
+      }
     }
   ],
   "dialogues": [

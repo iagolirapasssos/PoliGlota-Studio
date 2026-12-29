@@ -1215,6 +1215,167 @@
           "Use-os para ganhar fluidez e tempo natural entre ideias."
         ]
       }
+    },
+    {
+      "num": 13,
+      "title": "Écriture Professionnelle et E-mails",
+      "level": "C1 · Écriture Formelle",
+      "desc": "Rédigez des e-mails professionnels clairs, des demandes polies et des comptes rendus en français.",
+      "items": [
+        {
+          "id": "fr-73",
+          "native": "Je vous écris au sujet de...",
+          "roman": "jê vu-zê-kri ô sü-jê dê",
+          "pt": "Escrevo-lhe a respeito de...",
+          "tip": "Abertura clássica para e-mails formais.",
+          "example": "Je vous écris au sujet de votre proposition.",
+          "examplePt": "Escrevo a respeito da sua proposta."
+        },
+        {
+          "id": "fr-74",
+          "native": "Veuillez trouver ci-joint le document.",
+          "roman": "vê-iê tru-vê si-juã lê do-kü-mã",
+          "pt": "Segue em anexo o documento.",
+          "tip": "Fórmula padrão no ambiente profissional francês.",
+          "example": "Veuillez trouver ci-joint le rapport mis à jour.",
+          "examplePt": "Segue em anexo o relatório atualizado."
+        },
+        {
+          "id": "fr-75",
+          "native": "Pourriez-vous préciser ce point ?",
+          "roman": "pu-riê-vu prê-si-zê sê puã?",
+          "pt": "Poderia precisar/esclarecer este ponto?",
+          "tip": "Conditionnel torna a solicitação educada.",
+          "example": "Pourriez-vous préciser la date limite ?",
+          "examplePt": "Poderia esclarecer o prazo final?"
+        },
+        {
+          "id": "fr-76",
+          "native": "Dans l'attente de votre retour,",
+          "roman": "dã la-tã-tê dê vó-trê rê-tur",
+          "pt": "Aguardando o seu retorno,",
+          "tip": "Precede diretamente a despedida formal.",
+          "example": "Dans l'attente de votre retour, merci d'avance.",
+          "examplePt": "Aguardando seu retorno, obrigado desde já."
+        },
+        {
+          "id": "fr-77",
+          "native": "Cordialement,",
+          "roman": "kor-di-al-mã",
+          "pt": "Atenciosamente,",
+          "tip": "Despedida profissional moderna e mais usada.",
+          "example": "Cordialement, Pedro.",
+          "examplePt": "Atenciosamente, Pedro."
+        },
+        {
+          "id": "fr-78",
+          "native": "Je reste à votre disposition.",
+          "roman": "jê rés-tá vó-trê dis-pô-zi-sion",
+          "pt": "Fico à disposição.",
+          "tip": "Excelente fechamento cordial.",
+          "example": "Je reste à votre disposition pour toute question.",
+          "examplePt": "Fico à disposição para qualquer dúvida."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Formateur",
+          "native": "En français formel, évitez les contractions comme 't'es' ou 'y a pas'.",
+          "roman": "",
+          "pt": "Em francês formal, evite contrações como 't'es' ou 'y a pas'."
+        },
+        {
+          "speaker": "Élève",
+          "native": "D'accord, je termine simplement par 'Cordialement,'.",
+          "roman": "",
+          "pt": "Certo, encerro simplesmente com 'Cordialement,'."
+        }
+      ],
+      "grammar": {
+        "title": "Structure d'un E-mail Formel",
+        "points": [
+          "Madame, Monsieur, + motivo direto + formule de politesse.",
+          "Use sempre 'vous' e o condicional ('pourriez-vous', 'je souhaiterais')."
+        ]
+      }
+    },
+    {
+      "num": 14,
+      "title": "Rédaction Avancée et Cohésion",
+      "level": "C1–C2 · Rédaction",
+      "desc": "Développez une argumentation structurée avec des connecteurs logiques de haut niveau.",
+      "items": [
+        {
+          "id": "fr-79",
+          "native": "En outre, les résultats confirment...",
+          "roman": "ã nu-trê, lê rê-zül-ta kon-firm",
+          "pt": "Além disso, os resultados confirmam...",
+          "tip": "Equivalente formal de 'de plus'.",
+          "example": "En outre, la lecture régulière enrichit le vocabulaire.",
+          "examplePt": "Além disso, a leitura regular enriquece o vocabulário."
+        },
+        {
+          "id": "fr-80",
+          "native": "Cependant, des défis subsistent.",
+          "roman": "sê-pã-dã, dê dê-fi süb-zist",
+          "pt": "No entanto, desafios permanecem.",
+          "tip": "Mais elegante que 'mais' em ensaios.",
+          "example": "Le projet avance ; cependant, des défis subsistent.",
+          "examplePt": "O projeto avança; no entanto, desafios permanecem."
+        },
+        {
+          "id": "fr-81",
+          "native": "Par conséquent, il faut adapter...",
+          "roman": "par kon-sê-kã, il fô a-dap-tê",
+          "pt": "Por conseguinte, é preciso adaptar...",
+          "tip": "Expressa conclusão lógica clara.",
+          "example": "Par conséquent, nous avons simplifié le processus.",
+          "examplePt": "Por conseguinte, simplificamos o processo."
+        },
+        {
+          "id": "fr-82",
+          "native": "Malgré ces obstacles...",
+          "roman": "mal-grê sê-zops-ta-klê",
+          "pt": "Apesar desses obstáculos...",
+          "tip": "'Malgré' nunca leva 'de' ou 'que'.",
+          "example": "Malgré ces obstacles, il a réussi.",
+          "examplePt": "Apesar desses obstáculos, ele conseguiu."
+        },
+        {
+          "id": "fr-83",
+          "native": "Par ailleurs, notons que...",
+          "roman": "par a-iêr, no-ton kê",
+          "pt": "Por outro lado, notemos que...",
+          "tip": "Excelente para adicionar uma nova perspectiva.",
+          "example": "Par ailleurs, la pratique orale renforce la mémoire.",
+          "examplePt": "Por outro lado, a prática oral reforça a memória."
+        },
+        {
+          "id": "fr-84",
+          "native": "En résumé, la régularité prime.",
+          "roman": "ã rê-zü-mê, la rê-gü-la-ri-tê prim",
+          "pt": "Em resumo, a regularidade vem primeiro.",
+          "tip": "Fechamento forte e conciso.",
+          "example": "En résumé, la régularité prime sur la quantité.",
+          "examplePt": "Em resumo, a regularidade supera a quantidade."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Professeur",
+          "native": "Un bon texte alterne 'cependant', 'en outre' et 'par conséquent'.",
+          "roman": "",
+          "pt": "Um bom texto alterna 'no entanto', 'além disso' e 'por conseguinte'."
+        }
+      ],
+      "grammar": {
+        "title": "Connecteurs Logiques (DALF C1)",
+        "points": [
+          "Adição: en outre, de plus, par ailleurs.",
+          "Contraste: cependant, toutefois, en revanche.",
+          "Conclusão: par conséquent, ainsi, en résumé."
+        ]
+      }
     }
   ],
   "dialogues": [

@@ -11,7 +11,8 @@ import {
   loadAllLanguagesData,
   loadLanguageData,
   getCachedData,
-  loadExtras
+  loadExtras,
+  loadLabBank
 } from './state.js';
 import { startRouter, navigate } from './router.js';
 import { speakText, speakSlow, speakDialogue, playAudioUrl, stopSpeech, playSfx } from './audio.js';
@@ -355,6 +356,19 @@ function renderCurrentView() {
     }
   } else if (route.view === 'lab') {
     appEl.innerHTML = renderLab(route.lang, data);
+    const labSearch = document.getElementById('lab-search');
+    if (labSearch) {
+      labSearch.addEventListener('input', (e) => {
+        labFilterState.query = e.target.value;
+        labFilterState.page = 1;
+        renderCurrentView();
+        const fresh = document.getElementById('lab-search');
+        if (fresh) {
+          fresh.focus();
+          fresh.setSelectionRange(fresh.value.length, fresh.value.length);
+        }
+      });
+    }
     if (route.lang === 'zh' || route.lang === 'ko') {
       requestAnimationFrame(initWritingCanvas);
     }
@@ -396,8 +410,14 @@ async function handleRoute(route) {
     if (route.view === 'conversation') {
       await loadConversationBank(route.lang);
     }
+    if (route.view === 'lab') {
+      await loadLabBank(route.lang);
+    }
     if (route.view === 'conversation') {
       await loadConversationBank(route.lang);
+    }
+    if (route.view === 'lab') {
+      await loadLabBank(route.lang);
     }
     if (route.view === 'unit') {
       const data = getCachedData(route.lang);
