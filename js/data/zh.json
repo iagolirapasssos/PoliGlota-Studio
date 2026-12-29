@@ -992,6 +992,222 @@
           "跟读 (gēndú) = shadowing, repetir logo após ouvir o áudio."
         ]
       }
+    },
+    {
+      "num": 11,
+      "title": "Fala Rápida, Contrações e Gírias Atuais",
+      "level": "B2 · Fala Real",
+      "desc": "Domine abreviações cotidianas, gírias do WeChat e formas curtas faladas na China moderna.",
+      "items": [
+        {
+          "id": "zh-61",
+          "native": "你今晚干嘛呀？",
+          "roman": "nǐ jīnwǎn gànmá ya?",
+          "pt": "O que você vai fazer hoje à noite?",
+          "tip": "干嘛 (gànmá) é a forma rápida e informal de 做什么.",
+          "example": "嘿，你今晚干嘛呀？一起吃饭吗？",
+          "examplePt": "Ei, o que vai fazer hoje à noite? Vamos jantar juntos?"
+        },
+        {
+          "id": "zh-62",
+          "native": "没啥，就那样吧。",
+          "roman": "méi shá, jiù nàyàng ba.",
+          "pt": "Nada demais, o de sempre.",
+          "tip": "啥 (shá) é a contração falada de 什么 (shénme).",
+          "example": "最近忙啥呢？— 没啥，就那样吧。",
+          "examplePt": "No que anda ocupado? — Nada demais, o de sempre."
+        },
+        {
+          "id": "zh-63",
+          "native": "搞定了！",
+          "roman": "gǎodìng le!",
+          "pt": "Resolvido! / Feito!",
+          "tip": "Super comum no trabalho e no dia a dia.",
+          "example": "别担心，这件事我已经搞定了！",
+          "examplePt": "Não se preocupe, já resolvi isso!"
+        },
+        {
+          "id": "zh-64",
+          "native": "咱俩一会儿见。",
+          "roman": "zán liǎ yìhuìr jiàn.",
+          "pt": "A gente se vê daqui a pouco.",
+          "tip": "咱 (zán) é contração de 我们 (nós incluídos); 俩 = 两个.",
+          "example": "行，咱俩一会儿在地铁口见。",
+          "examplePt": "Beleza, a gente se vê já já na saída do metrô."
+        },
+        {
+          "id": "zh-65",
+          "native": "太给力了！",
+          "roman": "tài gěilì le!",
+          "pt": "Mandou muito bem! / Demais!",
+          "tip": "Gíria moderna muito usada para elogiar algo incrível.",
+          "example": "你帮我这么多，太给力了！",
+          "examplePt": "Você me ajudou tanto, mandou muito bem!"
+        },
+        {
+          "id": "zh-66",
+          "native": "我先闪了，回头聊！",
+          "roman": "wǒ xiān shǎn le, huítóu liáo!",
+          "pt": "Vou indo nessa, falamos depois!",
+          "tip": "先闪了 = sair rapidinho; 回头聊 = conversar mais tarde.",
+          "example": "赶时间，我先闪了，回头聊！",
+          "examplePt": "Estou com pressa, vou indo nessa, falamos depois!"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "阿明 (Āmíng)",
+          "native": "喂，你今晚干嘛呀？",
+          "roman": "Wéi, nǐ jīnwǎn gànmá ya?",
+          "pt": "E aí, o que você vai fazer hoje à noite?"
+        },
+        {
+          "speaker": "小美 (Xiǎoměi)",
+          "native": "没啥，刚把工作搞定了。",
+          "roman": "Méi shá, gāng bǎ gōngzuò gǎodìng le.",
+          "pt": "Nada demais, acabei de resolver o trabalho."
+        },
+        {
+          "speaker": "阿明 (Āmíng)",
+          "native": "太给力了！咱俩去喝杯奶茶呗？",
+          "roman": "Tài gěilì le! Zán liǎ qù hē bēi nǎichá bei?",
+          "pt": "Demais! Vamos tomar um chá com leite?"
+        },
+        {
+          "speaker": "小美 (Xiǎoměi)",
+          "native": "行啊！你发定位给我。",
+          "roman": "Xíng a! Nǐ fā dìngwèi gěi wǒ.",
+          "pt": "Fechou! Me manda a localização."
+        },
+        {
+          "speaker": "阿明 (Āmíng)",
+          "native": "我先闪了去买单，一会儿见！",
+          "roman": "Wǒ xiān shǎn le qù mǎidān, yìhuìr jiàn!",
+          "pt": "Vou correr lá para pagar, te vejo já já!"
+        },
+        {
+          "speaker": "小美 (Xiǎoměi)",
+          "native": "好嘞，回头聊！",
+          "roman": "Hǎo lei, huítóu liáo!",
+          "pt": "Beleza, falamos depois!"
+        }
+      ],
+      "grammar": {
+        "title": "Contrações e Formas Curtas do Mandarim Falado",
+        "points": [
+          "什么 -> 啥 (shá) | 做什么 -> 干嘛 (gànmá) | 我们两个 -> 咱俩 (zán liǎ)",
+          "不用谢 -> 没事 / 不客气 | 好的 -> 行 / 好嘞",
+          "Partículas finais como 呀 (ya), 呗 (bei), 嘞 (lei) deixam o tom mais leve e natural."
+        ]
+      }
+    },
+    {
+      "num": 12,
+      "title": "Reações Rápidas e Conversa Espontânea",
+      "level": "C1 · Naturalidade",
+      "desc": "Reaja como nativo em conversas aceleradas, expresse concordância, surpresa e peça repetição com leveza.",
+      "items": [
+        {
+          "id": "zh-67",
+          "native": "不是吧，真的假的？",
+          "roman": "bú shì ba, zhēn de jiǎ de?",
+          "pt": "Não pode ser, sério mesmo?",
+          "tip": "Reação espontânea muito usada entre jovens.",
+          "example": "他辞职了？— 不是吧，真的假的？",
+          "examplePt": "Ele pediu demissão? — Não pode ser, sério?"
+        },
+        {
+          "id": "zh-68",
+          "native": "有道理，我也是。",
+          "roman": "yǒu dàolǐ, wǒ yě shì.",
+          "pt": "Faz sentido, eu também.",
+          "tip": "Concordância rápida e natural.",
+          "example": "早睡早起身体好。— 有道理，我也是。",
+          "examplePt": "Dormir e acordar cedo faz bem. — Faz sentido, eu também."
+        },
+        {
+          "id": "zh-69",
+          "native": "说白了就是太累了。",
+          "roman": "shuō bái le jiù shì tài lèi le.",
+          "pt": "Falando claro, é só cansaço mesmo.",
+          "tip": "说白了 = indo direto ao ponto / sinceramente.",
+          "example": "说白了，他就是不想加班。",
+          "examplePt": "Falando claro, ele só não quer fazer hora extra."
+        },
+        {
+          "id": "zh-70",
+          "native": "等一下，再说一遍？",
+          "roman": "děng yíxià, zài shuō yí biàn?",
+          "pt": "Espera, pode repetir?",
+          "tip": "Útil quando alguém fala rápido demais.",
+          "example": "这里太吵了，等一下，再说一遍？",
+          "examplePt": "Está barulhento aqui, espera, pode repetir?"
+        },
+        {
+          "id": "zh-71",
+          "native": "算了吧，下次再说。",
+          "roman": "suànle ba, xià cì zài shuō.",
+          "pt": "Deixa pra lá, falamos na próxima.",
+          "tip": "Forma tranquila de encerrar um assunto.",
+          "example": "今天下雨了，算了吧，下次再去。",
+          "examplePt": "Hoje choveu, deixa pra lá, vamos na próxima."
+        },
+        {
+          "id": "zh-72",
+          "native": "没毛病！",
+          "roman": "méi máobìng!",
+          "pt": "Perfeito! / Sem defeitos!",
+          "tip": "Gíria positiva para aprovar uma ideia.",
+          "example": "就按这个计划来，没毛病！",
+          "examplePt": "Vamos seguir esse plano, perfeito!"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "小周 (Xiǎo Zhōu)",
+          "native": "说白了，我昨天差点没赶上飞机。",
+          "roman": "Shuō bái le, wǒ zuótiān chàdiǎn méi gǎnshàng fēijī.",
+          "pt": "Falando claro, ontem quase perdi o avião."
+        },
+        {
+          "speaker": "安娜 (Ānnà)",
+          "native": "不是吧，真的假的？",
+          "roman": "Bú shì ba, zhēn de jiǎ de?",
+          "pt": "Não pode ser, sério mesmo?"
+        },
+        {
+          "speaker": "小周 (Xiǎo Zhōu)",
+          "native": "路上太堵了，我一路跑过去的。",
+          "roman": "Lùshang tài dǔ le, wǒ yílù pǎo guòqù de.",
+          "pt": "O trânsito estava travado, fui correndo o caminho todo."
+        },
+        {
+          "speaker": "安娜 (Ānnà)",
+          "native": "有道理，早点出门更稳妥。",
+          "roman": "Yǒu dàolǐ, zǎodiǎn chūmén gèng wěntuǒ.",
+          "pt": "Faz sentido, sair mais cedo é mais seguro."
+        },
+        {
+          "speaker": "小周 (Xiǎo Zhōu)",
+          "native": "对了，下次咱俩提前两小时出发。",
+          "roman": "Duìle, xià cì zán liǎ tíqián liǎng xiǎoshí chūfā.",
+          "pt": "Aliás, da próxima vez saímos duas horas antes."
+        },
+        {
+          "speaker": "安娜 (Ānnà)",
+          "native": "没毛病！就这么定。",
+          "roman": "Méi máobìng! Jiù zhème dìng.",
+          "pt": "Perfeito! Fica combinado assim."
+        }
+      ],
+      "grammar": {
+        "title": "Conectores Rápidos do Cotidiano",
+        "points": [
+          "说白了 = sinceramente / resumindo | 对了 = aliás | 算了 = deixa pra lá",
+          "不是吧 + 真的假的 = surpresa espontânea.",
+          "没毛病 funciona como 'tudo certo / concordo 100%'."
+        ]
+      }
     }
   ],
   "dialogues": [

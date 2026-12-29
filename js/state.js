@@ -1,4 +1,4 @@
-export const STORAGE_KEY = 'poliglota_studio_v3';
+export const STORAGE_KEY = 'poliglota_studio_v4';
 
 export const LANG_META = {
   en: {
@@ -71,7 +71,7 @@ export const LANG_ORDER = ['en', 'zh', 'ko', 'fr'];
 
 export const defaultState = {
   activeLang: 'en',
-  darkMode: false,
+  darkMode: true,
   wordScale: 1.25,     // 0.85 to 1.8
   xp: 0,
   dailyXp: 0,
@@ -94,6 +94,8 @@ export const defaultState = {
 
 let currentState = loadState();
 const dataCache = {};
+let labExtraCache = {};
+let flashExtraCache = {};
 
 export function applyPreferencesToDOM() {
   const html = document.documentElement;
@@ -108,7 +110,7 @@ export function applyPreferencesToDOM() {
 
 export function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('poliglota_studio_v2');
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('poliglota_studio_v3') || localStorage.getItem('poliglota_studio_v2');
     if (!raw) return structuredClone(defaultState);
     const parsed = JSON.parse(raw);
     const merged = { ...structuredClone(defaultState), ...parsed };
@@ -185,11 +187,35 @@ export function getCachedData(langId) {
   return dataCache[langId] || null;
 }
 
+
+export async function loadExtras() {
+  try {
+    const [labRes, flashRes] = await Promise.all([
+      fetch('js/data/lab_extra.json'),
+      fetch('js/data/flash_extra.json')
+    ]);
+    if (labRes.ok) labExtraCache = await labRes.json();
+    if (flashRes.ok) flashExtraCache = await flashRes.json();
+  } catch {
+    // Extras optional fallback
+  }
+}
+
+export function getLabExtra(langId) {
+  return labExtraCache[langId] || [];
+}
+
+export function getFlashExtra(langId) {
+  return flashExtraCache[langId] || [];
+}
+
 export function getAllItems(langData) {
   if (!langData || !langData.units) return [];
-  return langData.units.flatMap(u =>
+  const unitItems = langData.units.flatMap(u =>
     u.items.map(it => ({ ...it, unitId: u.num, unitTitle: u.title }))
   );
+  const extra = flashExtraCache[langData.id] || [];
+  return [...unitItems, ...extra];
 }
 
 export function getLangProgress(langId) {

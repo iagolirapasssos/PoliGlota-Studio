@@ -10,7 +10,8 @@ import {
   LANG_ORDER,
   loadAllLanguagesData,
   loadLanguageData,
-  getCachedData
+  getCachedData,
+  loadExtras
 } from './state.js';
 import { startRouter, navigate } from './router.js';
 import { speakText, speakSlow, speakDialogue, playAudioUrl, stopSpeech, playSfx } from './audio.js';
@@ -32,17 +33,18 @@ import { renderLanguage, setLanguagePage } from './views/language.js';
 import { renderUnit, resetUnitQuickQuiz, getUnitQuickQuizState } from './views/unit.js';
 import { renderDialogues, getDialoguesFilterState } from './views/dialogues.js';
 import { renderDictionary, dictViewState } from './views/dictionary.js';
-import { renderLab, labState, initWritingCanvas } from './views/lab.js';
+import { renderLab, labState, labFilterState, initWritingCanvas } from './views/lab.js';
 import { renderFlashcards, flashcardState, getFilteredFlashcards } from './views/flashcards.js';
 import { renderQuiz, quizState, createQuizSession } from './views/quiz.js';
 import { renderProgress } from './views/progress.js';
 import { renderSettings } from './views/settings.js';
 import { renderRoadmap } from './views/roadmap.js';
-import { renderConversation, convState, initConversationScenario, getActiveScenario, scoreReply } from './views/conversation.js';
+import { renderConversation, convState, initConversationScenario, getActiveScenario, getActiveConversation, loadConversationBank, getConversationBank, scoreReply } from './views/conversation.js';
 
 let currentRoute = { view: 'dashboard' };
 let activeDialogueLineIdx = -1;
 let activeSpeechRec = null;
+let deferredInstallPrompt = null;
 
 function adjustWordScale(delta) {
   const state = getState();
@@ -146,6 +148,7 @@ function renderHeader(route) {
           <button id="btn-header-scale-inc" type="button" class="px-2 py-1 rounded-md text-xs font-bold text-slate-700 hover:bg-white transition" aria-label="Aumentar fonte">A+</button>
         </div>
 
+        ${deferredInstallPrompt ? `<button id="btn-install-pwa" type="button" title="Instalar PoliGlota Studio" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">${icon('install_desktop', 'ms-sm')}<span class="hidden md:inline">Instalar</span></button>` : ''}
         <!-- Dark Mode Toggle -->
         <button id="btn-theme-header" type="button" title="${state.darkMode ? 'Modo claro' : 'Modo escuro'}"
           class="p-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition" aria-label="Alternar tema escuro">
@@ -185,15 +188,17 @@ function submitConversationReply(langId, text) {
   if (!clean) return;
   const active = getActiveScenario(langId);
   if (!active || convState.completed) return;
-  const step = active.steps[convState.stepIdx];
+  const activeConv = getActiveConversation(langId);
+  if (!activeConv) return;
+  const step = activeConv.steps[convState.stepIdx];
   const score = scoreReply(clean, step.hint, langId);
   convState.lastError = '';
   convState.messages.push({ role: 'user', text: clean, score });
   playSfx(score >= 60 ? 'correct' : 'click');
 
-  if (convState.stepIdx + 1 < active.steps.length) {
+  if (convState.stepIdx + 1 < activeConv.steps.length) {
     convState.stepIdx += 1;
-    const next = active.steps[convState.stepIdx];
+    const next = activeConv.steps[convState.stepIdx];
     convState.messages.push({ role: 'bot', text: next.bot, roman: next.roman || '', pt: next.pt });
     renderCurrentView();
     setTimeout(() => {
@@ -388,6 +393,12 @@ async function handleRoute(route) {
       document.getElementById('app').innerHTML = `<div class="p-10 text-center text-sm text-slate-500">Carregando ${LANG_META[route.lang].name}...</div>`;
       await loadLanguageData(route.lang);
     }
+    if (route.view === 'conversation') {
+      await loadConversationBank(route.lang);
+    }
+    if (route.view === 'conversation') {
+      await loadConversationBank(route.lang);
+    }
     if (route.view === 'unit') {
       const data = getCachedData(route.lang);
       const u = data?.units?.find(x => x.num === route.unitNum);
@@ -429,12 +440,59 @@ function bindGlobalEvents() {
     if (e.target.closest('#btn-conv-restart')) {
       stopSpeech();
       if (activeSpeechRec) { try { activeSpeechRec.stop(); } catch {} activeSpeechRec = null; }
-      initConversationScenario(langId, convState.scenarioId);
+      initConversationScenario(langId, convState.scenarioId, convState.convIdx);
       renderCurrentView();
       return;
     }
     if (e.target.closest('#btn-conv-mic')) {
       toggleConversationMic(langId);
+      return;
+    }
+
+    // PWA Install
+    if (e.target.closest('#btn-install-pwa') && deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.finally(() => {
+        deferredInstallPrompt = null;
+        renderHeader(currentRoute);
+      });
+      return;
+    }
+
+    // Lab Extra Group & Page
+    const labGrp = e.target.closest('[data-lab-group]');
+    if (labGrp) {
+      labFilterState.group = labGrp.dataset.labGroup;
+      labFilterState.page = 1;
+      renderCurrentView();
+      return;
+    }
+    const labPg = e.target.closest('[data-lab-page]');
+    if (labPg && !labPg.disabled) {
+      labFilterState.page = Number(labPg.dataset.labPage) || 1;
+      renderCurrentView();
+      return;
+    }
+
+    // Conversation Prev / Next / Random
+    if (e.target.closest('#btn-conv-prev')) {
+      stopSpeech();
+      initConversationScenario(langId, convState.scenarioId, convState.convIdx - 1);
+      renderCurrentView();
+      return;
+    }
+    if (e.target.closest('#btn-conv-next') || e.target.closest('#btn-conv-next-complete')) {
+      stopSpeech();
+      initConversationScenario(langId, convState.scenarioId, convState.convIdx + 1);
+      renderCurrentView();
+      return;
+    }
+    if (e.target.closest('#btn-conv-random') || e.target.closest('#btn-conv-random-complete')) {
+      stopSpeech();
+      const sc = getActiveScenario(langId);
+      const nextIdx = sc ? Math.floor(Math.random() * sc.conversations.length) : 0;
+      initConversationScenario(langId, convState.scenarioId, nextIdx);
+      renderCurrentView();
       return;
     }
 
@@ -945,12 +1003,24 @@ async function bootstrap() {
   bindGlobalEvents();
   document.getElementById('app').innerHTML = `<div class="p-10 text-center text-sm text-slate-500">Carregando PoliGlota Studio...</div>`;
   try {
-    await loadAllLanguagesData();
+    await Promise.all([loadAllLanguagesData(), loadExtras()]);
   } catch (err) {
     console.error(err);
     showToast('Erro ao carregar dados de idiomas. Execute com um servidor local HTTP.', 'error');
   }
   startRouter(handleRoute);
 }
+
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    renderHeader(currentRoute);
+  });
 
 bootstrap();

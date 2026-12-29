@@ -999,6 +999,222 @@
           "Use 'au début', 'puis', 'soudain' e 'pour faire court' para estruturar sua fala."
         ]
       }
+    },
+    {
+      "num": 11,
+      "title": "Contractions et Dialogues Rapides Actuels",
+      "level": "B2 · Langue Parlée",
+      "desc": "Comprenez les vraies contractions du français parlé quotidien, l'argot sympa et les messages rapides.",
+      "items": [
+        {
+          "id": "fr-61",
+          "native": "T'es dispo ce soir ?",
+          "roman": "tê dis-pô sê suar?",
+          "pt": "Você está livre hoje à noite?",
+          "tip": "'Tu es' vira 'T'es' na fala rápida; 'dispo' = disponible.",
+          "example": "Salut ! T'es dispo ce soir pour un café ?",
+          "examplePt": "Oi! Está livre hoje à noite para um café?"
+        },
+        {
+          "id": "fr-62",
+          "native": "Chuis un peu crevé, là.",
+          "roman": "xüi ã pê krê-vê, lá.",
+          "pt": "Estou meio acabado/cansado agora.",
+          "tip": "'Je suis' rápido soa 'Chuis'; 'crevé' = muito cansado.",
+          "example": "On sort ? — Chuis un peu crevé, là.",
+          "examplePt": "Vamos sair? — Estou meio cansado agora."
+        },
+        {
+          "id": "fr-63",
+          "native": "Tkt, j'm'en occupe !",
+          "roman": "tê-kê-tê, jê-mã-no-küp!",
+          "pt": "Relaxa, eu cuido disso!",
+          "tip": "'Tkt' = t'inquiète (não se preocupe) nos chats atuais.",
+          "example": "Tkt, j'm'en occupe tout de suite.",
+          "examplePt": "Relaxa, eu cuido disso agora mesmo."
+        },
+        {
+          "id": "fr-64",
+          "native": "Y a pas de souci !",
+          "roman": "ia pá dê su-si!",
+          "pt": "Sem problema nenhum!",
+          "tip": "'Il n'y a pas' vira 'Y a pas' no francês oral.",
+          "example": "Désolé du retard. — Y a pas de souci !",
+          "examplePt": "Desculpa o atraso. — Sem problema nenhum!"
+        },
+        {
+          "id": "fr-65",
+          "native": "C'est trop sympa de ta part.",
+          "roman": "sé trô sã-pa dê ta par.",
+          "pt": "Muito legal da sua parte.",
+          "tip": "'Sympa' = abreviação universal de sympathique.",
+          "example": "Merci pour le coup de main, c'est trop sympa !",
+          "examplePt": "Obrigado pela força, muito legal!"
+        },
+        {
+          "id": "fr-66",
+          "native": "J'dois filer, à toute !",
+          "roman": "jê-dua fi-lê, á tut!",
+          "pt": "Preciso ir, até já!",
+          "tip": "'À tout à l'heure' vira 'à toute' na despedida rápida.",
+          "example": "Le train arrive ! J'dois filer, à toute !",
+          "examplePt": "O trem chegou! Preciso ir, até já!"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Léo",
+          "native": "Salut ! T'es dispo ce soir ?",
+          "roman": "",
+          "pt": "Oi! Está livre hoje à noite?"
+        },
+        {
+          "speaker": "Inès",
+          "native": "Franchement chuis un peu crevée, pourquoi ?",
+          "roman": "",
+          "pt": "Sinceramente estou meio cansada, por quê?"
+        },
+        {
+          "speaker": "Léo",
+          "native": "On pensait prendre un verre rapide près du métro.",
+          "roman": "",
+          "pt": "Estávamos pensando em tomar algo rápido perto do metrô."
+        },
+        {
+          "speaker": "Inès",
+          "native": "Ah, ça a l'air sympa ! J'te confirme dans dix minutes.",
+          "roman": "",
+          "pt": "Ah, parece legal! Te confirmo em dez minutos."
+        },
+        {
+          "speaker": "Léo",
+          "native": "Tkt, y a pas de souci !",
+          "roman": "",
+          "pt": "Relaxa, sem problema nenhum!"
+        },
+        {
+          "speaker": "Inès",
+          "native": "J'dois filer là, à toute !",
+          "roman": "",
+          "pt": "Preciso ir agora, até já!"
+        }
+      ],
+      "grammar": {
+        "title": "Principales Contractions de l'Oral",
+        "points": [
+          "tu es -> t'es | je suis -> j'suis / chuis | je te -> j'te",
+          "il n'y a pas -> y a pas | disponible -> dispo | sympathique -> sympa",
+          "O 'ne' das negativas costuma cair na fala informal ('je sais pas' em vez de 'je ne sais pas')."
+        ]
+      }
+    },
+    {
+      "num": 12,
+      "title": "Réactions Spontanées et Aisance Rapide",
+      "level": "C1 · Naturel",
+      "desc": "Gardez le rythme d'une vraie conversation avec des réactions instantanées et des connecteurs naturels.",
+      "items": [
+        {
+          "id": "fr-67",
+          "native": "Sérieux ? Tu rigoles !",
+          "roman": "sê-riê? tü ri-gól!",
+          "pt": "Sério? Você está brincando!",
+          "tip": "Reação imediata para surpresa ou algo inacreditável.",
+          "example": "J'ai gagné deux billets ! — Sérieux ? Tu rigoles !",
+          "examplePt": "Ganhei dois ingressos! — Sério? Brincadeira!"
+        },
+        {
+          "id": "fr-68",
+          "native": "Carrément, je suis d'accord !",
+          "roman": "ka-rê-mã, jê xüi da-kór!",
+          "pt": "Com certeza, concordo!",
+          "tip": "'Carrément' é um reforçador muito comum no francês atual.",
+          "example": "On y va demain ? — Carrément !",
+          "examplePt": "Vamos amanhã? — Com certeza!"
+        },
+        {
+          "id": "fr-69",
+          "native": "Franchement, j'en sais rien.",
+          "roman": "frã-xê-mã, jã sê riẽ.",
+          "pt": "Sinceramente, não sei de nada.",
+          "tip": "Franchement = sinceramente (abre opiniões espontâneas).",
+          "example": "Il vient ou pas ? — Franchement, j'en sais rien.",
+          "examplePt": "Ele vem ou não? — Sinceramente, não faço ideia."
+        },
+        {
+          "id": "fr-70",
+          "native": "Attends, tu peux répéter ?",
+          "roman": "a-tã, tü pê rê-pê-tê?",
+          "pt": "Espera, pode repetir?",
+          "tip": "Pedido rápido e natural quando falam rápido.",
+          "example": "Y a du bruit ici. Attends, tu peux répéter ?",
+          "examplePt": "Está barulhento aqui. Espera, pode repetir?"
+        },
+        {
+          "id": "fr-71",
+          "native": "Pareil pour moi !",
+          "roman": "pa-réi pur mua!",
+          "pt": "Comigo também!",
+          "tip": "Equivalente rápido a 'Same here!'.",
+          "example": "J'adore les dimanches calmes. — Pareil pour moi !",
+          "examplePt": "Amo domingos calmos. — Comigo também!"
+        },
+        {
+          "id": "fr-72",
+          "native": "C'est logique, en fait.",
+          "roman": "sé lo-jik, ã fét.",
+          "pt": "Faz sentido, na verdade.",
+          "tip": "'En fait' é um dos conectores mais usados na França.",
+          "example": "Ah oui, c'est logique, en fait !",
+          "examplePt": "Ah sim, faz sentido, na verdade!"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Hugo",
+          "native": "Franchement, j'ai failli rater le bus ce matin.",
+          "roman": "",
+          "pt": "Sinceramente, quase perdi o ônibus hoje de manhã."
+        },
+        {
+          "speaker": "Clara",
+          "native": "Sérieux ? Tu rigoles ! Encore ?",
+          "roman": "",
+          "pt": "Sério? Brincadeira! De novo?"
+        },
+        {
+          "speaker": "Hugo",
+          "native": "Oui, mon réveil a pas sonné.",
+          "roman": "",
+          "pt": "Sim, meu despertador não tocou."
+        },
+        {
+          "speaker": "Clara",
+          "native": "Attends, tu peux répéter ? T'as oublié de le mettre ?",
+          "roman": "",
+          "pt": "Espera, repete? Você esqueceu de colocar?"
+        },
+        {
+          "speaker": "Hugo",
+          "native": "Carrément, c'est logique en fait : j'étais épuisé.",
+          "roman": "",
+          "pt": "Com certeza, faz sentido na verdade: eu estava exausto."
+        },
+        {
+          "speaker": "Clara",
+          "native": "Pareil pour moi cette semaine !",
+          "roman": "",
+          "pt": "Comigo também essa semana!"
+        }
+      ],
+      "grammar": {
+        "title": "Connecteurs de Conversation Naturelle",
+        "points": [
+          "en fait (na verdade) | du coup (então/por isso) | franchement (sinceramente)",
+          "bref (resumindo) | carrément (totalmente) | pareil (igualmente)",
+          "Use-os para ganhar fluidez e tempo natural entre ideias."
+        ]
+      }
     }
   ],
   "dialogues": [

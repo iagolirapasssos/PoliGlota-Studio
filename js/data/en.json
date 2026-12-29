@@ -1007,6 +1007,222 @@
           "Use marcadores como 'first', 'suddenly', 'in the end' e 'long story short' para dar ritmo."
         ]
       }
+    },
+    {
+      "num": 11,
+      "title": "Contrações e Diálogos Rápidos Atuais",
+      "level": "B2 · Fala Real",
+      "desc": "Entenda como nativos realmente falam rápido com contrações do dia a dia, reduções e mensagens atuais.",
+      "items": [
+        {
+          "id": "en-61",
+          "native": "What'cha gonna do tonight?",
+          "roman": "uó-tcha gâ-nã du tu-nait?",
+          "pt": "O que você vai fazer hoje à noite?",
+          "tip": "'What are you going to' vira 'what'cha gonna' na fala rápida.",
+          "example": "Hey, what'cha gonna do tonight? Wanna grab coffee?",
+          "examplePt": "Ei, o que você vai fazer hoje à noite? Quer tomar um café?"
+        },
+        {
+          "id": "en-62",
+          "native": "I dunno, kinda busy right now.",
+          "roman": "ai dâ-nou, kain-da bi-zi rait nau.",
+          "pt": "Não sei, meio ocupado agora.",
+          "tip": "'I don't know' -> 'dunno'; 'kind of' -> 'kinda'.",
+          "example": "Can you join later? — I dunno, kinda busy right now.",
+          "examplePt": "Consegue entrar depois? — Não sei, meio ocupado agora."
+        },
+        {
+          "id": "en-63",
+          "native": "Lemme know when you're free.",
+          "roman": "lé-mi nou uén iur fri.",
+          "pt": "Me avisa quando estiver livre.",
+          "tip": "'Let me' vira 'lemme' em conversas informais e chats.",
+          "example": "Lemme know when you're free, no rush!",
+          "examplePt": "Me avisa quando estiver livre, sem pressa!"
+        },
+        {
+          "id": "en-64",
+          "native": "I gotta run, talk later!",
+          "roman": "ai gó-ra rãn, tók lei-tãr!",
+          "pt": "Preciso correr, falamos depois!",
+          "tip": "'Have got to' vira 'gotta' no inglês falado americano.",
+          "example": "Oops, my bus is here. I gotta run, talk later!",
+          "examplePt": "Opa, meu ônibus chegou. Preciso correr, falamos depois!"
+        },
+        {
+          "id": "en-65",
+          "native": "BTW, I'll send it ASAP.",
+          "roman": "bai dha uei, ail send it ei-és-ei-pi.",
+          "pt": "A propósito, vou enviar o quanto antes.",
+          "tip": "Siglas muito comuns em mensagens e trabalho remoto.",
+          "example": "BTW, I finished the file and I'll send it ASAP.",
+          "examplePt": "A propósito, terminei o arquivo e vou enviar o quanto antes."
+        },
+        {
+          "id": "en-66",
+          "native": "Sounds good, count me in!",
+          "roman": "saundz gud, kaunt mi in!",
+          "pt": "Parece ótimo, pode contar comigo!",
+          "tip": "Resposta curta e animada para convites rápidos.",
+          "example": "Movie at 8? — Sounds good, count me in!",
+          "examplePt": "Filme às 20h? — Parece ótimo, pode contar comigo!"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Jake",
+          "native": "Yo, what'cha gonna do tonight?",
+          "roman": "",
+          "pt": "E aí, o que você vai fazer hoje à noite?"
+        },
+        {
+          "speaker": "Maya",
+          "native": "I dunno yet, kinda tired after work.",
+          "roman": "",
+          "pt": "Não sei ainda, meio cansada depois do trabalho."
+        },
+        {
+          "speaker": "Jake",
+          "native": "Wanna grab a quick bite nearby?",
+          "roman": "",
+          "pt": "Quer comer algo rápido aqui perto?"
+        },
+        {
+          "speaker": "Maya",
+          "native": "Hmm, lemme check my schedule and I'll text you ASAP.",
+          "roman": "",
+          "pt": "Hmm, deixa eu ver minha agenda e te mando mensagem já já."
+        },
+        {
+          "speaker": "Jake",
+          "native": "Cool! I gotta run to a meeting now. Talk later!",
+          "roman": "",
+          "pt": "Beleza! Preciso correr para uma reunião agora. Falamos depois!"
+        },
+        {
+          "speaker": "Maya",
+          "native": "Sounds good, count me in if it's after 7!",
+          "roman": "",
+          "pt": "Parece ótimo, pode contar comigo se for depois das 19h!"
+        }
+      ],
+      "grammar": {
+        "title": "Principais Contrações Faladas",
+        "points": [
+          "going to -> gonna | want to -> wanna | got to -> gotta",
+          "let me -> lemme | give me -> gimme | kind of -> kinda",
+          "Use na fala informal e em mensagens com amigos; em e-mails formais, prefira a forma completa."
+        ]
+      }
+    },
+    {
+      "num": 12,
+      "title": "Reações Espontâneas e Fluência Rápida",
+      "level": "C1 · Naturalidade",
+      "desc": "Mantenha qualquer conversa viva com reações rápidas, conectores naturais e respostas imediatas.",
+      "items": [
+        {
+          "id": "en-67",
+          "native": "No way, are you serious?",
+          "roman": "nou uei, ar iu si-ri-âs?",
+          "pt": "Mentira, você está falando sério?",
+          "tip": "Reação instantânea para novidades surpreendentes.",
+          "example": "I got the scholarship! — No way, are you serious?",
+          "examplePt": "Ganhei a bolsa! — Mentira, você está falando sério?"
+        },
+        {
+          "id": "en-68",
+          "native": "Fair enough, I get it.",
+          "roman": "fér i-nãf, ai guét it.",
+          "pt": "Justo, eu entendo.",
+          "tip": "Ótima para concordar com o ponto de vista de outra pessoa.",
+          "example": "I need to rest today. — Fair enough, I get it.",
+          "examplePt": "Preciso descansar hoje. — Justo, eu entendo."
+        },
+        {
+          "id": "en-69",
+          "native": "That makes total sense.",
+          "roman": "dhét meiks tôu-tól séns.",
+          "pt": "Isso faz total sentido.",
+          "tip": "Confirma compreensão em reuniões e conversas.",
+          "example": "Oh, now I see why. That makes total sense!",
+          "examplePt": "Ah, agora entendi o porquê. Faz total sentido!"
+        },
+        {
+          "id": "en-70",
+          "native": "To be honest, I'd skip it.",
+          "roman": "tu bi ó-nest, aid skip it.",
+          "pt": "Para ser honesto, eu pularia isso.",
+          "tip": "Muito usada na forma 'TBH' em mensagens atuais.",
+          "example": "To be honest, the food wasn't worth the line.",
+          "examplePt": "Para ser honesto, a comida não valia a fila."
+        },
+        {
+          "id": "en-71",
+          "native": "Hang on, say that again?",
+          "roman": "héng ón, sei dhét a-guén?",
+          "pt": "Espera aí, pode repetir isso?",
+          "tip": "Jeito natural de pedir repetição sem travar a conversa.",
+          "example": "Hang on, say that again? It's noisy here.",
+          "examplePt": "Espera aí, pode repetir? Está barulhento aqui."
+        },
+        {
+          "id": "en-72",
+          "native": "Same here, totally!",
+          "roman": "seim hir, tôu-tó-li!",
+          "pt": "Aqui também, totalmente!",
+          "tip": "Cria conexão rápida concordando com alguém.",
+          "example": "I love quiet mornings. — Same here, totally!",
+          "examplePt": "Amo manhãs tranquilas. — Aqui também, totalmente!"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Toby",
+          "native": "To be honest, I almost didn't come today.",
+          "roman": "",
+          "pt": "Para ser honesto, quase não vim hoje."
+        },
+        {
+          "speaker": "Elena",
+          "native": "No way, are you serious? Why?",
+          "roman": "",
+          "pt": "Mentira, sério? Por quê?"
+        },
+        {
+          "speaker": "Toby",
+          "native": "My train was delayed and it started pouring.",
+          "roman": "",
+          "pt": "Meu trem atrasou e começou a chover forte."
+        },
+        {
+          "speaker": "Elena",
+          "native": "Fair enough, I get it. Same here — my bus was late too.",
+          "roman": "",
+          "pt": "Justo, eu entendo. Aqui também — meu ônibus atrasou."
+        },
+        {
+          "speaker": "Toby",
+          "native": "Hang on, say that again? Did you walk from the station?",
+          "roman": "",
+          "pt": "Espera aí, repete? Você veio a pé da estação?"
+        },
+        {
+          "speaker": "Elena",
+          "native": "Yeah! Glad we both made it though. That makes total sense why you're drenched!",
+          "roman": "",
+          "pt": "Sim! Bom que nós dois chegamos. Faz todo sentido você estar encharcado!"
+        }
+      ],
+      "grammar": {
+        "title": "Marcadores de Conversa Rápida",
+        "points": [
+          "Ganhar tempo pensando: 'Well...', 'Honestly...', 'You know...', 'Let me think...'",
+          "Reações curtas mantêm o ritmo: 'Right?', 'Makes sense', 'Fair enough', 'Same here'.",
+          "Pedir repetição natural: 'Hang on, say that again?' ou 'Wait, what was that?'"
+        ]
+      }
     }
   ],
   "dialogues": [

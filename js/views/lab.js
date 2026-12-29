@@ -1,6 +1,7 @@
-import { LANG_META } from '../state.js';
+import { LANG_META, getLabExtra } from '../state.js';
 import { icon, escapeHtml, renderBreadcrumb } from '../ui.js';
 
+export const labFilterState = { group: 'Todos', page: 1 };
 export const labState = {
   zhSelectedHanzi: 0,
   koConsonantIdx: 0,
@@ -262,6 +263,83 @@ export function renderLab(langId, data) {
           .join('')}
       </div>
     </div>
+  `;
+}
+
+
+function renderLabExtraSection(langId, meta) {
+  const all = getLabExtra(langId);
+  if (!all.length) return '';
+  const groups = ['Todos', ...Array.from(new Set(all.map(x => x.group)))];
+  if (!groups.includes(labFilterState.group)) labFilterState.group = 'Todos';
+  const filtered = labFilterState.group === 'Todos' ? all : all.filter(x => x.group === labFilterState.group);
+  const perPage = 24;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+  labFilterState.page = Math.min(totalPages, Math.max(1, labFilterState.page || 1));
+  const slice = filtered.slice((labFilterState.page - 1) * perPage, labFilterState.page * perPage);
+
+  return `
+    <section class="mt-6 bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            ${icon('science', `ms-md ${meta.textAccent}`)}
+            <span>Banco Prático Ampliado (${all.length} itens)</span>
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">Ouça normal, devagar ou abra na Lupa para inspecionar cada caractere ou sílaba.</p>
+        </div>
+        <span class="text-xs font-bold text-slate-500">Página ${labFilterState.page}/${totalPages}</span>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5">
+        ${groups.map(g => `
+          <button type="button" data-lab-group="${escapeHtml(g)}"
+            class="px-3 py-1.5 rounded-full text-xs font-bold transition ${
+              labFilterState.group === g
+                ? `${meta.badgeBg} text-white`
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+            }">${escapeHtml(g)}</button>
+        `).join('')}
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+        ${slice.map(item => `
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${escapeHtml(item.group)}</div>
+              <div class="word-display font-extrabold text-slate-900 font-native mt-1">${escapeHtml(item.text)}</div>
+              ${item.roman ? `<div class="text-xs font-semibold ${meta.textAccent}">${escapeHtml(item.roman)}</div>` : ''}
+              <div class="text-xs text-slate-600 mt-0.5">${escapeHtml(item.pt)}</div>
+            </div>
+            <div class="flex items-center gap-1 pt-2 border-t border-slate-200/70">
+              <button type="button" data-speak="${escapeHtml(item.text)}"
+                class="speak-btn flex-1 inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-slate-700 hover:bg-slate-100 transition">
+                ${icon('volume_up', 'ms-sm')} Ouvir
+              </button>
+              <button type="button" data-slow="${escapeHtml(item.text)}"
+                class="slow-btn p-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 hover:opacity-90 transition" title="Ler devagar">
+                ${icon('slow_motion_video', 'ms-sm')}
+              </button>
+              <button type="button" data-mag-native="${escapeHtml(item.text)}" data-mag-roman="${escapeHtml(item.roman || '')}" data-mag-pt="${escapeHtml(item.pt || '')}"
+                class="mag-btn p-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition" title="Lupa">
+                ${icon('zoom_in', 'ms-sm')}
+              </button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      ${totalPages > 1 ? `
+        <div class="flex items-center justify-center gap-2 pt-2">
+          <button type="button" data-lab-page="${Math.max(1, labFilterState.page - 1)}" ${labFilterState.page <= 1 ? 'disabled' : ''}
+            class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700 disabled:opacity-40 hover:bg-slate-200 transition">Anterior</button>
+          <span class="text-xs font-bold text-slate-500">${labFilterState.page} / ${totalPages}</span>
+          <button type="button" data-lab-page="${Math.min(totalPages, labFilterState.page + 1)}" ${labFilterState.page >= totalPages ? 'disabled' : ''}
+            class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700 disabled:opacity-40 hover:bg-slate-200 transition">Próxima</button>
+        ${renderLabExtraSection(langId, meta)}
+    </div>
+      ` : ''}
+    </section>
   `;
 }
 

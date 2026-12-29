@@ -41,6 +41,16 @@ const ROADMAP_STAGES = [
     color: 'violet',
     unitNums: [8, 9, 10],
     goal: 'Conversar sobre qualquer tema cotidiano com naturalidade e ritmo próprio.'
+  },
+  {
+    id: 'c1',
+    title: 'Etapa 5: Contrações, Fala Rápida e Espontaneidade',
+    level: 'C1 · Fala Real Atual',
+    desc: 'Entenda abreviações modernas, contrações do dia a dia e reaja instantaneamente em conversas aceleradas.',
+    icon: 'bolt',
+    color: 'rose',
+    unitNums: [11, 12],
+    goal: 'Acompanhar diálogos rápidos atuais e responder com naturalidade.'
   }
 ];
 
@@ -56,7 +66,7 @@ export const CONFIDENCE_STEPS = [
   {
     id: 'voice_sim',
     title: 'Simulador de Conversa por Voz',
-    desc: 'Conclua pelo menos 3 cenários completos usando o microfone gratuito do navegador para treinar pronúncia sem pressão.',
+    desc: 'Pratique nos 10 cenários (mais de 1.200 variações por idioma) usando o microfone gratuito do navegador para treinar pronúncia sem pressão.',
     icon: 'mic',
     actionLabel: 'Conversar Grátis',
     routeSuffix: 'conversation'
@@ -72,7 +82,7 @@ export const CONFIDENCE_STEPS = [
   {
     id: 'srs_review',
     title: 'Revisão ativa com Flashcards SRS',
-    desc: 'Mantenha 10 a 15 minutos semanais nos flashcards para levar o vocabulário dos 10 módulos da memória curta para a fala automática.',
+    desc: 'Mantenha 10 a 15 minutos semanais nos flashcards para levar o vocabulário dos 12 módulos da memória curta para a fala automática.',
     icon: 'style',
     actionLabel: 'Abrir Flashcards',
     routeSuffix: 'flashcards'
@@ -83,7 +93,7 @@ export const CONFIDENCE_STEPS = [
     desc: 'Escreva 5 frases reais sobre o que você fez hoje, usando os conectores e expressões dos Módulos 8, 9 e 10.',
     icon: 'edit_note',
     actionLabel: 'Ver Módulo 10',
-    routeSuffix: 'm/10/grammar'
+    routeSuffix: 'm/12/grammar'
   },
   {
     id: 'exchange',
@@ -154,7 +164,7 @@ export function renderRoadmap(langId, data) {
             Caminho passo a passo até a fluência
           </h1>
           <p class="text-sm text-slate-500 mt-1.5">
-            Siga os 10 módulos na ordem recomendada (A1 ao B2–C1) e depois execute o plano prático de confiança com conversação gratuita.
+            Siga os 12 módulos na ordem recomendada (A1 ao C1 (Fala Real)) e depois execute o plano prático de confiança com conversação gratuita.
           </p>
         </div>
 
@@ -177,7 +187,7 @@ export function renderRoadmap(langId, data) {
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
             ${icon('timeline', `ms-md ${meta.textAccent}`)}
-            <span>1. Ordem recomendada dos 10 módulos</span>
+            <span>1. Ordem recomendada dos 12 módulos</span>
           </h2>
           <a href="#/${langId}/conversation" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white ${meta.btnBg} transition">
             ${icon('mic', 'ms-sm')}
@@ -269,7 +279,7 @@ export function renderRoadmap(langId, data) {
           <div>
             <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
               ${icon('psychology', 'ms-md text-emerald-600')}
-              <span>2. Depois dos 10 módulos: como ganhar confiança real</span>
+              <span>2. Depois dos 12 módulos: como ganhar confiança real</span>
             </h2>
             <p class="text-xs sm:text-sm text-slate-500 mt-1">
               Marque os hábitos abaixo à medida que você os pratica. Seu checklist fica salvo automaticamente no navegador.
