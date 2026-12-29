@@ -1,0 +1,2163 @@
+{
+  "id": "en",
+  "name": "Inglês",
+  "nativeName": "English",
+  "tagline": "Trilha progressiva de inglês do nível A1 ao B2 com centenas de exemplos e diálogos reais.",
+  "units": [
+    {
+      "num": 1,
+      "title": "Cumprimentos e Conversa Inicial",
+      "level": "A1 · Iniciante",
+      "desc": "Saudações naturais, apresentações e cortesias essenciais.",
+      "items": [
+        {
+          "id": "en-1",
+          "native": "How's it going?",
+          "roman": "hauz it gou-in",
+          "pt": "Como vão as coisas? / Tudo bem?",
+          "tip": "Muito mais natural no dia a dia do que 'How are you?'.",
+          "example": "Hey Alex, how's it going?",
+          "examplePt": "Oi Alex, como vão as coisas?"
+        },
+        {
+          "id": "en-2",
+          "native": "Nice to meet you!",
+          "roman": "nais tu mit iu",
+          "pt": "Prazer em conhecer você!",
+          "tip": "Use apenas na primeira vez que conhece alguém.",
+          "example": "I'm Sarah. Nice to meet you!",
+          "examplePt": "Eu sou a Sarah. Prazer em conhecer você!"
+        },
+        {
+          "id": "en-3",
+          "native": "Could you repeat that?",
+          "roman": "cud iu ri-pit dhét",
+          "pt": "Você poderia repetir isso?",
+          "tip": "'Could you...' é educado em viagens e reuniões.",
+          "example": "Sorry, could you repeat that slowly?",
+          "examplePt": "Desculpe, poderia repetir devagar?"
+        },
+        {
+          "id": "en-4",
+          "native": "I really appreciate it.",
+          "roman": "ai ri-li a-pri-shi-eit it",
+          "pt": "Eu realmente agradeço por isso.",
+          "tip": "Alternativa mais calorosa para 'Thank you'.",
+          "example": "Thanks for helping me, I really appreciate it.",
+          "examplePt": "Obrigado por me ajudar, agradeço muito."
+        },
+        {
+          "id": "en-5",
+          "native": "What do you do for a living?",
+          "roman": "uót du iu du fór a li-vin",
+          "pt": "Com o que você trabalha?",
+          "tip": "Forma natural de perguntar a profissão.",
+          "example": "So, what do you do for a living?",
+          "examplePt": "Então, com o que você trabalha?"
+        },
+        {
+          "id": "en-6",
+          "native": "Long time no see!",
+          "roman": "lóng taim nou si",
+          "pt": "Quanto tempo!",
+          "tip": "Expressão informal usada ao reencontrar amigos.",
+          "example": "Hey Mark! Long time no see!",
+          "examplePt": "Oi Mark! Quanto tempo!"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Emma",
+          "native": "Hi! I'm Emma. Nice to meet you!",
+          "roman": "",
+          "pt": "Oi! Eu sou a Emma. Prazer em conhecer você!"
+        },
+        {
+          "speaker": "Lucas",
+          "native": "Nice to meet you, Emma! How's it going?",
+          "roman": "",
+          "pt": "Prazer em conhecer você, Emma! Tudo bem?"
+        },
+        {
+          "speaker": "Emma",
+          "native": "Pretty good, thanks! What do you do for a living?",
+          "roman": "",
+          "pt": "Muito bem, obrigada! Com o que você trabalha?"
+        },
+        {
+          "speaker": "Lucas",
+          "native": "I'm a software developer. And you?",
+          "roman": "",
+          "pt": "Sou desenvolvedor de software. E você?"
+        }
+      ],
+      "grammar": {
+        "title": "Verbo To Be e Contrações Naturais",
+        "points": [
+          "No inglês falado, prefira contrações: I'm (I am), You're (You are), How's (How is).",
+          "Use 'Nice to meet you' apenas no primeiro encontro; depois use 'Nice to see you again'.",
+          "Para perguntas educadas com desconhecidos, comece com 'Excuse me' ou 'Could you...'."
+        ],
+        "culture": "Em países de língua inglesa, 'How are you?' costuma funcionar como cumprimento rápido, não como pedido detalhado sobre sua saúde. Responda com 'Pretty good, thanks! And you?'."
+      }
+    },
+    {
+      "num": 2,
+      "title": "Café, Restaurante e Rotina",
+      "level": "A1 · Essencial",
+      "desc": "Pedir comida, bebidas e falar sobre hábitos diários.",
+      "items": [
+        {
+          "id": "en-7",
+          "native": "Can I get a coffee to go?",
+          "roman": "kén ai guét a có-fi tu gou",
+          "pt": "Posso pegar um café para viagem?",
+          "tip": "'To go' (EUA) ou 'takeaway' (Reino Unido).",
+          "example": "Can I get an iced coffee to go, please?",
+          "examplePt": "Posso pegar um café gelado para viagem?"
+        },
+        {
+          "id": "en-8",
+          "native": "Could we have the check?",
+          "roman": "cud ui rév dha tchék",
+          "pt": "Podemos pedir a conta?",
+          "tip": "Nos EUA usa-se 'check'; no Reino Unido, 'bill'.",
+          "example": "Excuse me, could we have the check?",
+          "examplePt": "Com licença, podemos pedir a conta?"
+        },
+        {
+          "id": "en-9",
+          "native": "I usually wake up early.",
+          "roman": "ai iu-ju-a-li ueik âp âr-li",
+          "pt": "Eu costumo acordar cedo.",
+          "tip": "'Wake up' é acordar; 'get up' é levantar da cama.",
+          "example": "I usually wake up early to exercise.",
+          "examplePt": "Costumo acordar cedo para me exercitar."
+        },
+        {
+          "id": "en-10",
+          "native": "It tastes amazing!",
+          "roman": "it teists a-mei-zin",
+          "pt": "Está delicioso!",
+          "tip": "Use 'tastes' para sabor e 'smells' para cheiro.",
+          "example": "Try this soup, it tastes amazing!",
+          "examplePt": "Prove esta sopa, está deliciosa!"
+        },
+        {
+          "id": "en-11",
+          "native": "I'm running late.",
+          "roman": "aim râ-nin leit",
+          "pt": "Estou atrasado(a).",
+          "tip": "Expressão comum para dizer que está se atrasando.",
+          "example": "Sorry, I'm running late because of traffic.",
+          "examplePt": "Desculpe, estou atrasado por causa do trânsito."
+        },
+        {
+          "id": "en-12",
+          "native": "Do you have any vegetarian options?",
+          "roman": "du iu rév é-ni ve-dje-té-ri-an óp-shâns",
+          "pt": "Vocês têm opções vegetarianas?",
+          "tip": "Útil para restrições alimentares.",
+          "example": "Do you have any vegetarian options on the menu?",
+          "examplePt": "Vocês têm opções vegetarianas no cardápio?"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Barista",
+          "native": "Good morning! What can I get for you?",
+          "roman": "",
+          "pt": "Bom dia! O que posso preparar para você?"
+        },
+        {
+          "speaker": "Alex",
+          "native": "Can I get a cappuccino to go, please?",
+          "roman": "",
+          "pt": "Posso pegar um cappuccino para viagem, por favor?"
+        },
+        {
+          "speaker": "Barista",
+          "native": "Sure! Any pastry with that?",
+          "roman": "",
+          "pt": "Claro! Algum doce ou pão para acompanhar?"
+        },
+        {
+          "speaker": "Alex",
+          "native": "No, thanks. I'm running late today!",
+          "roman": "",
+          "pt": "Não, obrigado. Estou atrasado hoje!"
+        }
+      ],
+      "grammar": {
+        "title": "Advérbios de Frequência no Presente",
+        "points": [
+          "Advérbios como always, usually, often e never vêm antes do verbo principal: 'I usually wake up early'.",
+          "Com o verbo to be, o advérbio vem depois: 'I am always on time'.",
+          "Para pedir algo com naturalidade, evite 'I want' — use 'Can I get...' ou 'I'd like...'."
+        ],
+        "culture": "Nos Estados Unidos, é costume deixar gorjeta (tip) de 15% a 20% em restaurantes com serviço de mesa."
+      }
+    },
+    {
+      "num": 3,
+      "title": "Viagem, Aeroporto e Direções",
+      "level": "A2 · Prático",
+      "desc": "Se virar em aeroportos, hotéis e transporte público.",
+      "items": [
+        {
+          "id": "en-13",
+          "native": "Where is the nearest subway?",
+          "roman": "uér iz dha ni-rest sâb-uei",
+          "pt": "Onde fica o metrô mais próximo?",
+          "tip": "'Subway' (EUA), 'Underground/Tube' (Londres).",
+          "example": "Excuse me, where is the nearest subway station?",
+          "examplePt": "Com licença, onde fica a estação mais próxima?"
+        },
+        {
+          "id": "en-14",
+          "native": "I have a reservation.",
+          "roman": "ai rév a re-zer-vei-shân",
+          "pt": "Eu tenho uma reserva.",
+          "tip": "Use em hotéis, restaurantes e locadoras.",
+          "example": "I have a reservation under my name.",
+          "examplePt": "Tenho uma reserva no meu nome."
+        },
+        {
+          "id": "en-15",
+          "native": "Turn left at the corner.",
+          "roman": "târn léft ét dha cór-ner",
+          "pt": "Vire à esquerda na esquina.",
+          "tip": "'Go straight' = siga reto; 'Turn right' = vire à direita.",
+          "example": "Walk two blocks and turn left at the corner.",
+          "examplePt": "Ande duas quadras e vire à esquerda na esquina."
+        },
+        {
+          "id": "en-16",
+          "native": "My flight has been delayed.",
+          "roman": "mai flait réz bin di-leid",
+          "pt": "Meu voo foi atrasado.",
+          "tip": "'On time' significa no horário.",
+          "example": "Unfortunately, my flight has been delayed by two hours.",
+          "examplePt": "Infelizmente, meu voo atrasou duas horas."
+        },
+        {
+          "id": "en-17",
+          "native": "Is breakfast included?",
+          "roman": "iz brék-fast in-clu-ded",
+          "pt": "O café da manhã está incluído?",
+          "tip": "Pergunta essencial no check-in do hotel.",
+          "example": "Is breakfast included in the room rate?",
+          "examplePt": "O café da manhã está incluído na diária?"
+        },
+        {
+          "id": "en-18",
+          "native": "Where is the baggage claim?",
+          "roman": "uér iz dha bé-guedj cleim",
+          "pt": "Onde fica a retirada de bagagens?",
+          "tip": "Placa comum em aeroportos internacionais.",
+          "example": "Follow the signs to baggage claim.",
+          "examplePt": "Siga as placas para retirada de bagagens."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Turista",
+          "native": "Excuse me, where is the nearest subway?",
+          "roman": "",
+          "pt": "Com licença, onde fica o metrô mais próximo?"
+        },
+        {
+          "speaker": "Local",
+          "native": "Go straight for two blocks and turn left at the corner.",
+          "roman": "",
+          "pt": "Siga reto por duas quadras e vire à esquerda na esquina."
+        },
+        {
+          "speaker": "Turista",
+          "native": "Is it within walking distance?",
+          "roman": "",
+          "pt": "Dá para ir caminhando?"
+        },
+        {
+          "speaker": "Local",
+          "native": "Yes, it takes about five minutes.",
+          "roman": "",
+          "pt": "Sim, leva cerca de cinco minutos."
+        }
+      ],
+      "grammar": {
+        "title": "Preposições de Lugar e Movimento",
+        "points": [
+          "Use 'at' para pontos exatos (at the corner, at the airport).",
+          "Use 'on' para ruas e superfícies (on Main Street, on the bus).",
+          "Use 'in' para cidades, países e áreas fechadas (in London, in the hotel)."
+        ],
+        "culture": "Em Londres, os passageiros costumam ficar do lado direito na escada rolante do metrô para deixar a esquerda livre para quem tem pressa."
+      }
+    },
+    {
+      "num": 4,
+      "title": "Compras, Preços e Negociação",
+      "level": "A2 · Cotidiano",
+      "desc": "Perguntar tamanhos, preços, descontos e formas de pagamento.",
+      "items": [
+        {
+          "id": "en-19",
+          "native": "How much does this cost?",
+          "roman": "hau mâtch dâz dhis cóst",
+          "pt": "Quanto custa isso?",
+          "tip": "Também pode dizer 'How much is this?'.",
+          "example": "How much does this jacket cost?",
+          "examplePt": "Quanto custa esta jaqueta?"
+        },
+        {
+          "id": "en-20",
+          "native": "Can I try this on?",
+          "roman": "kén ai trai dhis ón",
+          "pt": "Posso experimentar isto?",
+          "tip": "O 'on' no final indica vestir uma roupa.",
+          "example": "Can I try this on in the fitting room?",
+          "examplePt": "Posso experimentar no provador?"
+        },
+        {
+          "id": "en-21",
+          "native": "Do you have a smaller size?",
+          "roman": "du iu rév a smó-ler saiz",
+          "pt": "Vocês têm um tamanho menor?",
+          "tip": "Troque por 'larger' para maior.",
+          "example": "Do you have a smaller size in black?",
+          "examplePt": "Vocês têm um tamanho menor em preto?"
+        },
+        {
+          "id": "en-22",
+          "native": "I'm just browsing, thanks.",
+          "roman": "aim djâst brau-zin, thénks",
+          "pt": "Estou só olhando, obrigado.",
+          "tip": "Resposta educada para vendedores.",
+          "example": "I'm just browsing, thanks. I'll let you know if I need help.",
+          "examplePt": "Estou só olhando, obrigado. Aviso se precisar de ajuda."
+        },
+        {
+          "id": "en-23",
+          "native": "Do you accept credit cards?",
+          "roman": "du iu ak-sépt cré-dit cards",
+          "pt": "Vocês aceitam cartão de crédito?",
+          "tip": "Ou 'Can I pay by card?'.",
+          "example": "Do you accept contactless payment or credit cards?",
+          "examplePt": "Vocês aceitam pagamento por aproximação ou cartão?"
+        },
+        {
+          "id": "en-24",
+          "native": "Could I get a receipt?",
+          "roman": "cud ai guét a ri-sit",
+          "pt": "Poderia me dar o recibo?",
+          "tip": "O 'p' em receipt é completamente mudo!",
+          "example": "Could I get a receipt for this purchase?",
+          "examplePt": "Poderia me dar o recibo desta compra?"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Cliente",
+          "native": "Excuse me, can I try this jacket on?",
+          "roman": "",
+          "pt": "Com licença, posso experimentar esta jaqueta?"
+        },
+        {
+          "speaker": "Vendedor",
+          "native": "Of course! The fitting rooms are right over there.",
+          "roman": "",
+          "pt": "Claro! Os provadores ficam logo ali."
+        },
+        {
+          "speaker": "Cliente",
+          "native": "Do you have a medium size? This one is a bit tight.",
+          "roman": "",
+          "pt": "Vocês têm tamanho médio? Esta está um pouco apertada."
+        },
+        {
+          "speaker": "Vendedor",
+          "native": "Let me check in the back for you.",
+          "roman": "",
+          "pt": "Deixe-me verificar no estoque para você."
+        }
+      ],
+      "grammar": {
+        "title": "Demonstrativos: This, That, These, Those",
+        "points": [
+          "Perto + singular: this shirt (esta camisa). Longe + singular: that shirt.",
+          "Perto + plural: these shoes (estes sapatos). Longe + plural: those shoes.",
+          "Substitua o substantivo por 'one/ones' para evitar repetição: 'I like the blue one'."
+        ],
+        "culture": "Nos EUA e Canadá, os preços nas etiquetas geralmente não incluem o imposto estadual (sales tax), que é somado no caixa."
+      }
+    },
+    {
+      "num": 5,
+      "title": "Trabalho, Reuniões e E-mails",
+      "level": "B1 · Profissional",
+      "desc": "Comunicação clara em chamadas, projetos e apresentações.",
+      "items": [
+        {
+          "id": "en-25",
+          "native": "Let's schedule a meeting.",
+          "roman": "léts ské-djul a mi-tin",
+          "pt": "Vamos agendar uma reunião.",
+          "tip": "Pode usar 'call' para videoconferência.",
+          "example": "Let's schedule a meeting for Tuesday morning.",
+          "examplePt": "Vamos agendar uma reunião para terça de manhã."
+        },
+        {
+          "id": "en-26",
+          "native": "Could you share your screen?",
+          "roman": "cud iu shér ior scrin",
+          "pt": "Poderia compartilhar sua tela?",
+          "tip": "Indispensável em reuniões remotas.",
+          "example": "Could you share your screen so we can review the slides?",
+          "examplePt": "Poderia compartilhar a tela para revisarmos os slides?"
+        },
+        {
+          "id": "en-27",
+          "native": "I'll get back to you soon.",
+          "roman": "ail guét bék tu iu sun",
+          "pt": "Eu retorno para você em breve.",
+          "tip": "Promessa educada quando precisa checar algo.",
+          "example": "Let me check with my team and I'll get back to you soon.",
+          "examplePt": "Vou checar com minha equipe e retorno em breve."
+        },
+        {
+          "id": "en-28",
+          "native": "We're ahead of schedule.",
+          "roman": "uir a-réd óv ské-djul",
+          "pt": "Estamos adiantados no cronograma.",
+          "tip": "Oposto: 'behind schedule' (atrasados).",
+          "example": "Thanks to everyone, we're ahead of schedule.",
+          "examplePt": "Graças a todos, estamos adiantados no cronograma."
+        },
+        {
+          "id": "en-29",
+          "native": "What's the deadline?",
+          "roman": "uóts dha déd-lain",
+          "pt": "Qual é o prazo final?",
+          "tip": "Vocabulário essencial de gestão de projetos.",
+          "example": "What's the deadline for this report?",
+          "examplePt": "Qual é o prazo final deste relatório?"
+        },
+        {
+          "id": "en-30",
+          "native": "Let's wrap up for today.",
+          "roman": "léts rép âp fór tu-dei",
+          "pt": "Vamos encerrar por hoje.",
+          "tip": "'Wrap up' = concluir, finalizar.",
+          "example": "Great discussion! Let's wrap up for today.",
+          "examplePt": "Ótima discussão! Vamos encerrar por hoje."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Claire",
+          "native": "Hi everyone, could you share your screen to show the roadmap?",
+          "roman": "",
+          "pt": "Oi pessoal, poderia compartilhar sua tela para mostrar o roadmap?"
+        },
+        {
+          "speaker": "Rafael",
+          "native": "Sure! Can you all see my browser now?",
+          "roman": "",
+          "pt": "Claro! Todos conseguem ver meu navegador agora?"
+        },
+        {
+          "speaker": "Claire",
+          "native": "Yes, looks great. What's the deadline for the beta release?",
+          "roman": "",
+          "pt": "Sim, ótimo. Qual é o prazo para a versão beta?"
+        },
+        {
+          "speaker": "Rafael",
+          "native": "Next Friday. We're right on schedule.",
+          "roman": "",
+          "pt": "Sexta que vem. Estamos exatamente no prazo."
+        }
+      ],
+      "grammar": {
+        "title": "Phrasal Verbs de Ambiente Corporativo",
+        "points": [
+          "Follow up = dar retorno / acompanhar um assunto.",
+          "Catch up = colocar a conversa ou o trabalho em dia.",
+          "Wrap up = encerrar uma reunião ou tarefa."
+        ],
+        "culture": "Em reuniões internacionais, recomenda-se usar inglês objetivo e evitar gírias muito locais para facilitar o entendimento global."
+      }
+    },
+    {
+      "num": 6,
+      "title": "Saúde, Farmácia e Emergências",
+      "level": "B1 · Essencial",
+      "desc": "Descrever sintomas e pedir ajuda médica com clareza.",
+      "items": [
+        {
+          "id": "en-31",
+          "native": "I have a headache.",
+          "roman": "ai rév a ré-deik",
+          "pt": "Estou com dor de cabeça.",
+          "tip": "Use 'I have a...' com stomachache, toothache, fever.",
+          "example": "I have a bad headache since morning.",
+          "examplePt": "Estou com uma forte dor de cabeça desde manhã."
+        },
+        {
+          "id": "en-32",
+          "native": "Where is the nearest pharmacy?",
+          "roman": "uér iz dha ni-rest fár-ma-si",
+          "pt": "Onde fica a farmácia mais próxima?",
+          "tip": "No Reino Unido usa-se 'chemist'.",
+          "example": "Is there a 24-hour pharmacy nearby?",
+          "examplePt": "Há uma farmácia 24 horas por perto?"
+        },
+        {
+          "id": "en-33",
+          "native": "I'm allergic to penicillin.",
+          "roman": "aim a-lâr-djik tu pe-ni-si-lin",
+          "pt": "Sou alérgico(a) a penicilina.",
+          "tip": "Troque pela substância necessária.",
+          "example": "Please note that I'm allergic to nuts.",
+          "examplePt": "Por favor note que sou alérgico a nozes."
+        },
+        {
+          "id": "en-34",
+          "native": "Do I need a prescription?",
+          "roman": "du ai nid a pris-crip-shân",
+          "pt": "Eu preciso de receita médica?",
+          "tip": "'Over-the-counter' significa sem receita.",
+          "example": "Do I need a prescription for this medicine?",
+          "examplePt": "Preciso de receita para este remédio?"
+        },
+        {
+          "id": "en-35",
+          "native": "I need to see a doctor.",
+          "roman": "ai nid tu si a dóc-tor",
+          "pt": "Preciso consultar um médico.",
+          "tip": "Direto e claro para urgências leves.",
+          "example": "I'm not feeling well, I need to see a doctor.",
+          "examplePt": "Não estou me sentindo bem, preciso ver um médico."
+        },
+        {
+          "id": "en-36",
+          "native": "How often should I take it?",
+          "roman": "hau ó-fen shud ai teik it",
+          "pt": "Com que frequência devo tomar isso?",
+          "tip": "Pergunta essencial na farmácia.",
+          "example": "How often should I take these pills?",
+          "examplePt": "Com que frequência devo tomar estes comprimidos?"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Paciente",
+          "native": "Hi, I have a sore throat and a mild fever.",
+          "roman": "",
+          "pt": "Oi, estou com dor de garganta e febre leve."
+        },
+        {
+          "speaker": "Farmacêutico",
+          "native": "Do you have any allergies to medication?",
+          "roman": "",
+          "pt": "Você tem alguma alergia a medicamentos?"
+        },
+        {
+          "speaker": "Paciente",
+          "native": "No, none. Do I need a prescription for throat spray?",
+          "roman": "",
+          "pt": "Não, nenhuma. Preciso de receita para spray de garganta?"
+        },
+        {
+          "speaker": "Farmacêutico",
+          "native": "No, that's over the counter. Take it every six hours.",
+          "roman": "",
+          "pt": "Não, é de venda livre. Use a cada seis horas."
+        }
+      ],
+      "grammar": {
+        "title": "Dando Conselhos com Should",
+        "points": [
+          "Use 'should' + verbo base: 'You should rest' (Você deveria descansar).",
+          "Forma negativa: 'You shouldn't drink cold water'.",
+          "Pergunta: 'Should I see a specialist?'."
+        ],
+        "culture": "O número de emergência nos EUA e Canadá é 911; no Reino Unido é 999; e na União Europeia é 112."
+      }
+    },
+    {
+      "num": 7,
+      "title": "Tecnologia, Estudos e Aprendizado",
+      "level": "B1-B2 · Atual",
+      "desc": "Falar sobre aplicativos, programação, cursos e produtividade.",
+      "items": [
+        {
+          "id": "en-37",
+          "native": "The Wi-Fi keeps dropping.",
+          "roman": "dha uai-fai kips dró-pin",
+          "pt": "O Wi-Fi continua caindo.",
+          "tip": "'Keeps + -ing' indica algo que acontece repetidamente.",
+          "example": "Sorry, the Wi-Fi keeps dropping here.",
+          "examplePt": "Desculpe, o Wi-Fi continua caindo aqui."
+        },
+        {
+          "id": "en-38",
+          "native": "Let's debug this issue.",
+          "roman": "léts di-bâg dhis i-shu",
+          "pt": "Vamos depurar este problema.",
+          "tip": "Muito comum em tecnologia e projetos.",
+          "example": "Let's debug this issue together after lunch.",
+          "examplePt": "Vamos depurar este problema juntos após o almoço."
+        },
+        {
+          "id": "en-39",
+          "native": "I'm taking an online course.",
+          "roman": "aim tei-kin en ón-lain córs",
+          "pt": "Estou fazendo um curso online.",
+          "tip": "Em inglês usa-se 'take a course', não 'make'.",
+          "example": "I'm taking an online course on data science.",
+          "examplePt": "Estou fazendo um curso online de ciência de dados."
+        },
+        {
+          "id": "en-40",
+          "native": "Could you send me the link?",
+          "roman": "cud iu send mi dha link",
+          "pt": "Poderia me enviar o link?",
+          "tip": "Curto e direto no dia a dia.",
+          "example": "Could you send me the link to the slides?",
+          "examplePt": "Poderia me enviar o link dos slides?"
+        },
+        {
+          "id": "en-41",
+          "native": "My battery is about to die.",
+          "roman": "mai bé-te-ri iz a-baut tu dai",
+          "pt": "Minha bateria está quase acabando.",
+          "tip": "Expressão super idiomática e cotidiana.",
+          "example": "Wait, let me plug in my charger, my battery is about to die.",
+          "examplePt": "Espera, vou ligar o carregador, minha bateria vai acabar."
+        },
+        {
+          "id": "en-42",
+          "native": "That makes a lot of sense.",
+          "roman": "dhét meiks a lót óv sens",
+          "pt": "Isso faz muito sentido.",
+          "tip": "Ótimo para concordar em aulas e reuniões.",
+          "example": "Oh, now that makes a lot of sense!",
+          "examplePt": "Ah, agora isso faz muito sentido!"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Maya",
+          "native": "Are you still taking that Python course?",
+          "roman": "",
+          "pt": "Você ainda está fazendo aquele curso de Python?"
+        },
+        {
+          "speaker": "Diego",
+          "native": "Yes! I just finished a project using APIs.",
+          "roman": "",
+          "pt": "Sim! Acabei de terminar um projeto usando APIs."
+        },
+        {
+          "speaker": "Maya",
+          "native": "Awesome! Could you send me the link to the repository?",
+          "roman": "",
+          "pt": "Incrível! Poderia me enviar o link do repositório?"
+        },
+        {
+          "speaker": "Diego",
+          "native": "Sure, I'll share it right now.",
+          "roman": "",
+          "pt": "Claro, vou compartilhar agora mesmo."
+        }
+      ],
+      "grammar": {
+        "title": "Keep + Gerúndio para Ações Repetidas",
+        "points": [
+          "Use 'keep + -ing' para descrever insistência ou algo recorrente: 'It keeps crashing'.",
+          "Evite 'make a course'; a colocação correta em inglês é 'take a course'.",
+          "'Be about to + verbo' indica algo prestes a acontecer."
+        ],
+        "culture": "Em equipes tech globais, termos como stand-up, deadline, roadmap e feedback são usados de forma direta no cotidiano."
+      }
+    },
+    {
+      "num": 8,
+      "title": "Opiniões, Cultura e Conversa Avançada",
+      "level": "B2 · Fluência",
+      "desc": "Expressar pontos de vista, concordar, discordar com elegância e contar histórias.",
+      "items": [
+        {
+          "id": "en-43",
+          "native": "From my point of view...",
+          "roman": "fróm mai point óv viu",
+          "pt": "Do meu ponto de vista...",
+          "tip": "Ótimo para introduzir opiniões com clareza.",
+          "example": "From my point of view, quality matters more than speed.",
+          "examplePt": "Do meu ponto de vista, qualidade importa mais que velocidade."
+        },
+        {
+          "id": "en-44",
+          "native": "I see where you're coming from.",
+          "roman": "ai si uér ior câ-min fróm",
+          "pt": "Entendo seu ponto de vista.",
+          "tip": "Forma diplomática de validar alguém antes de contrapor.",
+          "example": "I see where you're coming from, but let's consider the cost.",
+          "examplePt": "Entendo seu ponto, mas vamos considerar o custo."
+        },
+        {
+          "id": "en-45",
+          "native": "It depends on the situation.",
+          "roman": "it di-pends ón dha si-tchu-ei-shân",
+          "pt": "Depende da situação.",
+          "tip": "Nunca diga 'depends of' — sempre 'depends ON'.",
+          "example": "Should we launch now? It depends on the situation.",
+          "examplePt": "Devemos lançar agora? Depende da situação."
+        },
+        {
+          "id": "en-46",
+          "native": "To be completely honest...",
+          "roman": "tu bi câm-plit-li ó-nest",
+          "pt": "Para ser totalmente honesto...",
+          "tip": "O 'h' em honest é mudo!",
+          "example": "To be completely honest, I preferred the first version.",
+          "examplePt": "Para ser honesto, preferi a primeira versão."
+        },
+        {
+          "id": "en-47",
+          "native": "Let's agree to disagree.",
+          "roman": "léts a-gri tu dis-a-gri",
+          "pt": "Vamos concordar em discordar.",
+          "tip": "Frase elegante para encerrar debates sem atrito.",
+          "example": "We both have good points; let's agree to disagree.",
+          "examplePt": "Ambos temos bons pontos; vamos concordar em discordar."
+        },
+        {
+          "id": "en-48",
+          "native": "I'm looking forward to it.",
+          "roman": "aim lu-kin fór-uard tu it",
+          "pt": "Estou ansioso por isso.",
+          "tip": "Sempre seguido de substantivo ou verbo com -ing.",
+          "example": "I'm looking forward to meeting you next week!",
+          "examplePt": "Estou ansioso para encontrar você semana que vem!"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Hannah",
+          "native": "Do you think remote work is better than office work?",
+          "roman": "",
+          "pt": "Você acha que trabalho remoto é melhor que presencial?"
+        },
+        {
+          "speaker": "Bruno",
+          "native": "It depends on the team. From my point of view, hybrid works best.",
+          "roman": "",
+          "pt": "Depende da equipe. Do meu ponto de vista, o híbrido funciona melhor."
+        },
+        {
+          "speaker": "Hannah",
+          "native": "I see where you're coming from. Meeting in person helps build trust.",
+          "roman": "",
+          "pt": "Entendo seu ponto. Encontrar pessoalmente ajuda a construir confiança."
+        },
+        {
+          "speaker": "Bruno",
+          "native": "Exactly! And remote days give us deep focus time.",
+          "roman": "",
+          "pt": "Exatamente! E os dias remotos nos dão tempo de foco profundo."
+        }
+      ],
+      "grammar": {
+        "title": "Conectores para Discurso Fluente",
+        "points": [
+          "Contraste: however (contudo), although (embora), on the other hand (por outro lado).",
+          "Conclusão: therefore (portanto), overall (no geral), in the end (no fim).",
+          "'Look forward to' exige verbo no -ing: 'I look forward to hearing from you'."
+        ],
+        "culture": "Na cultura anglófona corporativa, discordar de forma suave ('I'm not sure about that', 'What if we tried...') é preferido à discordância direta."
+      }
+    },
+    {
+      "num": 9,
+      "title": "Negociação, Finanças e Contratos",
+      "level": "B2 · Estratégico",
+      "desc": "Vocabulário essencial para negociar prazos, valores, acordos e lidar com finanças no dia a dia e no trabalho.",
+      "items": [
+        {
+          "id": "en-49",
+          "native": "Could we meet in the middle?",
+          "roman": "kud ui mit in dha mi-dól?",
+          "pt": "Podemos chegar a um meio-termo?",
+          "tip": "Frase educada e direta para negociações comerciais.",
+          "example": "Your price is a bit high. Could we meet in the middle?",
+          "examplePt": "Seu preço está um pouco alto. Podemos chegar a um meio-termo?"
+        },
+        {
+          "id": "en-50",
+          "native": "What is the total cost including tax?",
+          "roman": "uót iz dha tôu-tól kóst in-klu-din téks?",
+          "pt": "Qual é o custo total com impostos?",
+          "tip": "Evita surpresas na fatura ou checkout.",
+          "example": "Before we sign, what is the total cost including tax?",
+          "examplePt": "Antes de assinarmos, qual é o custo total com impostos?"
+        },
+        {
+          "id": "en-51",
+          "native": "Let's finalize the terms by Friday.",
+          "roman": "lets fai-nó-laiz dha tãrmz bai frai-dei.",
+          "pt": "Vamos finalizar os termos até sexta-feira.",
+          "tip": "Muito usada para fechar acordos e prazos.",
+          "example": "We agree on the scope. Let's finalize the terms by Friday.",
+          "examplePt": "Concordamos com o escopo. Vamos finalizar os termos até sexta-feira."
+        },
+        {
+          "id": "en-52",
+          "native": "I'd like to open a savings account.",
+          "roman": "aid laik tu ôu-pãn ei sei-vinz a-kaunt.",
+          "pt": "Gostaria de abrir uma conta poupança.",
+          "tip": "Para conta corrente, use 'checking account'.",
+          "example": "Hi, I'd like to open a savings account with low fees.",
+          "examplePt": "Olá, gostaria de abrir uma conta poupança com taxas baixas."
+        },
+        {
+          "id": "en-53",
+          "native": "Is there a warranty on this item?",
+          "roman": "iz dhér a uó-rãn-ti ón dhis ai-tãm?",
+          "pt": "Este item tem garantia?",
+          "tip": "Útil em compras de eletrônicos e serviços.",
+          "example": "Is there a one-year warranty on this laptop?",
+          "examplePt": "Existe garantia de um ano para este notebook?"
+        },
+        {
+          "id": "en-54",
+          "native": "That's a fair deal.",
+          "roman": "dhéts a fér dil.",
+          "pt": "Esse é um acordo justo.",
+          "tip": "Ótima expressão para confirmar consenso.",
+          "example": "Ten percent off for annual billing? That's a fair deal.",
+          "examplePt": "Dez por cento de desconto no plano anual? Esse é um acordo justo."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Claire",
+          "native": "We reviewed your proposal and really like the timeline.",
+          "roman": "",
+          "pt": "Revisamos sua proposta e gostamos muito do cronograma."
+        },
+        {
+          "speaker": "Rafael",
+          "native": "Great! Are you ready to move forward, or do you have questions about the budget?",
+          "roman": "",
+          "pt": "Ótimo! Estão prontos para avançar ou têm dúvidas sobre o orçamento?"
+        },
+        {
+          "speaker": "Claire",
+          "native": "The price is slightly above our limit. Could we meet in the middle?",
+          "roman": "",
+          "pt": "O preço está um pouco acima do nosso limite. Podemos chegar a um meio-termo?"
+        },
+        {
+          "speaker": "Rafael",
+          "native": "If we sign an annual contract, I can offer a ten percent discount.",
+          "roman": "",
+          "pt": "Se assinarmos um contrato anual, posso oferecer dez por cento de desconto."
+        },
+        {
+          "speaker": "Claire",
+          "native": "What is the total cost including tax?",
+          "roman": "",
+          "pt": "Qual é o custo total com impostos?"
+        },
+        {
+          "speaker": "Rafael",
+          "native": "It comes to $1,080 per year. Let's finalize the terms by Friday.",
+          "roman": "",
+          "pt": "Fica em $1.080 por ano. Vamos finalizar os termos até sexta-feira."
+        },
+        {
+          "speaker": "Claire",
+          "native": "That's a fair deal. Please send the agreement to my email.",
+          "roman": "",
+          "pt": "Esse é um acordo justo. Por favor, envie o contrato para o meu e-mail."
+        }
+      ],
+      "grammar": {
+        "title": "Condicionais para Negociação",
+        "points": [
+          "First Conditional (real): 'If we sign today, we will get a discount.'",
+          "Second Conditional (hipotética/educada): 'If we adjusted the scope, the price would drop.'",
+          "Use 'Could we...?' e 'Would you consider...?' para soar colaborativo."
+        ]
+      }
+    },
+    {
+      "num": 10,
+      "title": "Storytelling, Humor e Fluência Natural",
+      "level": "B2-C1 · Autonomia",
+      "desc": "Conte histórias envolventes, reaja com naturalidade e domine expressões idiomáticas usadas por nativos.",
+      "items": [
+        {
+          "id": "en-55",
+          "native": "Long story short, we missed the train.",
+          "roman": "lóng stó-ri xórt, ui mist dha trein.",
+          "pt": "Resumindo a história, perdemos o trem.",
+          "tip": "Perfeita para ir direto ao ponto em uma narrativa.",
+          "example": "We got stuck in traffic, and long story short, we missed the train.",
+          "examplePt": "Ficamos presos no trânsito e, resumindo, perdemos o trem."
+        },
+        {
+          "id": "en-56",
+          "native": "Out of the blue, she called me.",
+          "roman": "aut óv dha blu, xi kóld mi.",
+          "pt": "Do nada, ela me ligou.",
+          "tip": "Expressão idiomática para algo inesperado.",
+          "example": "I hadn't seen him in years, then out of the blue he sent a message.",
+          "examplePt": "Eu não o via há anos, então do nada ele mandou uma mensagem."
+        },
+        {
+          "id": "en-57",
+          "native": "It was a blessing in disguise.",
+          "roman": "it uóz a blé-sin in dis-gaiz.",
+          "pt": "Foi um mal que veio para bem.",
+          "tip": "Usada quando algo ruim traz um resultado bom depois.",
+          "example": "Losing that job was a blessing in disguise.",
+          "examplePt": "Perder aquele emprego foi um mal que veio para bem."
+        },
+        {
+          "id": "en-58",
+          "native": "I couldn't help laughing.",
+          "roman": "ai ku-dãnt hélp lé-fin.",
+          "pt": "Eu não consegui evitar rir.",
+          "tip": "'Can't help + verbo-ing' significa não conseguir evitar.",
+          "example": "His face was so funny that I couldn't help laughing.",
+          "examplePt": "A cara dele foi tão engraçada que não consegui evitar rir."
+        },
+        {
+          "id": "en-59",
+          "native": "Let's keep in touch!",
+          "roman": "lets kip in tãtch!",
+          "pt": "Vamos manter contato!",
+          "tip": "Fechamento caloroso após boas conversas.",
+          "example": "It was great talking to you. Let's keep in touch!",
+          "examplePt": "Foi ótimo conversar com você. Vamos manter contato!"
+        },
+        {
+          "id": "en-60",
+          "native": "Practice makes progress.",
+          "roman": "prék-tis meiks prôu-grés.",
+          "pt": "A prática leva ao progresso.",
+          "tip": "Mais realista que 'perfection' para quem aprende idiomas.",
+          "example": "Don't worry about small mistakes — practice makes progress!",
+          "examplePt": "Não se preocupe com pequenos erros — a prática leva ao progresso!"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Liam",
+          "native": "You won't believe what happened to me yesterday!",
+          "roman": "",
+          "pt": "Você não vai acreditar no que aconteceu comigo ontem!"
+        },
+        {
+          "speaker": "Sofia",
+          "native": "No way! Tell me everything.",
+          "roman": "",
+          "pt": "Sério? Me conta tudo."
+        },
+        {
+          "speaker": "Liam",
+          "native": "Out of the blue, my old college friend walked into the coffee shop.",
+          "roman": "",
+          "pt": "Do nada, meu antigo amigo de faculdade entrou na cafeteria."
+        },
+        {
+          "speaker": "Sofia",
+          "native": "That's wild! Did you recognize him right away?",
+          "roman": "",
+          "pt": "Que loucura! Você o reconheceu na hora?"
+        },
+        {
+          "speaker": "Liam",
+          "native": "At first no! Then he told an old joke and I couldn't help laughing.",
+          "roman": "",
+          "pt": "De primeira não! Aí ele contou uma piada antiga e não consegui evitar rir."
+        },
+        {
+          "speaker": "Sofia",
+          "native": "What a great surprise. Long story short, you made his day!",
+          "roman": "",
+          "pt": "Que surpresa ótima. Resumindo, você alegrou o dia dele!"
+        },
+        {
+          "speaker": "Liam",
+          "native": "Definitely. We exchanged numbers and promised to keep in touch.",
+          "roman": "",
+          "pt": "Com certeza. Trocamos números e prometemos manter contato."
+        }
+      ],
+      "grammar": {
+        "title": "Tempos Narrativos em Inglês",
+        "points": [
+          "Past Continuous para cenário: 'I was waiting for the bus when...'",
+          "Past Simple para a ação principal: '...my phone rang.'",
+          "Use marcadores como 'first', 'suddenly', 'in the end' e 'long story short' para dar ritmo."
+        ]
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "en-d1",
+      "title": "Primeiro encontro no campus",
+      "level": "Iniciante",
+      "theme": "Social",
+      "situation": "Apresentações",
+      "lines": [
+        {
+          "speaker": "Mia",
+          "native": "Hi there! Is this seat taken?",
+          "roman": "",
+          "pt": "Oi! Este lugar está ocupado?"
+        },
+        {
+          "speaker": "Leo",
+          "native": "No, go right ahead!",
+          "roman": "",
+          "pt": "Não, fique à vontade!"
+        },
+        {
+          "speaker": "Mia",
+          "native": "Thanks! I'm Mia, by the way. Nice to meet you.",
+          "roman": "",
+          "pt": "Obrigada! Sou a Mia, a propósito. Prazer!"
+        },
+        {
+          "speaker": "Leo",
+          "native": "Nice to meet you, Mia. I'm Leo. Are you studying here?",
+          "roman": "",
+          "pt": "Prazer, Mia. Sou o Leo. Você estuda aqui?"
+        }
+      ]
+    },
+    {
+      "id": "en-d2",
+      "title": "Pedindo um café gelado",
+      "level": "Iniciante",
+      "theme": "Restaurante",
+      "situation": "Cafeteria",
+      "lines": [
+        {
+          "speaker": "Barista",
+          "native": "Hi! What can I get started for you?",
+          "roman": "",
+          "pt": "Oi! O que posso preparar para você?"
+        },
+        {
+          "speaker": "Noah",
+          "native": "Can I get a medium iced latte with oat milk?",
+          "roman": "",
+          "pt": "Posso pegar um latte gelado médio com leite de aveia?"
+        },
+        {
+          "speaker": "Barista",
+          "native": "For here or to go?",
+          "roman": "",
+          "pt": "Para tomar aqui ou para viagem?"
+        },
+        {
+          "speaker": "Noah",
+          "native": "To go, please. Thanks!",
+          "roman": "",
+          "pt": "Para viagem, por favor. Obrigado!"
+        }
+      ]
+    },
+    {
+      "id": "en-d3",
+      "title": "Check-in no hotel",
+      "level": "Iniciante",
+      "theme": "Viagem",
+      "situation": "Hotel",
+      "lines": [
+        {
+          "speaker": "Receptionist",
+          "native": "Welcome! How can I help you?",
+          "roman": "",
+          "pt": "Bem-vindo! Como posso ajudar?"
+        },
+        {
+          "speaker": "Sofia",
+          "native": "Hi, I have a reservation under Sofia Lima.",
+          "roman": "",
+          "pt": "Oi, tenho uma reserva em nome de Sofia Lima."
+        },
+        {
+          "speaker": "Receptionist",
+          "native": "Found it! Here's your key card. Breakfast is from 7 to 10.",
+          "roman": "",
+          "pt": "Encontrei! Aqui está seu cartão. Café das 7 às 10."
+        },
+        {
+          "speaker": "Sofia",
+          "native": "Wonderful, thank you so much!",
+          "roman": "",
+          "pt": "Maravilha, muito obrigada!"
+        }
+      ]
+    },
+    {
+      "id": "en-d4",
+      "title": "Perguntando pelo metrô",
+      "level": "Iniciante",
+      "theme": "Viagem",
+      "situation": "Direções",
+      "lines": [
+        {
+          "speaker": "Tourist",
+          "native": "Excuse me, could you tell me where the subway is?",
+          "roman": "",
+          "pt": "Com licença, poderia dizer onde fica o metrô?"
+        },
+        {
+          "speaker": "Local",
+          "native": "Sure! Walk straight and take the second left.",
+          "roman": "",
+          "pt": "Claro! Siga reto e vire na segunda à esquerda."
+        },
+        {
+          "speaker": "Tourist",
+          "native": "Is it far from here?",
+          "roman": "",
+          "pt": "Fica longe daqui?"
+        },
+        {
+          "speaker": "Local",
+          "native": "Not at all, about three minutes on foot.",
+          "roman": "",
+          "pt": "Nada disso, uns três minutos a pé."
+        }
+      ]
+    },
+    {
+      "id": "en-d5",
+      "title": "Comprando uma camiseta",
+      "level": "Iniciante",
+      "theme": "Compras",
+      "situation": "Loja de roupas",
+      "lines": [
+        {
+          "speaker": "Customer",
+          "native": "Hi, do you have this T-shirt in medium?",
+          "roman": "",
+          "pt": "Oi, vocês têm esta camiseta no tamanho médio?"
+        },
+        {
+          "speaker": "Clerk",
+          "native": "Let me look. Yes, here is one in navy blue.",
+          "roman": "",
+          "pt": "Deixe-me ver. Sim, aqui está em azul-marinho."
+        },
+        {
+          "speaker": "Customer",
+          "native": "Can I try it on?",
+          "roman": "",
+          "pt": "Posso experimentar?"
+        },
+        {
+          "speaker": "Clerk",
+          "native": "Of course, the fitting room is on your right.",
+          "roman": "",
+          "pt": "Claro, o provador fica à sua direita."
+        }
+      ]
+    },
+    {
+      "id": "en-d6",
+      "title": "Agendando um horário",
+      "level": "Básico",
+      "theme": "Cotidiano",
+      "situation": "Telefone",
+      "lines": [
+        {
+          "speaker": "Assistant",
+          "native": "Good afternoon, City Dental Clinic.",
+          "roman": "",
+          "pt": "Boa tarde, Clínica Odontológica City."
+        },
+        {
+          "speaker": "Pedro",
+          "native": "Hi, I'd like to schedule a check-up for next week.",
+          "roman": "",
+          "pt": "Oi, gostaria de agendar uma revisão para semana que vem."
+        },
+        {
+          "speaker": "Assistant",
+          "native": "We have an opening on Wednesday at 10 AM.",
+          "roman": "",
+          "pt": "Temos vaga quarta-feira às 10h."
+        },
+        {
+          "speaker": "Pedro",
+          "native": "That works perfectly. Thank you!",
+          "roman": "",
+          "pt": "Funciona perfeitamente. Obrigado!"
+        }
+      ]
+    },
+    {
+      "id": "en-d7",
+      "title": "Pedindo a conta no restaurante",
+      "level": "Básico",
+      "theme": "Restaurante",
+      "situation": "Jantar",
+      "lines": [
+        {
+          "speaker": "Clara",
+          "native": "That pasta was incredible!",
+          "roman": "",
+          "pt": "Aquela massa estava incrível!"
+        },
+        {
+          "speaker": "Waiter",
+          "native": "I'm glad you enjoyed it! Can I get you any dessert?",
+          "roman": "",
+          "pt": "Fico feliz que tenha gostado! Aceita sobremesa?"
+        },
+        {
+          "speaker": "Clara",
+          "native": "Not tonight, thanks. Could we have the check?",
+          "roman": "",
+          "pt": "Hoje não, obrigado. Podemos pedir a conta?"
+        },
+        {
+          "speaker": "Waiter",
+          "native": "I'll bring it right over.",
+          "roman": "",
+          "pt": "Trago imediatamente."
+        }
+      ]
+    },
+    {
+      "id": "en-d8",
+      "title": "Na imigração do aeroporto",
+      "level": "Básico",
+      "theme": "Viagem",
+      "situation": "Aeroporto",
+      "lines": [
+        {
+          "speaker": "Officer",
+          "native": "What is the purpose of your visit?",
+          "roman": "",
+          "pt": "Qual é o objetivo da sua visita?"
+        },
+        {
+          "speaker": "Lucas",
+          "native": "I'm here for vacation and sightseeing.",
+          "roman": "",
+          "pt": "Estou aqui de férias e para turismo."
+        },
+        {
+          "speaker": "Officer",
+          "native": "How long are you planning to stay?",
+          "roman": "",
+          "pt": "Por quanto tempo pretende ficar?"
+        },
+        {
+          "speaker": "Lucas",
+          "native": "Ten days. Here is my return ticket.",
+          "roman": "",
+          "pt": "Dez dias. Aqui está minha passagem de volta."
+        }
+      ]
+    },
+    {
+      "id": "en-d9",
+      "title": "Dúvida sobre Wi-Fi no café",
+      "level": "Iniciante",
+      "theme": "Tecnologia",
+      "situation": "Cafeteria",
+      "lines": [
+        {
+          "speaker": "Ana",
+          "native": "Excuse me, what's the Wi-Fi password?",
+          "roman": "",
+          "pt": "Com licença, qual é a senha do Wi-Fi?"
+        },
+        {
+          "speaker": "Barista",
+          "native": "It's printed at the bottom of your receipt.",
+          "roman": "",
+          "pt": "Está impressa na parte de baixo do seu recibo."
+        },
+        {
+          "speaker": "Ana",
+          "native": "Got it, thank you! Also, are there any power outlets?",
+          "roman": "",
+          "pt": "Achei, obrigada! Também tem tomadas?"
+        },
+        {
+          "speaker": "Barista",
+          "native": "Yes, along the wall by the window.",
+          "roman": "",
+          "pt": "Sim, ao longo da parede perto da janela."
+        }
+      ]
+    },
+    {
+      "id": "en-d10",
+      "title": "Combinando cinema com amigos",
+      "level": "Iniciante",
+      "theme": "Social",
+      "situation": "Lazer",
+      "lines": [
+        {
+          "speaker": "Julia",
+          "native": "Are you free this Friday evening?",
+          "roman": "",
+          "pt": "Você está livre nesta sexta à noite?"
+        },
+        {
+          "speaker": "Sam",
+          "native": "Yeah, I am! Want to catch a movie?",
+          "roman": "",
+          "pt": "Sim, estou! Quer ver um filme?"
+        },
+        {
+          "speaker": "Julia",
+          "native": "Sounds great! How about the 7:30 show?",
+          "roman": "",
+          "pt": "Ótimo! Que tal a sessão das 19h30?"
+        },
+        {
+          "speaker": "Sam",
+          "native": "Perfect, I'll grab the tickets online.",
+          "roman": "",
+          "pt": "Perfeito, vou comprar os ingressos online."
+        }
+      ]
+    },
+    {
+      "id": "en-d11",
+      "title": "Dor de cabeça na farmácia",
+      "level": "Básico",
+      "theme": "Saúde",
+      "situation": "Farmácia",
+      "lines": [
+        {
+          "speaker": "Pharmacist",
+          "native": "Hello, how can I assist you?",
+          "roman": "",
+          "pt": "Olá, como posso ajudar?"
+        },
+        {
+          "speaker": "Elena",
+          "native": "I have a headache and need something mild.",
+          "roman": "",
+          "pt": "Estou com dor de cabeça e preciso de algo leve."
+        },
+        {
+          "speaker": "Pharmacist",
+          "native": "Are you allergic to any painkillers?",
+          "roman": "",
+          "pt": "Você é alérgica a algum analgésico?"
+        },
+        {
+          "speaker": "Elena",
+          "native": "No, I'm not. Thanks for asking.",
+          "roman": "",
+          "pt": "Não, não sou. Obrigada por perguntar."
+        }
+      ]
+    },
+    {
+      "id": "en-d12",
+      "title": "Reunião diária (Daily Stand-up)",
+      "level": "Intermediário",
+      "theme": "Trabalho",
+      "situation": "Software",
+      "lines": [
+        {
+          "speaker": "Manager",
+          "native": "What did you work on yesterday?",
+          "roman": "",
+          "pt": "No que você trabalhou ontem?"
+        },
+        {
+          "speaker": "Dev",
+          "native": "I fixed the login bug and updated the unit tests.",
+          "roman": "",
+          "pt": "Corrigi o bug de login e atualizei os testes unitários."
+        },
+        {
+          "speaker": "Manager",
+          "native": "Any blockers for today?",
+          "roman": "",
+          "pt": "Algum bloqueio para hoje?"
+        },
+        {
+          "speaker": "Dev",
+          "native": "None so far. I'll start the dashboard feature next.",
+          "roman": "",
+          "pt": "Nenhum por enquanto. Vou começar a tela do painel."
+        }
+      ]
+    },
+    {
+      "id": "en-d13",
+      "title": "Pedindo ajuda no supermercado",
+      "level": "Iniciante",
+      "theme": "Compras",
+      "situation": "Supermercado",
+      "lines": [
+        {
+          "speaker": "Shopper",
+          "native": "Excuse me, which aisle is the olive oil in?",
+          "roman": "",
+          "pt": "Com licença, em qual corredor fica o azeite?"
+        },
+        {
+          "speaker": "Staff",
+          "native": "It's in aisle four, right next to the pasta.",
+          "roman": "",
+          "pt": "Fica no corredor quatro, bem ao lado das massas."
+        },
+        {
+          "speaker": "Shopper",
+          "native": "Thank you so much!",
+          "roman": "",
+          "pt": "Muito obrigado!"
+        },
+        {
+          "speaker": "Staff",
+          "native": "You're welcome! Have a nice day.",
+          "roman": "",
+          "pt": "De nada! Tenha um bom dia."
+        }
+      ]
+    },
+    {
+      "id": "en-d14",
+      "title": "Conversa sobre clima",
+      "level": "Iniciante",
+      "theme": "Cotidiano",
+      "situation": "Elevador",
+      "lines": [
+        {
+          "speaker": "Neighbor",
+          "native": "Morning! Looks like it might rain later.",
+          "roman": "",
+          "pt": "Bom dia! Parece que pode chover mais tarde."
+        },
+        {
+          "speaker": "Gabriel",
+          "native": "Yeah, I checked the forecast and brought an umbrella.",
+          "roman": "",
+          "pt": "Sim, vi a previsão e trouxe guarda-chuva."
+        },
+        {
+          "speaker": "Neighbor",
+          "native": "Smart move! Have a great day at work.",
+          "roman": "",
+          "pt": "Boa jogada! Bom dia de trabalho."
+        },
+        {
+          "speaker": "Gabriel",
+          "native": "Thanks, you too!",
+          "roman": "",
+          "pt": "Obrigado, para você também!"
+        }
+      ]
+    },
+    {
+      "id": "en-d15",
+      "title": "Troca de produto na loja",
+      "level": "Básico",
+      "theme": "Compras",
+      "situation": "Atendimento",
+      "lines": [
+        {
+          "speaker": "Customer",
+          "native": "Hi, I'd like to exchange these headphones.",
+          "roman": "",
+          "pt": "Oi, gostaria de trocar estes fones de ouvido."
+        },
+        {
+          "speaker": "Clerk",
+          "native": "Sure, is there a problem with them?",
+          "roman": "",
+          "pt": "Claro, há algum problema com eles?"
+        },
+        {
+          "speaker": "Customer",
+          "native": "The left side stopped working yesterday.",
+          "roman": "",
+          "pt": "O lado esquerdo parou de funcionar ontem."
+        },
+        {
+          "speaker": "Clerk",
+          "native": "Do you have the receipt? I'll get you a new pair.",
+          "roman": "",
+          "pt": "Tem o recibo? Vou pegar um par novo para você."
+        }
+      ]
+    },
+    {
+      "id": "en-d16",
+      "title": "Dúvida em aula universitária",
+      "level": "Intermediário",
+      "theme": "Estudos",
+      "situation": "Universidade",
+      "lines": [
+        {
+          "speaker": "Student",
+          "native": "Professor, could you clarify the second part of the assignment?",
+          "roman": "",
+          "pt": "Professor, poderia esclarecer a segunda parte do trabalho?"
+        },
+        {
+          "speaker": "Professor",
+          "native": "Yes, you should compare two case studies in at least 500 words.",
+          "roman": "",
+          "pt": "Sim, você deve comparar dois estudos de caso em pelo menos 500 palavras."
+        },
+        {
+          "speaker": "Student",
+          "native": "When is the final submission due?",
+          "roman": "",
+          "pt": "Quando é o prazo final de entrega?"
+        },
+        {
+          "speaker": "Professor",
+          "native": "Next Monday before midnight on the portal.",
+          "roman": "",
+          "pt": "Segunda que vem antes da meia-noite no portal."
+        }
+      ]
+    },
+    {
+      "id": "en-d17",
+      "title": "Entrevista de emprego",
+      "level": "Intermediário",
+      "theme": "Trabalho",
+      "situation": "Carreira",
+      "lines": [
+        {
+          "speaker": "Interviewer",
+          "native": "What is your biggest strength as a developer?",
+          "roman": "",
+          "pt": "Qual é o seu maior ponto forte como desenvolvedor?"
+        },
+        {
+          "speaker": "Candidate",
+          "native": "I break complex problems into small, testable steps.",
+          "roman": "",
+          "pt": "Eu divido problemas complexos em etapas pequenas e testáveis."
+        },
+        {
+          "speaker": "Interviewer",
+          "native": "Great! How do you handle tight deadlines?",
+          "roman": "",
+          "pt": "Ótimo! Como você lida com prazos curtos?"
+        },
+        {
+          "speaker": "Candidate",
+          "native": "I prioritize core features and communicate early with the team.",
+          "roman": "",
+          "pt": "Priorizo recursos essenciais e me comunico cedo com a equipe."
+        }
+      ]
+    },
+    {
+      "id": "en-d18",
+      "title": "Reservando mesa por telefone",
+      "level": "Básico",
+      "theme": "Restaurante",
+      "situation": "Reserva",
+      "lines": [
+        {
+          "speaker": "Host",
+          "native": "Bistro Verde, how can I help you?",
+          "roman": "",
+          "pt": "Bistro Verde, como posso ajudar?"
+        },
+        {
+          "speaker": "Mariana",
+          "native": "I'd like to book a table for four tonight at 8.",
+          "roman": "",
+          "pt": "Gostaria de reservar uma mesa para quatro hoje às 20h."
+        },
+        {
+          "speaker": "Host",
+          "native": "We have a patio table available. Under what name?",
+          "roman": "",
+          "pt": "Temos uma mesa na varanda. Em que nome?"
+        },
+        {
+          "speaker": "Mariana",
+          "native": "Mariana Souza. Thank you!",
+          "roman": "",
+          "pt": "Mariana Souza. Obrigada!"
+        }
+      ]
+    },
+    {
+      "id": "en-d19",
+      "title": "Problema técnico em chamada",
+      "level": "Básico",
+      "theme": "Tecnologia",
+      "situation": "Videoconferência",
+      "lines": [
+        {
+          "speaker": "Tom",
+          "native": "Hey, can you hear me okay?",
+          "roman": "",
+          "pt": "Ei, você consegue me ouvir bem?"
+        },
+        {
+          "speaker": "Nina",
+          "native": "You're breaking up a little. Could you switch off your video?",
+          "roman": "",
+          "pt": "Seu áudio está cortando. Pode desligar o vídeo?"
+        },
+        {
+          "speaker": "Tom",
+          "native": "Sure, let me try that. Better now?",
+          "roman": "",
+          "pt": "Claro, vou tentar. Melhor agora?"
+        },
+        {
+          "speaker": "Nina",
+          "native": "Much better! Crystal clear.",
+          "roman": "",
+          "pt": "Muito melhor! Bem nítido."
+        }
+      ]
+    },
+    {
+      "id": "en-d20",
+      "title": "Falando sobre hobbies",
+      "level": "Iniciante",
+      "theme": "Cultura",
+      "situation": "Conversa livre",
+      "lines": [
+        {
+          "speaker": "Owen",
+          "native": "What do you usually do on weekends?",
+          "roman": "",
+          "pt": "O que você costuma fazer nos fins de semana?"
+        },
+        {
+          "speaker": "Lia",
+          "native": "I love reading sci-fi novels and playing table tennis.",
+          "roman": "",
+          "pt": "Adoro ler ficção científica e jogar tênis de mesa."
+        },
+        {
+          "speaker": "Owen",
+          "native": "Table tennis? That's awesome! How long have you played?",
+          "roman": "",
+          "pt": "Tênis de mesa? Incrível! Há quanto tempo joga?"
+        },
+        {
+          "speaker": "Lia",
+          "native": "For about three years now.",
+          "roman": "",
+          "pt": "Há cerca de três anos."
+        }
+      ]
+    },
+    {
+      "id": "en-d21",
+      "title": "Comprando passagem de trem",
+      "level": "Básico",
+      "theme": "Viagem",
+      "situation": "Estação",
+      "lines": [
+        {
+          "speaker": "Traveler",
+          "native": "One round-trip ticket to Oxford, please.",
+          "roman": "",
+          "pt": "Uma passagem de ida e volta para Oxford, por favor."
+        },
+        {
+          "speaker": "Agent",
+          "native": "Would you like standard or first class?",
+          "roman": "",
+          "pt": "Prefere classe econômica ou primeira classe?"
+        },
+        {
+          "speaker": "Traveler",
+          "native": "Standard is fine. Which platform does it leave from?",
+          "roman": "",
+          "pt": "Econômica está ótimo. De qual plataforma sai?"
+        },
+        {
+          "speaker": "Agent",
+          "native": "Platform 5. The next train departs in ten minutes.",
+          "roman": "",
+          "pt": "Plataforma 5. O próximo trem sai em dez minutos."
+        }
+      ]
+    },
+    {
+      "id": "en-d22",
+      "title": "Feedback de projeto",
+      "level": "Intermediário",
+      "theme": "Trabalho",
+      "situation": "Revisão",
+      "lines": [
+        {
+          "speaker": "Lead",
+          "native": "I reviewed your prototype. The layout feels very clean.",
+          "roman": "",
+          "pt": "Revisei seu protótipo. O layout está muito limpo."
+        },
+        {
+          "speaker": "Designer",
+          "native": "Thanks! I'm really glad you liked it.",
+          "roman": "",
+          "pt": "Obrigado! Fico feliz que tenha gostado."
+        },
+        {
+          "speaker": "Lead",
+          "native": "One small suggestion: increase contrast on the secondary buttons.",
+          "roman": "",
+          "pt": "Uma sugestão: aumente o contraste dos botões secundários."
+        },
+        {
+          "speaker": "Designer",
+          "native": "Makes total sense. I'll update it right away.",
+          "roman": "",
+          "pt": "Faz todo sentido. Vou atualizar agora mesmo."
+        }
+      ]
+    },
+    {
+      "id": "en-d23",
+      "title": "Pedindo água na academia",
+      "level": "Iniciante",
+      "theme": "Saúde",
+      "situation": "Academia",
+      "lines": [
+        {
+          "speaker": "Victor",
+          "native": "Excuse me, are you using this bench?",
+          "roman": "",
+          "pt": "Com licença, você está usando este banco?"
+        },
+        {
+          "speaker": "Grace",
+          "native": "I have one more set left, then it's all yours.",
+          "roman": "",
+          "pt": "Só falta mais uma série, depois é todo seu."
+        },
+        {
+          "speaker": "Victor",
+          "native": "No rush at all! Thanks.",
+          "roman": "",
+          "pt": "Sem pressa nenhuma! Obrigado."
+        },
+        {
+          "speaker": "Grace",
+          "native": "Sure thing! I'll wipe it down when I finish.",
+          "roman": "",
+          "pt": "Tranquilo! Vou higienizar quando terminar."
+        }
+      ]
+    },
+    {
+      "id": "en-d24",
+      "title": "Planejando viagem de férias",
+      "level": "Intermediário",
+      "theme": "Viagem",
+      "situation": "Planejamento",
+      "lines": [
+        {
+          "speaker": "Sara",
+          "native": "Have you decided where to go this summer?",
+          "roman": "",
+          "pt": "Você decidiu para onde ir neste verão?"
+        },
+        {
+          "speaker": "Daniel",
+          "native": "I'm torn between Japan and Portugal.",
+          "roman": "",
+          "pt": "Estou em dúvida entre Japão e Portugal."
+        },
+        {
+          "speaker": "Sara",
+          "native": "Both are amazing! Japan has great transit and Portugal is super sunny.",
+          "roman": "",
+          "pt": "Ambos são incríveis! O Japão tem ótimo transporte e Portugal é bem ensolarado."
+        },
+        {
+          "speaker": "Daniel",
+          "native": "True! I'm leaning toward Portugal for the food.",
+          "roman": "",
+          "pt": "Verdade! Estou inclinado a ir para Portugal pela comida."
+        }
+      ]
+    },
+    {
+      "id": "en-d25",
+      "title": "Discutindo um livro",
+      "level": "Intermediário",
+      "theme": "Cultura",
+      "situation": "Literatura",
+      "lines": [
+        {
+          "speaker": "Chloe",
+          "native": "Did you finish the book I lent you?",
+          "roman": "",
+          "pt": "Você terminou o livro que te emprestei?"
+        },
+        {
+          "speaker": "Rafael",
+          "native": "I did! The twist at the end caught me completely off guard.",
+          "roman": "",
+          "pt": "Terminei! A reviravolta no final me pegou totalmente de surpresa."
+        },
+        {
+          "speaker": "Chloe",
+          "native": "Right? I couldn't put it down.",
+          "roman": "",
+          "pt": "Né? Eu não conseguia largar."
+        },
+        {
+          "speaker": "Rafael",
+          "native": "Do you have another recommendation by the same author?",
+          "roman": "",
+          "pt": "Tem outra recomendação do mesmo autor?"
+        }
+      ]
+    },
+    {
+      "id": "en-d26",
+      "title": "Alugando um carro",
+      "level": "Básico",
+      "theme": "Viagem",
+      "situation": "Locadora",
+      "lines": [
+        {
+          "speaker": "Agent",
+          "native": "May I see your driver's license and credit card?",
+          "roman": "",
+          "pt": "Posso ver sua carteira de motorista e cartão de crédito?"
+        },
+        {
+          "speaker": "Andre",
+          "native": "Here you go. Is full insurance included?",
+          "roman": "",
+          "pt": "Aqui está. O seguro total está incluído?"
+        },
+        {
+          "speaker": "Agent",
+          "native": "It's optional, or you can add it for twenty dollars a day.",
+          "roman": "",
+          "pt": "É opcional, ou pode adicionar por vinte dólares ao dia."
+        },
+        {
+          "speaker": "Andre",
+          "native": "I'll take the basic coverage, thanks.",
+          "roman": "",
+          "pt": "Vou ficar com a cobertura básica, obrigado."
+        }
+      ]
+    },
+    {
+      "id": "en-d27",
+      "title": "Estudando em biblioteca",
+      "level": "Básico",
+      "theme": "Estudos",
+      "situation": "Biblioteca",
+      "lines": [
+        {
+          "speaker": "Student A",
+          "native": "Hey, could you watch my laptop for a minute?",
+          "roman": "",
+          "pt": "Ei, poderia olhar meu notebook por um minuto?"
+        },
+        {
+          "speaker": "Student B",
+          "native": "Of course, no problem!",
+          "roman": "",
+          "pt": "Claro, sem problema!"
+        },
+        {
+          "speaker": "Student A",
+          "native": "Thanks! I'm just grabbing a book from the second floor.",
+          "roman": "",
+          "pt": "Valeu! Só vou pegar um livro no segundo andar."
+        },
+        {
+          "speaker": "Student B",
+          "native": "Take your time.",
+          "roman": "",
+          "pt": "Fique à vontade."
+        }
+      ]
+    },
+    {
+      "id": "en-d28",
+      "title": "Elogiando uma apresentação",
+      "level": "Intermediário",
+      "theme": "Trabalho",
+      "situation": "Conferência",
+      "lines": [
+        {
+          "speaker": "Attendee",
+          "native": "That was a fantastic talk! Loved the live demo.",
+          "roman": "",
+          "pt": "Foi uma palestra fantástica! Adorei a demo ao vivo."
+        },
+        {
+          "speaker": "Speaker",
+          "native": "Thank you! I'm really glad the demo worked smoothly.",
+          "roman": "",
+          "pt": "Obrigado! Fico muito feliz que a demo tenha funcionado bem."
+        },
+        {
+          "speaker": "Attendee",
+          "native": "Are the slides available anywhere?",
+          "roman": "",
+          "pt": "Os slides estão disponíveis em algum lugar?"
+        },
+        {
+          "speaker": "Speaker",
+          "native": "Yes, I'll post them on our website tonight.",
+          "roman": "",
+          "pt": "Sim, vou publicar em nosso site hoje à noite."
+        }
+      ]
+    },
+    {
+      "id": "en-d29",
+      "title": "Pequeno atraso no trânsito",
+      "level": "Iniciante",
+      "theme": "Cotidiano",
+      "situation": "Mensagem",
+      "lines": [
+        {
+          "speaker": "Lucas",
+          "native": "Hey, I'm running about ten minutes late.",
+          "roman": "",
+          "pt": "Ei, estou cerca de dez minutos atrasado."
+        },
+        {
+          "speaker": "Julia",
+          "native": "No worries! The traffic is awful today.",
+          "roman": "",
+          "pt": "Sem problemas! O trânsito está péssimo hoje."
+        },
+        {
+          "speaker": "Lucas",
+          "native": "Thanks for understanding. I'll grab us two coffees on the way.",
+          "roman": "",
+          "pt": "Obrigado por entender. Vou pegar dois cafés no caminho."
+        },
+        {
+          "speaker": "Julia",
+          "native": "You're the best!",
+          "roman": "",
+          "pt": "Você é o melhor!"
+        }
+      ]
+    },
+    {
+      "id": "en-d30",
+      "title": "Despedida no aeroporto",
+      "level": "Intermediário",
+      "theme": "Social",
+      "situation": "Viagem",
+      "lines": [
+        {
+          "speaker": "Maya",
+          "native": "Have a safe flight! Text me when you land.",
+          "roman": "",
+          "pt": "Tenha um bom voo! Me mande mensagem quando pousar."
+        },
+        {
+          "speaker": "Pedro",
+          "native": "I definitely will. Thanks for an unforgettable week!",
+          "roman": "",
+          "pt": "Pode deixar. Obrigado por uma semana inesquecível!"
+        },
+        {
+          "speaker": "Maya",
+          "native": "Keep in touch, okay? Let's meet again soon.",
+          "roman": "",
+          "pt": "Mantenha contato, ok? Vamos nos ver de novo em breve."
+        },
+        {
+          "speaker": "Pedro",
+          "native": "I'm looking forward to it already!",
+          "roman": "",
+          "pt": "Já estou ansioso por isso!"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "pt": "Posso pegar um café para viagem?",
+      "tokens": [
+        "Can",
+        "I",
+        "get",
+        "a",
+        "coffee",
+        "to",
+        "go?"
+      ],
+      "answer": "Can I get a coffee to go?"
+    },
+    {
+      "pt": "Onde fica o metrô mais próximo?",
+      "tokens": [
+        "Where",
+        "is",
+        "the",
+        "nearest",
+        "subway?"
+      ],
+      "answer": "Where is the nearest subway?"
+    },
+    {
+      "pt": "Eu costumo acordar cedo.",
+      "tokens": [
+        "I",
+        "usually",
+        "wake",
+        "up",
+        "early."
+      ],
+      "answer": "I usually wake up early."
+    },
+    {
+      "pt": "Você poderia repetir isso?",
+      "tokens": [
+        "Could",
+        "you",
+        "repeat",
+        "that?"
+      ],
+      "answer": "Could you repeat that?"
+    },
+    {
+      "pt": "Vamos agendar uma reunião.",
+      "tokens": [
+        "Let's",
+        "schedule",
+        "a",
+        "meeting."
+      ],
+      "answer": "Let's schedule a meeting."
+    },
+    {
+      "pt": "Isso faz muito sentido.",
+      "tokens": [
+        "That",
+        "makes",
+        "a",
+        "lot",
+        "of",
+        "sense."
+      ],
+      "answer": "That makes a lot of sense."
+    }
+  ],
+  "phonetics": [
+    {
+      "title": "Som do TH surdo (/θ/)",
+      "desc": "Ponta da língua entre os dentes, assoprando sem vibrar a garganta.",
+      "pairs": [
+        {
+          "word": "Think",
+          "hint": "Pensar"
+        },
+        {
+          "word": "Thank you",
+          "hint": "Obrigado"
+        },
+        {
+          "word": "Three",
+          "hint": "Três"
+        },
+        {
+          "word": "Path",
+          "hint": "Caminho"
+        }
+      ]
+    },
+    {
+      "title": "Som do TH sonoro (/ð/)",
+      "desc": "Mesma posição entre os dentes, vibrando as cordas vocais.",
+      "pairs": [
+        {
+          "word": "This",
+          "hint": "Este/Isto"
+        },
+        {
+          "word": "Brother",
+          "hint": "Irmão"
+        },
+        {
+          "word": "Weather",
+          "hint": "Clima"
+        },
+        {
+          "word": "Together",
+          "hint": "Juntos"
+        }
+      ]
+    },
+    {
+      "title": "Vogal curta vs. longa (/ɪ/ vs /iː/)",
+      "desc": "Pequenas mudanças de duração trocam completamente a palavra.",
+      "pairs": [
+        {
+          "word": "Ship",
+          "hint": "Navio (curto)"
+        },
+        {
+          "word": "Sheep",
+          "hint": "Ovelha (longo)"
+        },
+        {
+          "word": "Live",
+          "hint": "Morar"
+        },
+        {
+          "word": "Leave",
+          "hint": "Partir"
+        }
+      ]
+    },
+    {
+      "title": "Phrasal Verbs Essenciais",
+      "desc": "Verbos combinados com preposições que ganham novo sentido.",
+      "pairs": [
+        {
+          "word": "Give up",
+          "hint": "Desistir"
+        },
+        {
+          "word": "Figure out",
+          "hint": "Descobrir"
+        },
+        {
+          "word": "Look forward to",
+          "hint": "Estar ansioso"
+        },
+        {
+          "word": "Wrap up",
+          "hint": "Encerrar"
+        }
+      ]
+    }
+  ]
+}

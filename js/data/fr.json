@@ -1,0 +1,2130 @@
+{
+  "id": "fr",
+  "name": "Francês",
+  "nativeName": "Français",
+  "tagline": "Francês do A1 ao B2 com pronúncia natural, gramática prática e diálogos autênticos.",
+  "units": [
+    {
+      "num": 1,
+      "title": "Polidez e Apresentação",
+      "level": "A1 · Iniciante",
+      "desc": "A etiqueta francesa: sempre comece com 'Bonjour'.",
+      "items": [
+        {
+          "id": "fr-1",
+          "native": "Bonjour, comment allez-vous ?",
+          "roman": "bon-jur, co-mãn ta-lê vu",
+          "pt": "Olá, como vai o(a) senhor(a)?",
+          "tip": "Liaison: o 't' de comment liga ao 'a' de allez.",
+          "example": "Bonjour madame, comment allez-vous ?",
+          "examplePt": "Bom dia senhora, como vai?"
+        },
+        {
+          "id": "fr-2",
+          "native": "Ça va très bien, merci !",
+          "roman": "sa va tré biãn, mér-si",
+          "pt": "Tudo ótimo, obrigado(a)!",
+          "tip": "'Ça va ?' é a forma mais comum entre amigos.",
+          "example": "Salut ! Ça va ? — Très bien, merci !",
+          "examplePt": "Oi! Tudo bem? — Tudo ótimo, obrigado!"
+        },
+        {
+          "id": "fr-3",
+          "native": "Enchanté de vous rencontrer.",
+          "roman": "ãn-shãn-tê de vu rãn-con-trê",
+          "pt": "Prazer em conhecer você.",
+          "tip": "No feminino escreve-se 'Enchantée'.",
+          "example": "Je m'appelle Clara. Enchantée !",
+          "examplePt": "Eu me chamo Clara. Prazer!"
+        },
+        {
+          "id": "fr-4",
+          "native": "S'il vous plaît",
+          "roman": "sil vu plé",
+          "pt": "Por favor (formal)",
+          "tip": "Entre amigos use 's'il te plaît'.",
+          "example": "Un café, s'il vous plaît.",
+          "examplePt": "Um café, por favor."
+        },
+        {
+          "id": "fr-5",
+          "native": "Je ne comprends pas.",
+          "roman": "jê ne con-prãn pa",
+          "pt": "Eu não entendo.",
+          "tip": "O 's' final de comprends e pas é mudo.",
+          "example": "Pardon, je ne comprends pas.",
+          "examplePt": "Desculpe, eu não entendo."
+        },
+        {
+          "id": "fr-6",
+          "native": "Excusez-moi",
+          "roman": "eks-cu-zê mua",
+          "pt": "Com licença / Desculpe",
+          "tip": "Use antes de fazer qualquer pergunta.",
+          "example": "Excusez-moi, vous avez l'heure ?",
+          "examplePt": "Com licença, você tem horas?"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camille",
+          "native": "Bonjour ! Je m'appelle Camille. Enchantée !",
+          "roman": "",
+          "pt": "Olá! Eu me chamo Camille. Prazer!"
+        },
+        {
+          "speaker": "Pedro",
+          "native": "Bonjour Camille ! Comment allez-vous ?",
+          "roman": "",
+          "pt": "Olá Camille! Como vai?"
+        },
+        {
+          "speaker": "Camille",
+          "native": "Ça va très bien, merci ! Et vous ?",
+          "roman": "",
+          "pt": "Tudo ótimo, obrigada! E você?"
+        },
+        {
+          "speaker": "Pedro",
+          "native": "Très bien aussi, merci !",
+          "roman": "",
+          "pt": "Muito bem também, obrigado!"
+        }
+      ],
+      "grammar": {
+        "title": "Tu vs. Vous e a Negação ne... pas",
+        "points": [
+          "Use 'vous' para formalidade, desconhecidos ou plural; use 'tu' com amigos e família.",
+          "A negação envolve o verbo: 'Je comprends' → 'Je ne comprends pas'.",
+          "Muitas consoantes finais (s, t, d, p, x) não são pronunciadas em francês."
+        ],
+        "culture": "Na França, entrar em uma loja, padaria ou elevador sem dizer 'Bonjour' é considerado indelicado."
+      }
+    },
+    {
+      "num": 2,
+      "title": "Boulangerie, Café e Bistrô",
+      "level": "A1 · Cotidiano",
+      "desc": "Pedir croissants, cafés e a conta em Paris.",
+      "items": [
+        {
+          "id": "fr-7",
+          "native": "Je voudrais un croissant.",
+          "roman": "jê vu-dré ãn croa-sãn",
+          "pt": "Eu gostaria de um croissant.",
+          "tip": "'Je voudrais' é muito mais educado que 'Je veux'.",
+          "example": "Bonjour, je voudrais un croissant.",
+          "examplePt": "Bom dia, gostaria de um croissant."
+        },
+        {
+          "id": "fr-8",
+          "native": "L'addition, s'il vous plaît.",
+          "roman": "la-di-siõn, sil vu plé",
+          "pt": "A conta, por favor.",
+          "tip": "O final '-tion' soa como 'siõn'.",
+          "example": "Excusez-moi, l'addition, s'il vous plaît.",
+          "examplePt": "Com licença, a conta por favor."
+        },
+        {
+          "id": "fr-9",
+          "native": "C'est délicieux !",
+          "roman": "sé dê-li-siêu",
+          "pt": "Está delicioso!",
+          "tip": "O 'x' final é mudo.",
+          "example": "Ce fromage, c'est délicieux !",
+          "examplePt": "Este queijo está delicioso!"
+        },
+        {
+          "id": "fr-10",
+          "native": "Combien ça coûte ?",
+          "roman": "con-biãn sa cut",
+          "pt": "Quanto custa isso?",
+          "tip": "Ou simplesmente 'C'est combien ?'.",
+          "example": "Pardon, combien ça coûte ?",
+          "examplePt": "Com licença, quanto custa?"
+        },
+        {
+          "id": "fr-11",
+          "native": "Une carafe d'eau",
+          "roman": "un ca-raf dô",
+          "pt": "Uma jarra de água da torneira",
+          "tip": "Sempre gratuita em restaurantes franceses.",
+          "example": "Nous voudrions une carafe d'eau.",
+          "examplePt": "Gostaríamos de uma jarra de água."
+        },
+        {
+          "id": "fr-12",
+          "native": "La carte, s'il vous plaît.",
+          "roman": "la cart, sil vu plé",
+          "pt": "O cardápio, por favor.",
+          "tip": "'La carte' é o cardápio à la carte.",
+          "example": "Pourrais-je voir la carte ?",
+          "examplePt": "Poderia ver o cardápio?"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Cliente",
+          "native": "Bonjour ! Je voudrais un croissant et un café.",
+          "roman": "",
+          "pt": "Bom dia! Gostaria de um croissant e um café."
+        },
+        {
+          "speaker": "Padeiro",
+          "native": "Voilà ! Ce sera tout ?",
+          "roman": "",
+          "pt": "Aqui está! Será só isso?"
+        },
+        {
+          "speaker": "Cliente",
+          "native": "Oui, merci. Combien ça coûte ?",
+          "roman": "",
+          "pt": "Sim, obrigado. Quanto custa?"
+        },
+        {
+          "speaker": "Padeiro",
+          "native": "Trois euros cinquante, s'il vous plaît.",
+          "roman": "",
+          "pt": "Três euros e cinquenta, por favor."
+        }
+      ],
+      "grammar": {
+        "title": "Artigos Indefinidos un / une / des",
+        "points": [
+          "Masculino singular: un croissant, un café.",
+          "Feminino singular: une baguette, une carafe.",
+          "Plural: des croissants (o 's' é mudo, mas indica plural)."
+        ],
+        "culture": "Em restaurantes franceses, você pode pedir 'une carafe d'eau' gratuitamente em vez de água engarrafada."
+      }
+    },
+    {
+      "num": 3,
+      "title": "Viagem, Metrô e Direções",
+      "level": "A2 · Prático",
+      "desc": "Se deslocar por Paris, estações de trem e hotéis.",
+      "items": [
+        {
+          "id": "fr-13",
+          "native": "Où est la station de métro ?",
+          "roman": "u é la sta-siõn de mê-trô",
+          "pt": "Onde fica a estação de metrô?",
+          "tip": "'Où' com acento significa onde; 'ou' sem acento é 'ou'.",
+          "example": "Excusez-moi, où est la station de métro ?",
+          "examplePt": "Com licença, onde fica o metrô?"
+        },
+        {
+          "id": "fr-14",
+          "native": "Tout droit, puis à gauche.",
+          "roman": "tu drua, pui a gôsh",
+          "pt": "Siga reto, depois à esquerda.",
+          "tip": "'À droite' significa à direita.",
+          "example": "Allez tout droit, puis à gauche.",
+          "examplePt": "Siga reto, depois à esquerda."
+        },
+        {
+          "id": "fr-15",
+          "native": "J'ai une réservation.",
+          "roman": "jé un rê-zer-va-siõn",
+          "pt": "Eu tenho uma reserva.",
+          "tip": "Essencial em hotéis.",
+          "example": "Bonjour, j'ai une réservation au nom de Silva.",
+          "examplePt": "Bom dia, tenho uma reserva no nome Silva."
+        },
+        {
+          "id": "fr-16",
+          "native": "Un billet aller-retour",
+          "roman": "ãn bi-yé a-lê re-tur",
+          "pt": "Uma passagem de ida e volta",
+          "tip": "'Aller simple' é só ida.",
+          "example": "Je voudrais un billet aller-retour pour Lyon.",
+          "examplePt": "Quero uma passagem de ida e volta para Lyon."
+        },
+        {
+          "id": "fr-17",
+          "native": "C'est loin d'ici ?",
+          "roman": "sé luãn di-si",
+          "pt": "É longe daqui?",
+          "tip": "Resposta: 'Non, c'est tout près'.",
+          "example": "Le musée, c'est loin d'ici ?",
+          "examplePt": "O museu é longe daqui?"
+        },
+        {
+          "id": "fr-18",
+          "native": "Le petit déjeuner est inclus ?",
+          "roman": "le pe-ti dê-je-nê é tãn-clu",
+          "pt": "O café da manhã está incluído?",
+          "tip": "Liaison entre est e inclus.",
+          "example": "Le petit déjeuner est inclus dans le prix ?",
+          "examplePt": "O café está incluído no preço?"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Turista",
+          "native": "Excusez-moi, où est la station de métro ?",
+          "roman": "",
+          "pt": "Com licença, onde fica o metrô?"
+        },
+        {
+          "speaker": "Local",
+          "native": "Tout droit, puis à gauche au feu rouge.",
+          "roman": "",
+          "pt": "Siga reto, depois à esquerda no semáforo."
+        },
+        {
+          "speaker": "Turista",
+          "native": "C'est loin d'ici ?",
+          "roman": "",
+          "pt": "É longe daqui?"
+        },
+        {
+          "speaker": "Local",
+          "native": "Non, environ cinq minutes à pied.",
+          "roman": "",
+          "pt": "Não, cerca de cinco minutos a pé."
+        }
+      ],
+      "grammar": {
+        "title": "Acento Grave em Où e Preposições de Cidade",
+        "points": [
+          "Use 'à' para cidades: à Paris, à Lyon, à Marseille.",
+          "Use 'en' para países femininos: en France, en Italie.",
+          "Use 'au' para países masculinos: au Brésil, au Japon."
+        ],
+        "culture": "Os trens TGV da França ligam cidades distantes em alta velocidade; valide ou confira seu bilhete antes de embarcar."
+      }
+    },
+    {
+      "num": 4,
+      "title": "Compras, Roupas e Pagamento",
+      "level": "A2 · Cotidiano",
+      "desc": "Experimentar roupas, perguntar tamanhos e pagar.",
+      "items": [
+        {
+          "id": "fr-19",
+          "native": "Je peux essayer ?",
+          "roman": "jê pêu e-sé-yê",
+          "pt": "Posso experimentar?",
+          "tip": "Essayer = tentar / experimentar roupa.",
+          "example": "Excusez-moi, je peux essayer cette veste ?",
+          "examplePt": "Com licença, posso experimentar esta jaqueta?"
+        },
+        {
+          "id": "fr-20",
+          "native": "Vous avez une taille plus grande ?",
+          "roman": "vu za-vê un tai plu grãnd",
+          "pt": "Tem um tamanho maior?",
+          "tip": "Troque por 'plus petite' para menor.",
+          "example": "Vous avez une taille plus grande en bleu ?",
+          "examplePt": "Tem um tamanho maior em azul?"
+        },
+        {
+          "id": "fr-21",
+          "native": "Je regarde seulement, merci.",
+          "roman": "jê re-gard seul-mãn, mér-si",
+          "pt": "Estou só olhando, obrigado.",
+          "tip": "Resposta educada ao vendedor.",
+          "example": "Non merci, je regarde seulement.",
+          "examplePt": "Não obrigado, estou só olhando."
+        },
+        {
+          "id": "fr-22",
+          "native": "Par carte, s'il vous plaît.",
+          "roman": "par cart, sil vu plé",
+          "pt": "No cartão, por favor.",
+          "tip": "'En espèces' significa em dinheiro.",
+          "example": "Je peux payer par carte ?",
+          "examplePt": "Posso pagar no cartão?"
+        },
+        {
+          "id": "fr-23",
+          "native": "C'est trop cher.",
+          "roman": "sé trô shér",
+          "pt": "Está caro demais.",
+          "tip": "Oposto: 'pas cher' (barato).",
+          "example": "Ce manteau est un peu trop cher.",
+          "examplePt": "Este casaco está um pouco caro demais."
+        },
+        {
+          "id": "fr-24",
+          "native": "Un ticket de caisse",
+          "roman": "ãn ti-ké de kés",
+          "pt": "Um recibo / comprovante",
+          "tip": "Útil para trocas.",
+          "example": "Je voudrais un ticket de caisse.",
+          "examplePt": "Gostaria do recibo."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Cliente",
+          "native": "Bonjour, je peux essayer cette chemise ?",
+          "roman": "",
+          "pt": "Bom dia, posso experimentar esta camisa?"
+        },
+        {
+          "speaker": "Vendedora",
+          "native": "Bien sûr ! Les cabines sont au fond.",
+          "roman": "",
+          "pt": "Claro! Os provadores ficam lá no fundo."
+        },
+        {
+          "speaker": "Cliente",
+          "native": "Vous avez la taille M ?",
+          "roman": "",
+          "pt": "Vocês têm o tamanho M?"
+        },
+        {
+          "speaker": "Vendedora",
+          "native": "Oui, je vous l'apporte tout de suite.",
+          "roman": "",
+          "pt": "Sim, trago para você imediatamente."
+        }
+      ],
+      "grammar": {
+        "title": "Adjetivos Demonstrativos ce / cet / cette / ces",
+        "points": [
+          "Masculino (consoante): ce livre. Masculino (vogal/h): cet hôtel.",
+          "Feminino singular: cette chemise.",
+          "Plural (ambos os gêneros): ces chaussures."
+        ],
+        "culture": "Na França, o período oficial de liquidações (les soldes) acontece duas vezes ao ano, no inverno e no verão."
+      }
+    },
+    {
+      "num": 5,
+      "title": "Trabalho, Reuniões e E-mails",
+      "level": "B1 · Profissional",
+      "desc": "Comunicação elegante em reuniões e projetos em francês.",
+      "items": [
+        {
+          "id": "fr-25",
+          "native": "On commence la réunion ?",
+          "roman": "on co-mãns la rê-u-niõn",
+          "pt": "Vamos começar a reunião?",
+          "tip": "'On' substitui 'nous' na fala cotidiana.",
+          "example": "Tout le monde est là ? On commence ?",
+          "examplePt": "Todo mundo está aqui? Começamos?"
+        },
+        {
+          "id": "fr-26",
+          "native": "Pouvez-vous partager votre écran ?",
+          "roman": "pu-vê vu par-ta-jê vótr ê-crãn",
+          "pt": "Pode compartilhar sua tela?",
+          "tip": "Essencial em videochamadas.",
+          "example": "Pouvez-vous partager votre écran maintenant ?",
+          "examplePt": "Pode compartilhar sua tela agora?"
+        },
+        {
+          "id": "fr-27",
+          "native": "Je vous tiens au courant.",
+          "roman": "jê vu tiãn ô cu-rãn",
+          "pt": "Eu mantenho você informado(a).",
+          "tip": "Expressão muito usada em e-mails.",
+          "example": "Merci, je vous tiens au courant demain.",
+          "examplePt": "Obrigado, mantenho você informado amanhã."
+        },
+        {
+          "id": "fr-28",
+          "native": "Quelle est la date limite ?",
+          "roman": "kél é la dat li-mit",
+          "pt": "Qual é o prazo final?",
+          "tip": "Também usa-se 'l'échéance'.",
+          "example": "Quelle est la date limite pour ce projet ?",
+          "examplePt": "Qual é o prazo deste projeto?"
+        },
+        {
+          "id": "fr-29",
+          "native": "C'est noté, merci.",
+          "roman": "sé nô-tê, mér-si",
+          "pt": "Anotado, obrigado.",
+          "tip": "Confirmação clara e educada.",
+          "example": "Parfait, c'est noté, merci beaucoup.",
+          "examplePt": "Perfeito, anotado, muito obrigado."
+        },
+        {
+          "id": "fr-30",
+          "native": "Bon courage !",
+          "roman": "bon cu-raj",
+          "pt": "Boa sorte! / Força!",
+          "tip": "Muito usada entre colegas.",
+          "example": "Pour la présentation, bon courage !",
+          "examplePt": "Para a apresentação, força!"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Claire",
+          "native": "Bonjour à tous, pouvez-vous partager votre écran ?",
+          "roman": "",
+          "pt": "Bom dia a todos, podem compartilhar a tela?"
+        },
+        {
+          "speaker": "Rafael",
+          "native": "Oui, tout de suite ! Vous voyez les slides ?",
+          "roman": "",
+          "pt": "Sim, agora mesmo! Conseguem ver os slides?"
+        },
+        {
+          "speaker": "Claire",
+          "native": "Parfait. Quelle est la date limite de livraison ?",
+          "roman": "",
+          "pt": "Perfeito. Qual é o prazo de entrega?"
+        },
+        {
+          "speaker": "Rafael",
+          "native": "Vendredi prochain. Je vous tiens au courant.",
+          "roman": "",
+          "pt": "Sexta que vem. Mantenho você informado."
+        }
+      ],
+      "grammar": {
+        "title": "O Pronome On na Fala Moderna",
+        "points": [
+          "'On' + verbo na 3ª pessoa do singular equivale a 'a gente / nós': On y va ! (Vamos!).",
+          "Em e-mails formais, prefira 'nous': 'Nous restons à votre disposition'."
+        ],
+        "culture": "O horário de almoço na França costuma ser mais longo e respeitado; evita-se marcar reuniões entre 12h e 14h."
+      }
+    },
+    {
+      "num": 6,
+      "title": "Saúde, Farmácia e Bem-Estar",
+      "level": "B1 · Essencial",
+      "desc": "Descrever sintomas e pedir orientação em farmácias francesas.",
+      "items": [
+        {
+          "id": "fr-31",
+          "native": "J'ai mal à la tête.",
+          "roman": "jé mal a la tét",
+          "pt": "Estou com dor de cabeça.",
+          "tip": "Use 'J'ai mal à...' para dores no corpo.",
+          "example": "J'ai mal à la tête depuis ce matin.",
+          "examplePt": "Estou com dor de cabeça desde manhã."
+        },
+        {
+          "id": "fr-32",
+          "native": "Où est la pharmacie ?",
+          "roman": "u é la far-ma-si",
+          "pt": "Onde fica a farmácia?",
+          "tip": "Identificada pela cruz verde luminosa.",
+          "example": "Y a-t-il une pharmacie ouverte ici ?",
+          "examplePt": "Há uma farmácia aberta aqui?"
+        },
+        {
+          "id": "fr-33",
+          "native": "J'ai de la fièvre.",
+          "roman": "jé de la fiévr",
+          "pt": "Estou com febre.",
+          "tip": "De la = partitivo feminino.",
+          "example": "Je crois que j'ai de la fièvre.",
+          "examplePt": "Acho que estou com febre."
+        },
+        {
+          "id": "fr-34",
+          "native": "Il faut une ordonnance ?",
+          "roman": "il fô un ór-do-nãns",
+          "pt": "Precisa de receita médica?",
+          "tip": "'Ordonnance' = receita médica.",
+          "example": "Il faut une ordonnance pour ce sirop ?",
+          "examplePt": "Precisa de receita para este xarope?"
+        },
+        {
+          "id": "fr-35",
+          "native": "Je suis allergique.",
+          "roman": "jê sui a-lér-jik",
+          "pt": "Eu sou alérgico(a).",
+          "tip": "Siga com 'à' + substância.",
+          "example": "Je suis allergique à la pénicilline.",
+          "examplePt": "Sou alérgico a penicilina."
+        },
+        {
+          "id": "fr-36",
+          "native": "Reposez-vous bien.",
+          "roman": "re-pô-zê vu biãn",
+          "pt": "Descanse bem.",
+          "tip": "Voto carinhoso de recuperação.",
+          "example": "Buvez de l'eau et reposez-vous bien.",
+          "examplePt": "Beba água e descanse bem."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Paciente",
+          "native": "Bonjour, j'ai mal à la gorge et un peu de fièvre.",
+          "roman": "",
+          "pt": "Bom dia, estou com dor de garganta e um pouco de febre."
+        },
+        {
+          "speaker": "Farmacêutico",
+          "native": "Avez-vous des allergies ?",
+          "roman": "",
+          "pt": "Você tem alguma alergia?"
+        },
+        {
+          "speaker": "Paciente",
+          "native": "Non, aucune. Il faut une ordonnance ?",
+          "roman": "",
+          "pt": "Não, nenhuma. Precisa de receita?"
+        },
+        {
+          "speaker": "Farmacêutico",
+          "native": "Non, prenez ces pastilles trois fois par jour.",
+          "roman": "",
+          "pt": "Não, tome estas pastilhas três vezes ao dia."
+        }
+      ],
+      "grammar": {
+        "title": "Expressando Dor com Avoir mal à",
+        "points": [
+          "Masculino: j'ai mal au dos (costas), au ventre (barriga).",
+          "Feminino: j'ai mal à la tête (cabeça), à la gorge (garganta).",
+          "Plural: j'ai mal aux yeux (olhos)."
+        ],
+        "culture": "Na França, os farmacêuticos (identificados pela cruz verde) são muito consultados para orientações rápidas de saúde leve."
+      }
+    },
+    {
+      "num": 7,
+      "title": "Estudos, Tecnologia e Língua",
+      "level": "B1 · Atual",
+      "desc": "Pedir para falar mais devagar, estudar francês e falar de tecnologia.",
+      "items": [
+        {
+          "id": "fr-37",
+          "native": "Pouvez-vous parler plus lentement ?",
+          "roman": "pu-vê vu par-lê plu lãn-te-mãn",
+          "pt": "Pode falar mais devagar?",
+          "tip": "Indispensável para treinar com nativos.",
+          "example": "Pardon, pouvez-vous parler plus lentement ?",
+          "examplePt": "Desculpe, pode falar mais devagar?"
+        },
+        {
+          "id": "fr-38",
+          "native": "J'apprends le français.",
+          "roman": "ja-prãn le frãn-sé",
+          "pt": "Estou aprendendo francês.",
+          "tip": "Apprendre = aprender.",
+          "example": "J'apprends le français tous les jours.",
+          "examplePt": "Aprendo francês todos os dias."
+        },
+        {
+          "id": "fr-39",
+          "native": "Quel est le mot de passe Wi-Fi ?",
+          "roman": "kél é le mô de pas uai-fai",
+          "pt": "Qual é a senha do Wi-Fi?",
+          "tip": "Mot de passe = senha.",
+          "example": "Excusez-moi, quel est le mot de passe Wi-Fi ?",
+          "examplePt": "Qual é a senha do Wi-Fi?"
+        },
+        {
+          "id": "fr-40",
+          "native": "Je n'ai plus de batterie.",
+          "roman": "jê né plu de ba-te-ri",
+          "pt": "Acabou minha bateria.",
+          "tip": "'Ne... plus' = não mais / acabou.",
+          "example": "Désolé, je n'ai plus de batterie.",
+          "examplePt": "Desculpe, não tenho mais bateria."
+        },
+        {
+          "id": "fr-41",
+          "native": "Comment dit-on... ?",
+          "roman": "co-mãn di-ton",
+          "pt": "Como se diz...?",
+          "tip": "Ótima para expandir vocabulário.",
+          "example": "Comment dit-on 'obrigado' en français ?",
+          "examplePt": "Como se diz 'obrigado' em francês?"
+        },
+        {
+          "id": "fr-42",
+          "native": "C'est super intéressant !",
+          "roman": "sé su-pér ãn-tê-re-sãn",
+          "pt": "É super interessante!",
+          "tip": "Elogio natural no dia a dia.",
+          "example": "Ce cours est super intéressant !",
+          "examplePt": "Este curso é super interessante!"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Ana",
+          "native": "J'apprends le français depuis deux mois.",
+          "roman": "",
+          "pt": "Aprendo francês há dois meses."
+        },
+        {
+          "speaker": "Lucas",
+          "native": "Vraiment ? Tu as déjà un très bon niveau !",
+          "roman": "",
+          "pt": "Sério? Você já tem um nível muito bom!"
+        },
+        {
+          "speaker": "Ana",
+          "native": "Merci ! Parfois c'est difficile à l'oral.",
+          "roman": "",
+          "pt": "Obrigada! Às vezes é difícil na fala."
+        },
+        {
+          "speaker": "Lucas",
+          "native": "C'est normal, continue comme ça !",
+          "roman": "",
+          "pt": "É normal, continue assim!"
+        }
+      ],
+      "grammar": {
+        "title": "Duração no Presente com Depuis",
+        "points": [
+          "Use 'depuis' + presente para ações que começaram no passado e continuam: 'J'apprends le français depuis deux mois'.",
+          "'Ne... plus' indica que algo acabou: 'Je n'ai plus de batterie'."
+        ],
+        "culture": "A pronúncia francesa tem som nasal e ritmo silábico uniforme; ouvir diálogos curtos todos os dias acelera muito a compreensão."
+      }
+    },
+    {
+      "num": 8,
+      "title": "Cultura, Opiniões e Conversação",
+      "level": "B2 · Fluência",
+      "desc": "Dar opiniões, falar de cultura e conversar com naturalidade.",
+      "items": [
+        {
+          "id": "fr-43",
+          "native": "Je suis brésilien.",
+          "roman": "jê sui brê-zi-liãn",
+          "pt": "Eu sou brasileiro.",
+          "tip": "No feminino: 'Je suis brésilienne'.",
+          "example": "Bonjour, je suis brésilien.",
+          "examplePt": "Olá, eu sou brasileiro."
+        },
+        {
+          "id": "fr-44",
+          "native": "À mon avis...",
+          "roman": "a mon a-vi",
+          "pt": "Na minha opinião...",
+          "tip": "Excelente conector argumentativo.",
+          "example": "À mon avis, cette idée est excellente.",
+          "examplePt": "Na minha opinião, esta ideia é excelente."
+        },
+        {
+          "id": "fr-45",
+          "native": "Je suis tout à fait d'accord.",
+          "roman": "jê sui tu ta fé da-cór",
+          "pt": "Concordo totalmente.",
+          "tip": "Liaison: tout à fait.",
+          "example": "Oui, je suis tout à fait d'accord avec vous.",
+          "examplePt": "Sim, concordo totalmente com você."
+        },
+        {
+          "id": "fr-46",
+          "native": "Ça dépend.",
+          "roman": "sa dê-pãn",
+          "pt": "Depende.",
+          "tip": "Curto e útil para nuances.",
+          "example": "On sort ce soir ? — Ça dépend du temps.",
+          "examplePt": "Vamos sair hoje? — Depende do clima."
+        },
+        {
+          "id": "fr-47",
+          "native": "J'adore la musique française.",
+          "roman": "ja-dór la mu-zik frãn-séz",
+          "pt": "Eu adoro música francesa.",
+          "tip": "'J'adore' é mais intenso que 'j'aime'.",
+          "example": "J'adore le cinéma et la musique française.",
+          "examplePt": "Eu adoro cinema e música francesa."
+        },
+        {
+          "id": "fr-48",
+          "native": "Bonne journée !",
+          "roman": "bón jur-nê",
+          "pt": "Tenha um ótimo dia!",
+          "tip": "Despedida clássica ao sair de qualquer lugar.",
+          "example": "Merci beaucoup, bonne journée !",
+          "examplePt": "Muito obrigado, tenha um ótimo dia!"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Claire",
+          "native": "Tu préfères Paris ou Lyon ?",
+          "roman": "",
+          "pt": "Você prefere Paris ou Lyon?"
+        },
+        {
+          "speaker": "Bruno",
+          "native": "Ça dépend ! À mon avis, Lyon est plus calme.",
+          "roman": "",
+          "pt": "Depende! Na minha opinião, Lyon é mais calma."
+        },
+        {
+          "speaker": "Claire",
+          "native": "Je suis d'accord, et la gastronomie y est incroyable.",
+          "roman": "",
+          "pt": "Concordo, e a gastronomia lá é incrível."
+        },
+        {
+          "speaker": "Bruno",
+          "native": "Tout à fait ! J'adore cette ville.",
+          "roman": "",
+          "pt": "Totalmente! Eu adoro esta cidade."
+        }
+      ],
+      "grammar": {
+        "title": "Expressando Concordância e Opinião",
+        "points": [
+          "À mon avis / Selon moi = Na minha opinião.",
+          "Je suis d'accord (Concordo) ↔ Je ne suis pas d'accord (Não concordo).",
+          "'Bonne journée' (desejo de bom dia à frente) vs. 'Bonjour' (saudação ao chegar)."
+        ],
+        "culture": "Os franceses apreciam conversas bem argumentadas sobre cultura, cinema, livros e gastronomia em cafés e jantares."
+      }
+    },
+    {
+      "num": 9,
+      "title": "Négociation, Travail et Accords",
+      "level": "B2 · Stratégique",
+      "desc": "Vocabulaire professionnel pour négocier des tarifs, fixer des délais et conclure des accords en français.",
+      "items": [
+        {
+          "id": "fr-49",
+          "native": "Pouvons-nous trouver un compromis ?",
+          "roman": "pu-von-nu tru-vê ã kom-pro-mi?",
+          "pt": "Podemos encontrar um meio-termo?",
+          "tip": "Compromis é a palavra exata para negociações equilibradas.",
+          "example": "Le budget est serré. Pouvons-nous trouver un compromis ?",
+          "examplePt": "O orçamento está apertado. Podemos encontrar um meio-termo?"
+        },
+        {
+          "id": "fr-50",
+          "native": "Est-ce que la TVA est incluse ?",
+          "roman": "és-kê la tê-vê-á ê ã-kluz?",
+          "pt": "Os impostos (IVA) estão incluídos?",
+          "tip": "TVA = taxe sur la valeur ajoutée; TTC = com impostos.",
+          "example": "Ce tarif est-il hors taxes ou est-ce que la TVA est incluse ?",
+          "examplePt": "Essa tarifa é sem impostos ou o IVA está incluído?"
+        },
+        {
+          "id": "fr-51",
+          "native": "Finalisons les termes d'ici vendredi.",
+          "roman": "fi-na-li-zon lê térm di-si vã-drê-di.",
+          "pt": "Vamos finalizar os termos até sexta-feira.",
+          "tip": "d'ici + dia = até aquele dia (prazo máximo).",
+          "example": "Si vous êtes d'accord, finalisons les termes d'ici vendredi.",
+          "examplePt": "Se você concordar, vamos finalizar os termos até sexta-feira."
+        },
+        {
+          "id": "fr-52",
+          "native": "Pourriez-vous m'envoyer une facture ?",
+          "roman": "pu-riê-vu mã-vua-iê ün fak-tür?",
+          "pt": "Poderia me enviar uma fatura/nota fiscal?",
+          "tip": "Conditionnel 'pourriez-vous' torna o pedido muito polido.",
+          "example": "Après le paiement, pourriez-vous m'envoyer une facture ?",
+          "examplePt": "Após o pagamento, poderia me enviar uma fatura?"
+        },
+        {
+          "id": "fr-53",
+          "native": "Est-il possible d'obtenir une remise ?",
+          "roman": "é-til po-si-blê dop-tê-nir ün rê-miz?",
+          "pt": "É possível obter um desconto?",
+          "tip": "Remise = desconto comercial; réduction = desconto geral.",
+          "example": "Pour un abonnement annuel, est-il possible d'obtenir une remise ?",
+          "examplePt": "Para uma assinatura anual, é possível obter um desconto?"
+        },
+        {
+          "id": "fr-54",
+          "native": "C'est un accord équitable.",
+          "roman": "sé ã-na-kór ê-ki-ta-blê.",
+          "pt": "É um acordo justo.",
+          "tip": "Expressão elegante para validar uma negociação.",
+          "example": "Dix pour cent de remise ? C'est un accord équitable.",
+          "examplePt": "Dez por cento de desconto? É um acordo justo."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Amélie",
+          "native": "Nous avons bien étudié votre proposition.",
+          "roman": "",
+          "pt": "Analisamos bem a sua proposta."
+        },
+        {
+          "speaker": "Lucas",
+          "native": "Merci ! Avez-vous des questions sur le budget ?",
+          "roman": "",
+          "pt": "Obrigado! Vocês têm alguma dúvida sobre o orçamento?"
+        },
+        {
+          "speaker": "Amélie",
+          "native": "Le tarif dépasse un peu notre limite. Pouvons-nous trouver un compromis ?",
+          "roman": "",
+          "pt": "O valor ultrapassa um pouco nosso limite. Podemos encontrar um meio-termo?"
+        },
+        {
+          "speaker": "Lucas",
+          "native": "Pour un contrat annuel, je peux vous proposer une remise de dix pour cent.",
+          "roman": "",
+          "pt": "Para um contrato anual, posso oferecer um desconto de dez por cento."
+        },
+        {
+          "speaker": "Amélie",
+          "native": "Est-ce que la TVA est incluse ?",
+          "roman": "",
+          "pt": "Os impostos estão incluídos?"
+        },
+        {
+          "speaker": "Lucas",
+          "native": "Oui, le montant est TTC. Finalisons les termes d'ici vendredi.",
+          "roman": "",
+          "pt": "Sim, o valor já inclui impostos. Vamos finalizar os termos até sexta-feira."
+        },
+        {
+          "speaker": "Amélie",
+          "native": "C'est un accord équitable. Merci pour votre flexibilité !",
+          "roman": "",
+          "pt": "É um acordo justo. Obrigado pela sua flexibilidade!"
+        }
+      ],
+      "grammar": {
+        "title": "Le Conditionnel de Politesse",
+        "points": [
+          "Use 'pourriez-vous' (poderia) e 'je voudrais' (eu gostaria) em negociações.",
+          "HT = hors taxes (sem impostos); TTC = toutes taxes comprises (com impostos).",
+          "d'ici + prazo expressa 'antes de / até'."
+        ]
+      }
+    },
+    {
+      "num": 10,
+      "title": "Récits, Nuances et Aisance Naturelle",
+      "level": "B2-C1 · Autonomie",
+      "desc": "Racontez des histoires, réagissez avec spontanéité et utilisez des expressions idiomatiques du quotidien.",
+      "items": [
+        {
+          "id": "fr-55",
+          "native": "Pour faire court, nous avons raté le train.",
+          "roman": "pur fér kur, nu-za-von ra-tê lê trã.",
+          "pt": "Resumindo, perdemos o trem.",
+          "tip": "Equivalente natural a 'long story short'.",
+          "example": "Il y avait des embouteillages et, pour faire court, nous avons raté le train.",
+          "examplePt": "Havia trânsito e, resumindo, perdemos o trem."
+        },
+        {
+          "id": "fr-56",
+          "native": "Contre toute attente, il a accepté.",
+          "roman": "kon-trê tut a-tã-tê, il a ak-sép-tê.",
+          "pt": "Contra todas as expectativas, ele aceitou.",
+          "tip": "Ótima expressão para dar suspense às histórias.",
+          "example": "Contre toute attente, nous sommes arrivés à l'heure.",
+          "examplePt": "Contra todas as expectativas, chegamos na hora."
+        },
+        {
+          "id": "fr-57",
+          "native": "C'est en forgeant qu'on devient forgeron.",
+          "roman": "sé tã for-jã kon dê-viẽ for-jê-ron.",
+          "pt": "A prática leva à perfeição.",
+          "tip": "Provérbio francês clássico (literalmente: forjando que se vira ferreiro).",
+          "example": "Ne te décourage pas : c'est en forgeant qu'on devient forgeron !",
+          "examplePt": "Não desanime: a prática leva à perfeição!"
+        },
+        {
+          "id": "fr-58",
+          "native": "Je n'ai pas pu m'empêcher de rire.",
+          "roman": "jê nê pá pü mã-pê-xê dê rir.",
+          "pt": "Não consegui evitar rir.",
+          "tip": "Ne pas pouvoir s'empêcher de + infinitivo = não conseguir evitar.",
+          "example": "Son accent était si drôle que je n'ai pas pu m'empêcher de rire.",
+          "examplePt": "O sotaque dele foi tão engraçado que não consegui evitar rir."
+        },
+        {
+          "id": "fr-59",
+          "native": "Restons en contact !",
+          "roman": "rés-ton ã kon-takt!",
+          "pt": "Vamos manter contato!",
+          "tip": "Fechamento simpático após boas conversas.",
+          "example": "C'était un plaisir de discuter. Restons en contact !",
+          "examplePt": "Foi um prazer conversar. Vamos manter contato!"
+        },
+        {
+          "id": "fr-60",
+          "native": "De mieux en mieux !",
+          "roman": "dê miê ã miê!",
+          "pt": "Cada vez melhor!",
+          "tip": "De + comparativo + en + comparativo expressa evolução.",
+          "example": "Tu parles français de mieux en mieux !",
+          "examplePt": "Você fala francês cada vez melhor!"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Chloé",
+          "native": "Tu parles français de mieux en mieux !",
+          "roman": "",
+          "pt": "Você fala francês cada vez melhor!"
+        },
+        {
+          "speaker": "Pedro",
+          "native": "Merci beaucoup ! Au début, j'avais vraiment peur de faire des fautes.",
+          "roman": "",
+          "pt": "Muito obrigado! No início eu tinha muito medo de cometer erros."
+        },
+        {
+          "speaker": "Chloé",
+          "native": "Qu'est-ce qui t'a aidé à gagner confiance ?",
+          "roman": "",
+          "pt": "O que te ajudou a ganhar confiança?"
+        },
+        {
+          "speaker": "Pedro",
+          "native": "Pour faire court, je parlais à voix haute chaque jour pendant dix minutes.",
+          "roman": "",
+          "pt": "Resumindo, eu falava em voz alta todos os dias por dez minutos."
+        },
+        {
+          "speaker": "Chloé",
+          "native": "Comme on dit : c'est en forgeant qu'on devient forgeron !",
+          "roman": "",
+          "pt": "Como dizem: a prática leva à perfeição!"
+        },
+        {
+          "speaker": "Pedro",
+          "native": "Exactement ! Restons en contact pour pratiquer encore.",
+          "roman": "",
+          "pt": "Exatamente! Vamos manter contato para praticar mais."
+        }
+      ],
+      "grammar": {
+        "title": "L'Imparfait et le Passé Composé dans les Récits",
+        "points": [
+          "Imparfait descreve o cenário ou hábitos: 'Il faisait beau et je marchais...'",
+          "Passé composé narra o evento pontual: '...quand j'ai vu mon ami.'",
+          "Use 'au début', 'puis', 'soudain' e 'pour faire court' para estruturar sua fala."
+        ]
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "fr-d1",
+      "title": "Apresentação em um café",
+      "level": "Iniciante",
+      "theme": "Social",
+      "situation": "Encontro",
+      "lines": [
+        {
+          "speaker": "Camille",
+          "native": "Bonjour ! Je m'appelle Camille.",
+          "roman": "",
+          "pt": "Olá! Eu me chamo Camille."
+        },
+        {
+          "speaker": "Lucas",
+          "native": "Bonjour ! Moi c'est Lucas. Enchanté !",
+          "roman": "",
+          "pt": "Olá! Eu sou o Lucas. Prazer!"
+        },
+        {
+          "speaker": "Camille",
+          "native": "D'où viens-tu ?",
+          "roman": "",
+          "pt": "De onde você vem?"
+        },
+        {
+          "speaker": "Lucas",
+          "native": "Je suis brésilien.",
+          "roman": "",
+          "pt": "Eu sou brasileiro."
+        }
+      ]
+    },
+    {
+      "id": "fr-d2",
+      "title": "Na boulangerie pela manhã",
+      "level": "Iniciante",
+      "theme": "Restaurante",
+      "situation": "Padaria",
+      "lines": [
+        {
+          "speaker": "Padeiro",
+          "native": "Bonjour ! Vous désirez ?",
+          "roman": "",
+          "pt": "Bom dia! O que deseja?"
+        },
+        {
+          "speaker": "Ana",
+          "native": "Une baguette et deux croissants, s'il vous plaît.",
+          "roman": "",
+          "pt": "Uma baguete e dois croissants, por favor."
+        },
+        {
+          "speaker": "Padeiro",
+          "native": "Et avec ceci ?",
+          "roman": "",
+          "pt": "E mais alguma coisa?"
+        },
+        {
+          "speaker": "Ana",
+          "native": "Ce sera tout, merci !",
+          "roman": "",
+          "pt": "Será só isso, obrigada!"
+        }
+      ]
+    },
+    {
+      "id": "fr-d3",
+      "title": "Perguntando pelo metrô",
+      "level": "Iniciante",
+      "theme": "Viagem",
+      "situation": "Rua",
+      "lines": [
+        {
+          "speaker": "Turista",
+          "native": "Excusez-moi, où est le métro ?",
+          "roman": "",
+          "pt": "Com licença, onde fica o metrô?"
+        },
+        {
+          "speaker": "Local",
+          "native": "Allez tout droit, puis tournez à gauche.",
+          "roman": "",
+          "pt": "Siga reto, depois vire à esquerda."
+        },
+        {
+          "speaker": "Turista",
+          "native": "Merci beaucoup !",
+          "roman": "",
+          "pt": "Muito obrigado!"
+        },
+        {
+          "speaker": "Local",
+          "native": "De rien, bonne journée !",
+          "roman": "",
+          "pt": "De nada, tenha um ótimo dia!"
+        }
+      ]
+    },
+    {
+      "id": "fr-d4",
+      "title": "Pedindo a conta no bistrô",
+      "level": "Iniciante",
+      "theme": "Restaurante",
+      "situation": "Jantar",
+      "lines": [
+        {
+          "speaker": "Cliente",
+          "native": "Excusez-moi, l'addition, s'il vous plaît.",
+          "roman": "",
+          "pt": "Com licença, a conta por favor."
+        },
+        {
+          "speaker": "Garçom",
+          "native": "Tout de suite ! Tout s'est bien passé ?",
+          "roman": "",
+          "pt": "Agora mesmo! Tudo correu bem?"
+        },
+        {
+          "speaker": "Cliente",
+          "native": "Oui, c'était délicieux !",
+          "roman": "",
+          "pt": "Sim, estava delicioso!"
+        },
+        {
+          "speaker": "Garçom",
+          "native": "Merci, ravi que cela vous ait plu.",
+          "roman": "",
+          "pt": "Obrigado, fico feliz que tenha gostado."
+        }
+      ]
+    },
+    {
+      "id": "fr-d5",
+      "title": "Check-in no hotel",
+      "level": "Básico",
+      "theme": "Viagem",
+      "situation": "Hotel",
+      "lines": [
+        {
+          "speaker": "Hóspede",
+          "native": "Bonjour, j'ai une réservation.",
+          "roman": "",
+          "pt": "Bom dia, tenho uma reserva."
+        },
+        {
+          "speaker": "Recepcionista",
+          "native": "À quel nom, s'il vous plaît ?",
+          "roman": "",
+          "pt": "Em que nome, por favor?"
+        },
+        {
+          "speaker": "Hóspede",
+          "native": "Au nom de Mariana Costa.",
+          "roman": "",
+          "pt": "Em nome de Mariana Costa."
+        },
+        {
+          "speaker": "Recepcionista",
+          "native": "Voici votre clé. Chambre 204.",
+          "roman": "",
+          "pt": "Aqui está sua chave. Quarto 204."
+        }
+      ]
+    },
+    {
+      "id": "fr-d6",
+      "title": "Comprando passagem de trem",
+      "level": "Básico",
+      "theme": "Viagem",
+      "situation": "Estação",
+      "lines": [
+        {
+          "speaker": "Viajante",
+          "native": "Un aller-retour pour Marseille, s'il vous plaît.",
+          "roman": "",
+          "pt": "Ida e volta para Marselha, por favor."
+        },
+        {
+          "speaker": "Atendente",
+          "native": "En première ou en seconde classe ?",
+          "roman": "",
+          "pt": "Primeira ou segunda classe?"
+        },
+        {
+          "speaker": "Viajante",
+          "native": "En seconde classe.",
+          "roman": "",
+          "pt": "Segunda classe."
+        },
+        {
+          "speaker": "Atendente",
+          "native": "Le train part du quai 7.",
+          "roman": "",
+          "pt": "O trem parte da plataforma 7."
+        }
+      ]
+    },
+    {
+      "id": "fr-d7",
+      "title": "Experimentando uma jaqueta",
+      "level": "Iniciante",
+      "theme": "Compras",
+      "situation": "Loja",
+      "lines": [
+        {
+          "speaker": "Cliente",
+          "native": "Je peux essayer cette veste ?",
+          "roman": "",
+          "pt": "Posso experimentar esta jaqueta?"
+        },
+        {
+          "speaker": "Vendedor",
+          "native": "Oui, la cabine est là-bas.",
+          "roman": "",
+          "pt": "Sim, o provador fica logo ali."
+        },
+        {
+          "speaker": "Cliente",
+          "native": "Elle est un peu petite.",
+          "roman": "",
+          "pt": "Ela está um pouco pequena."
+        },
+        {
+          "speaker": "Vendedor",
+          "native": "Je vous cherche une taille plus grande.",
+          "roman": "",
+          "pt": "Vou buscar um tamanho maior."
+        }
+      ]
+    },
+    {
+      "id": "fr-d8",
+      "title": "Pedindo para repetir devagar",
+      "level": "Iniciante",
+      "theme": "Cotidiano",
+      "situation": "Comunicação",
+      "lines": [
+        {
+          "speaker": "Atendente",
+          "native": "Vous voulez un sac en papier ?",
+          "roman": "",
+          "pt": "Você quer uma sacola de papel?"
+        },
+        {
+          "speaker": "Estudante",
+          "native": "Pardon, pouvez-vous parler plus lentement ?",
+          "roman": "",
+          "pt": "Desculpe, pode falar mais devagar?"
+        },
+        {
+          "speaker": "Atendente",
+          "native": "Un sac ? Pour porter ?",
+          "roman": "",
+          "pt": "Uma sacola? Para levar?"
+        },
+        {
+          "speaker": "Estudante",
+          "native": "Ah oui, merci !",
+          "roman": "",
+          "pt": "Ah sim, obrigado!"
+        }
+      ]
+    },
+    {
+      "id": "fr-d9",
+      "title": "Senha do Wi-Fi",
+      "level": "Iniciante",
+      "theme": "Tecnologia",
+      "situation": "Cafeteria",
+      "lines": [
+        {
+          "speaker": "Cliente",
+          "native": "Quel est le mot de passe Wi-Fi ?",
+          "roman": "",
+          "pt": "Qual é a senha do Wi-Fi?"
+        },
+        {
+          "speaker": "Barista",
+          "native": "Il est écrit sur le ticket.",
+          "roman": "",
+          "pt": "Está escrita no recibo."
+        },
+        {
+          "speaker": "Cliente",
+          "native": "Parfait, merci beaucoup !",
+          "roman": "",
+          "pt": "Perfeito, muito obrigado!"
+        },
+        {
+          "speaker": "Barista",
+          "native": "Je vous en prie.",
+          "roman": "",
+          "pt": "Por nada."
+        }
+      ]
+    },
+    {
+      "id": "fr-d10",
+      "title": "Combinando cinema",
+      "level": "Básico",
+      "theme": "Social",
+      "situation": "Lazer",
+      "lines": [
+        {
+          "speaker": "Claire",
+          "native": "Tu es libre samedi soir ?",
+          "roman": "",
+          "pt": "Você está livre sábado à noite?"
+        },
+        {
+          "speaker": "Pedro",
+          "native": "Oui ! On va au cinéma ?",
+          "roman": "",
+          "pt": "Sim! Vamos ao cinema?"
+        },
+        {
+          "speaker": "Claire",
+          "native": "Bonne idée ! On se retrouve à 20h.",
+          "roman": "",
+          "pt": "Boa ideia! Nos encontramos às 20h."
+        },
+        {
+          "speaker": "Pedro",
+          "native": "Super, à samedi !",
+          "roman": "",
+          "pt": "Ótimo, até sábado!"
+        }
+      ]
+    },
+    {
+      "id": "fr-d11",
+      "title": "Na farmácia",
+      "level": "Básico",
+      "theme": "Saúde",
+      "situation": "Farmácia",
+      "lines": [
+        {
+          "speaker": "Cliente",
+          "native": "Bonjour, j'ai mal à la tête.",
+          "roman": "",
+          "pt": "Bom dia, estou com dor de cabeça."
+        },
+        {
+          "speaker": "Farmacêutico",
+          "native": "Vous avez de la fièvre ?",
+          "roman": "",
+          "pt": "Você está com febre?"
+        },
+        {
+          "speaker": "Cliente",
+          "native": "Non, juste un peu fatigué.",
+          "roman": "",
+          "pt": "Não, só um pouco cansado."
+        },
+        {
+          "speaker": "Farmacêutico",
+          "native": "Prenez ceci et reposez-vous bien.",
+          "roman": "",
+          "pt": "Tome isto e descanse bem."
+        }
+      ]
+    },
+    {
+      "id": "fr-d12",
+      "title": "Início de reunião",
+      "level": "Intermediário",
+      "theme": "Trabalho",
+      "situation": "Escritório",
+      "lines": [
+        {
+          "speaker": "Gerente",
+          "native": "Bonjour à tous, on commence ?",
+          "roman": "",
+          "pt": "Bom dia a todos, começamos?"
+        },
+        {
+          "speaker": "Equipe",
+          "native": "Oui, nous sommes prêts.",
+          "roman": "",
+          "pt": "Sim, estamos prontos."
+        },
+        {
+          "speaker": "Gerente",
+          "native": "Pouvez-vous partager votre écran ?",
+          "roman": "",
+          "pt": "Pode compartilhar sua tela?"
+        },
+        {
+          "speaker": "Equipe",
+          "native": "Bien sûr, voilà !",
+          "roman": "",
+          "pt": "Claro, aqui está!"
+        }
+      ]
+    },
+    {
+      "id": "fr-d13",
+      "title": "Conversa sobre o clima",
+      "level": "Iniciante",
+      "theme": "Cotidiano",
+      "situation": "Elevador",
+      "lines": [
+        {
+          "speaker": "Vizinho",
+          "native": "Il fait beau aujourd'hui !",
+          "roman": "",
+          "pt": "Está um dia bonito hoje!"
+        },
+        {
+          "speaker": "Sofia",
+          "native": "Oui, mais il fait un peu frais.",
+          "roman": "",
+          "pt": "Sim, mas está um pouco fresco."
+        },
+        {
+          "speaker": "Vizinho",
+          "native": "Parfait pour une promenade !",
+          "roman": "",
+          "pt": "Perfeito para uma caminhada!"
+        },
+        {
+          "speaker": "Sofia",
+          "native": "Bonne journée !",
+          "roman": "",
+          "pt": "Tenha um bom dia!"
+        }
+      ]
+    },
+    {
+      "id": "fr-d14",
+      "title": "Na biblioteca",
+      "level": "Básico",
+      "theme": "Estudos",
+      "situation": "Universidade",
+      "lines": [
+        {
+          "speaker": "Aluno A",
+          "native": "Cette place est libre ?",
+          "roman": "",
+          "pt": "Este lugar está livre?"
+        },
+        {
+          "speaker": "Aluno B",
+          "native": "Oui, je vous en prie.",
+          "roman": "",
+          "pt": "Sim, fique à vontade."
+        },
+        {
+          "speaker": "Aluno A",
+          "native": "Merci ! Vous étudiez quoi ?",
+          "roman": "",
+          "pt": "Obrigado! Você estuda o quê?"
+        },
+        {
+          "speaker": "Aluno B",
+          "native": "J'étudie l'informatique.",
+          "roman": "",
+          "pt": "Eu estudo ciência da computação."
+        }
+      ]
+    },
+    {
+      "id": "fr-d15",
+      "title": "Pagando no caixa",
+      "level": "Iniciante",
+      "theme": "Compras",
+      "situation": "Supermercado",
+      "lines": [
+        {
+          "speaker": "Caixa",
+          "native": "Ça fait douze euros.",
+          "roman": "",
+          "pt": "Dá doze euros."
+        },
+        {
+          "speaker": "Cliente",
+          "native": "Par carte, s'il vous plaît.",
+          "roman": "",
+          "pt": "No cartão, por favor."
+        },
+        {
+          "speaker": "Caixa",
+          "native": "Voilà votre ticket de caisse.",
+          "roman": "",
+          "pt": "Aqui está seu recibo."
+        },
+        {
+          "speaker": "Cliente",
+          "native": "Merci, au revoir !",
+          "roman": "",
+          "pt": "Obrigado, tchau!"
+        }
+      ]
+    },
+    {
+      "id": "fr-d16",
+      "title": "Sem bateria",
+      "level": "Iniciante",
+      "theme": "Tecnologia",
+      "situation": "Café",
+      "lines": [
+        {
+          "speaker": "Diego",
+          "native": "Je n'ai plus de batterie.",
+          "roman": "",
+          "pt": "Estou sem bateria."
+        },
+        {
+          "speaker": "Léa",
+          "native": "J'ai un chargeur si tu veux.",
+          "roman": "",
+          "pt": "Tenho um carregador se quiser."
+        },
+        {
+          "speaker": "Diego",
+          "native": "Oh merci, tu me sauves !",
+          "roman": "",
+          "pt": "Ah obrigado, você me salvou!"
+        },
+        {
+          "speaker": "Léa",
+          "native": "Avec plaisir !",
+          "roman": "",
+          "pt": "Com prazer!"
+        }
+      ]
+    },
+    {
+      "id": "fr-d17",
+      "title": "Pedindo uma jarra de água",
+      "level": "Básico",
+      "theme": "Restaurante",
+      "situation": "Almoço",
+      "lines": [
+        {
+          "speaker": "Cliente",
+          "native": "Une carafe d'eau, s'il vous plaît.",
+          "roman": "",
+          "pt": "Uma jarra de água, por favor."
+        },
+        {
+          "speaker": "Garçom",
+          "native": "Bien sûr, je vous apporte ça.",
+          "roman": "",
+          "pt": "Claro, trago para você."
+        },
+        {
+          "speaker": "Cliente",
+          "native": "Et du pain aussi ?",
+          "roman": "",
+          "pt": "E pão também?"
+        },
+        {
+          "speaker": "Garçom",
+          "native": "Tout de suite !",
+          "roman": "",
+          "pt": "Imediatamente!"
+        }
+      ]
+    },
+    {
+      "id": "fr-d18",
+      "title": "Reservando mesa",
+      "level": "Básico",
+      "theme": "Restaurante",
+      "situation": "Telefone",
+      "lines": [
+        {
+          "speaker": "Atendente",
+          "native": "Le Petit Bistro, bonjour !",
+          "roman": "",
+          "pt": "Le Petit Bistro, bom dia!"
+        },
+        {
+          "speaker": "Gabriel",
+          "native": "Je voudrais réserver une table pour deux.",
+          "roman": "",
+          "pt": "Gostaria de reservar uma mesa para dois."
+        },
+        {
+          "speaker": "Atendente",
+          "native": "Pour quelle heure ?",
+          "roman": "",
+          "pt": "Para que horas?"
+        },
+        {
+          "speaker": "Gabriel",
+          "native": "Ce soir à vingt heures.",
+          "roman": "",
+          "pt": "Hoje às vinte horas."
+        }
+      ]
+    },
+    {
+      "id": "fr-d19",
+      "title": "Falando sobre hobbies",
+      "level": "Básico",
+      "theme": "Cultura",
+      "situation": "Café",
+      "lines": [
+        {
+          "speaker": "Luc",
+          "native": "Qu'est-ce que tu fais le week-end ?",
+          "roman": "",
+          "pt": "O que você faz no fim de semana?"
+        },
+        {
+          "speaker": "Iago",
+          "native": "Je joue au tennis de table et je code.",
+          "roman": "",
+          "pt": "Jogo tênis de mesa e programo."
+        },
+        {
+          "speaker": "Luc",
+          "native": "Génial ! Moi j'adore la photo.",
+          "roman": "",
+          "pt": "Genial! Eu adoro fotografia."
+        },
+        {
+          "speaker": "Iago",
+          "native": "C'est une super passion !",
+          "roman": "",
+          "pt": "É uma ótima paixão!"
+        }
+      ]
+    },
+    {
+      "id": "fr-d20",
+      "title": "Alergia alimentar",
+      "level": "Básico",
+      "theme": "Saúde",
+      "situation": "Restaurante",
+      "lines": [
+        {
+          "speaker": "Cliente",
+          "native": "Je suis allergique aux noix.",
+          "roman": "",
+          "pt": "Sou alérgico a nozes."
+        },
+        {
+          "speaker": "Garçom",
+          "native": "Merci de nous prévenir.",
+          "roman": "",
+          "pt": "Obrigado por nos avisar."
+        },
+        {
+          "speaker": "Cliente",
+          "native": "Ce plat contient des noix ?",
+          "roman": "",
+          "pt": "Este prato contém nozes?"
+        },
+        {
+          "speaker": "Garçom",
+          "native": "Non, il est totalement sûr.",
+          "roman": "",
+          "pt": "Não, é totalmente seguro."
+        }
+      ]
+    },
+    {
+      "id": "fr-d21",
+      "title": "Prazo de entrega",
+      "level": "Intermediário",
+      "theme": "Trabalho",
+      "situation": "Projeto",
+      "lines": [
+        {
+          "speaker": "Chefe",
+          "native": "Quelle est la date limite ?",
+          "roman": "",
+          "pt": "Qual é o prazo final?"
+        },
+        {
+          "speaker": "Analista",
+          "native": "C'est vendredi prochain.",
+          "roman": "",
+          "pt": "É sexta-feira que vem."
+        },
+        {
+          "speaker": "Chefe",
+          "native": "On est dans les temps ?",
+          "roman": "",
+          "pt": "Estamos no prazo?"
+        },
+        {
+          "speaker": "Analista",
+          "native": "Oui, tout avance très bien.",
+          "roman": "",
+          "pt": "Sim, tudo avança muito bem."
+        }
+      ]
+    },
+    {
+      "id": "fr-d22",
+      "title": "Feedback de ideia",
+      "level": "Intermediário",
+      "theme": "Trabalho",
+      "situation": "Equipe",
+      "lines": [
+        {
+          "speaker": "Claire",
+          "native": "À mon avis, il faut simplifier le menu.",
+          "roman": "",
+          "pt": "Na minha opinião, é preciso simplificar o menu."
+        },
+        {
+          "speaker": "Rafael",
+          "native": "Je suis tout à fait d'accord.",
+          "roman": "",
+          "pt": "Concordo totalmente."
+        },
+        {
+          "speaker": "Claire",
+          "native": "On fait le changement aujourd'hui ?",
+          "roman": "",
+          "pt": "Fazemos a mudança hoje?"
+        },
+        {
+          "speaker": "Rafael",
+          "native": "C'est noté, je m'en occupe !",
+          "roman": "",
+          "pt": "Anotado, eu cuido disso!"
+        }
+      ]
+    },
+    {
+      "id": "fr-d23",
+      "title": "Pedindo para tirar foto",
+      "level": "Iniciante",
+      "theme": "Viagem",
+      "situation": "Torre Eiffel",
+      "lines": [
+        {
+          "speaker": "Turista",
+          "native": "Pouvez-vous nous prendre en photo ?",
+          "roman": "",
+          "pt": "Pode tirar uma foto nossa?"
+        },
+        {
+          "speaker": "Local",
+          "native": "Bien sûr ! Souriez !",
+          "roman": "",
+          "pt": "Claro! Sorriam!"
+        },
+        {
+          "speaker": "Turista",
+          "native": "Elle est magnifique, merci !",
+          "roman": "",
+          "pt": "Está magnífica, obrigado!"
+        },
+        {
+          "speaker": "Local",
+          "native": "Bon séjour à Paris !",
+          "roman": "",
+          "pt": "Boa estadia em Paris!"
+        }
+      ]
+    },
+    {
+      "id": "fr-d24",
+      "title": "Discutindo um filme",
+      "level": "Intermediário",
+      "theme": "Cultura",
+      "situation": "Cinema",
+      "lines": [
+        {
+          "speaker": "Léa",
+          "native": "Tu as aimé le film ?",
+          "roman": "",
+          "pt": "Você gostou do filme?"
+        },
+        {
+          "speaker": "Bruno",
+          "native": "J'ai adoré ! La musique était superbe.",
+          "roman": "",
+          "pt": "Adorei! A música estava maravilhosa."
+        },
+        {
+          "speaker": "Léa",
+          "native": "Et la fin était surprenante.",
+          "roman": "",
+          "pt": "E o final foi surpreendente."
+        },
+        {
+          "speaker": "Bruno",
+          "native": "Tout à fait d'accord !",
+          "roman": "",
+          "pt": "Concordo totalmente!"
+        }
+      ]
+    },
+    {
+      "id": "fr-d25",
+      "title": "Perguntando o caminho ao museu",
+      "level": "Básico",
+      "theme": "Viagem",
+      "situation": "Turismo",
+      "lines": [
+        {
+          "speaker": "Turista",
+          "native": "Le Louvre, c'est loin d'ici ?",
+          "roman": "",
+          "pt": "O Louvre fica longe daqui?"
+        },
+        {
+          "speaker": "Local",
+          "native": "Non, traversez le pont et c'est là.",
+          "roman": "",
+          "pt": "Não, atravesse a ponte e está lá."
+        },
+        {
+          "speaker": "Turista",
+          "native": "C'est très simple, merci !",
+          "roman": "",
+          "pt": "É bem simples, obrigado!"
+        },
+        {
+          "speaker": "Local",
+          "native": "Bonne visite !",
+          "roman": "",
+          "pt": "Boa visita!"
+        }
+      ]
+    },
+    {
+      "id": "fr-d26",
+      "title": "Pequeno atraso",
+      "level": "Iniciante",
+      "theme": "Cotidiano",
+      "situation": "Mensagem",
+      "lines": [
+        {
+          "speaker": "Lucas",
+          "native": "Désolé, j'ai cinq minutes de retard.",
+          "roman": "",
+          "pt": "Desculpe, estou cinco minutos atrasado."
+        },
+        {
+          "speaker": "Camille",
+          "native": "Pas de souci, je t'attends.",
+          "roman": "",
+          "pt": "Sem problemas, estou te esperando."
+        },
+        {
+          "speaker": "Lucas",
+          "native": "J'arrive tout de suite.",
+          "roman": "",
+          "pt": "Chego imediatamente."
+        },
+        {
+          "speaker": "Camille",
+          "native": "À tout de suite !",
+          "roman": "",
+          "pt": "Até já!"
+        }
+      ]
+    },
+    {
+      "id": "fr-d27",
+      "title": "Estudando francês",
+      "level": "Básico",
+      "theme": "Estudos",
+      "situation": "Aula",
+      "lines": [
+        {
+          "speaker": "Aline",
+          "native": "Comment dit-on 'adeus' en français ?",
+          "roman": "",
+          "pt": "Como se diz 'adeus' em francês?"
+        },
+        {
+          "speaker": "Professor",
+          "native": "On dit 'au revoir' ou 'adieu'.",
+          "roman": "",
+          "pt": "Diz-se 'au revoir' ou 'adieu'."
+        },
+        {
+          "speaker": "Aline",
+          "native": "Merci ! J'apprends vite !",
+          "roman": "",
+          "pt": "Obrigada! Estou aprendendo rápido!"
+        },
+        {
+          "speaker": "Professor",
+          "native": "Bravo, bon courage !",
+          "roman": "",
+          "pt": "Parabéns, força!"
+        }
+      ]
+    },
+    {
+      "id": "fr-d28",
+      "title": "Enviando documento",
+      "level": "Intermediário",
+      "theme": "Trabalho",
+      "situation": "Remoto",
+      "lines": [
+        {
+          "speaker": "Colega",
+          "native": "Je vous ai envoyé le document.",
+          "roman": "",
+          "pt": "Enviei o documento para você."
+        },
+        {
+          "speaker": "Gerente",
+          "native": "Bien reçu, merci !",
+          "roman": "",
+          "pt": "Recebido, obrigado!"
+        },
+        {
+          "speaker": "Colega",
+          "native": "Dites-moi s'il faut modifier quelque chose.",
+          "roman": "",
+          "pt": "Diga se precisa alterar algo."
+        },
+        {
+          "speaker": "Gerente",
+          "native": "Je vous tiens au courant.",
+          "roman": "",
+          "pt": "Mantenho você informado."
+        }
+      ]
+    },
+    {
+      "id": "fr-d29",
+      "title": "Comprando um livro",
+      "level": "Básico",
+      "theme": "Compras",
+      "situation": "Livraria",
+      "lines": [
+        {
+          "speaker": "Cliente",
+          "native": "Je cherche un roman policier.",
+          "roman": "",
+          "pt": "Procuro um romance policial."
+        },
+        {
+          "speaker": "Livreiro",
+          "native": "Ils sont dans le rayon à droite.",
+          "roman": "",
+          "pt": "Estão na estante à direita."
+        },
+        {
+          "speaker": "Cliente",
+          "native": "Celui-ci semble très intéressant.",
+          "roman": "",
+          "pt": "Este parece muito interessante."
+        },
+        {
+          "speaker": "Livreiro",
+          "native": "Excellent choix !",
+          "roman": "",
+          "pt": "Excelente escolha!"
+        }
+      ]
+    },
+    {
+      "id": "fr-d30",
+      "title": "Despedida em Paris",
+      "level": "Intermediário",
+      "theme": "Social",
+      "situation": "Aeroporto",
+      "lines": [
+        {
+          "speaker": "Claire",
+          "native": "Bon voyage ! Envoie un message en arrivant.",
+          "roman": "",
+          "pt": "Boa viagem! Mande mensagem ao chegar."
+        },
+        {
+          "speaker": "Sofia",
+          "native": "Promis ! Merci pour cette semaine.",
+          "roman": "",
+          "pt": "Prometido! Obrigada por esta semana."
+        },
+        {
+          "speaker": "Claire",
+          "native": "À bientôt à Paris !",
+          "roman": "",
+          "pt": "Até breve em Paris!"
+        },
+        {
+          "speaker": "Sofia",
+          "native": "Au revoir et bonne journée !",
+          "roman": "",
+          "pt": "Tchau e tenha um ótimo dia!"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "pt": "Eu gostaria de um croissant.",
+      "tokens": [
+        "Je",
+        "voudrais",
+        "un",
+        "croissant."
+      ],
+      "answer": "Je voudrais un croissant."
+    },
+    {
+      "pt": "Eu não entendo.",
+      "tokens": [
+        "Je",
+        "ne",
+        "comprends",
+        "pas."
+      ],
+      "answer": "Je ne comprends pas."
+    },
+    {
+      "pt": "Onde fica a estação de metrô?",
+      "tokens": [
+        "Où",
+        "est",
+        "la",
+        "station",
+        "de",
+        "métro ?"
+      ],
+      "answer": "Où est la station de métro ?"
+    },
+    {
+      "pt": "Tudo ótimo, obrigado!",
+      "tokens": [
+        "Ça",
+        "va",
+        "très",
+        "bien,",
+        "merci !"
+      ],
+      "answer": "Ça va très bien, merci !"
+    },
+    {
+      "pt": "Concordo totalmente.",
+      "tokens": [
+        "Je",
+        "suis",
+        "tout",
+        "à",
+        "fait",
+        "d'accord."
+      ],
+      "answer": "Je suis tout à fait d'accord."
+    },
+    {
+      "pt": "Eu estou aprendendo francês.",
+      "tokens": [
+        "J'apprends",
+        "le",
+        "français."
+      ],
+      "answer": "J'apprends le français."
+    }
+  ],
+  "phonetics": [
+    {
+      "title": "O 'U' francês vs. 'OU'",
+      "desc": "Para o 'u' (tu, rue), faça biquinho de 'u' tentando falar 'i'. Já 'ou' soa como nosso 'u'.",
+      "pairs": [
+        {
+          "word": "Tu",
+          "hint": "Você"
+        },
+        {
+          "word": "Tout",
+          "hint": "Tudo"
+        },
+        {
+          "word": "Rue",
+          "hint": "Rua"
+        },
+        {
+          "word": "Roue",
+          "hint": "Roda"
+        }
+      ]
+    },
+    {
+      "title": "Vogais Nasais & Letras Mudas",
+      "desc": "Consoantes finais como s, t, d, p, x geralmente são mudas.",
+      "pairs": [
+        {
+          "word": "Bonjour",
+          "hint": "on nasal"
+        },
+        {
+          "word": "Pain",
+          "hint": "Pão"
+        },
+        {
+          "word": "Paris",
+          "hint": "s final mudo"
+        },
+        {
+          "word": "Beaucoup",
+          "hint": "p final mudo"
+        }
+      ]
+    },
+    {
+      "title": "Verbos Essenciais (Presente)",
+      "desc": "Os 4 pilares do francês para construir quase qualquer frase.",
+      "pairs": [
+        {
+          "word": "Je suis",
+          "hint": "Eu sou / estou"
+        },
+        {
+          "word": "J'ai",
+          "hint": "Eu tenho"
+        },
+        {
+          "word": "Je vais",
+          "hint": "Eu vou"
+        },
+        {
+          "word": "Je fais",
+          "hint": "Eu faço"
+        }
+      ]
+    }
+  ]
+}
