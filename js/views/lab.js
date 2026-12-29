@@ -262,6 +262,7 @@ export function renderLab(langId, data) {
           )
           .join('')}
       </div>
+      ${renderLabExtraSection(langId, meta)}
     </div>
   `;
 }
@@ -347,8 +348,7 @@ function renderLabExtraSection(langId, meta) {
           <span class="text-xs font-bold text-slate-500">${labFilterState.page} / ${totalPages}</span>
           <button type="button" data-lab-page="${Math.min(totalPages, labFilterState.page + 1)}" ${labFilterState.page >= totalPages ? 'disabled' : ''}
             class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700 disabled:opacity-40 hover:bg-slate-200 transition">Próxima</button>
-        ${renderLabExtraSection(langId, meta)}
-    </div>
+        </div>
       ` : ''}
     </section>
   `;
