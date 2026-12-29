@@ -124,7 +124,8 @@ export function renderLab(langId, data) {
             </div>
           </div>
         </div>
-      </div>
+        ${renderLabExtraSection(langId, meta)}
+    </div>
     `;
   }
 
@@ -219,7 +220,8 @@ export function renderLab(langId, data) {
             </div>
           </div>
         </div>
-      </div>
+        ${renderLabExtraSection(langId, meta)}
+    </div>
     `;
   }
 
