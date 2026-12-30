@@ -1,241 +1,242 @@
-export const STORAGE_KEY = 'poliglota_studio_v4';
+// PoliGlota Studio v4.0 — State, SM-2 SRS, 7-day XP, Badges & Unified Data Loaders
+const STORAGE_KEY = 'poliglota_studio_v4';
 
-export const LANG_META = {
-  en: {
-    id: 'en',
-    iso: 'EN',
-    name: 'Inglês',
-    nativeName: 'English',
-    speechLang: 'en-US',
-    mymemoryPair: 'en|pt-BR',
-    badgeBg: 'bg-indigo-600',
-    softBg: 'bg-indigo-50',
-    softBorder: 'border-indigo-200',
-    textAccent: 'text-indigo-700',
-    btnBg: 'bg-indigo-600 hover:bg-indigo-700',
-    ring: 'ring-indigo-200',
-    labTitle: 'Fonética & Phrasal Verbs',
-    labIcon: 'record_voice_over'
-  },
-  zh: {
-    id: 'zh',
-    iso: 'ZH',
-    name: 'Chinês',
-    nativeName: '中文',
-    speechLang: 'zh-CN',
-    mymemoryPair: 'zh-CN|pt-BR',
-    badgeBg: 'bg-rose-600',
-    softBg: 'bg-rose-50',
-    softBorder: 'border-rose-200',
-    textAccent: 'text-rose-700',
-    btnBg: 'bg-rose-600 hover:bg-rose-700',
-    ring: 'ring-rose-200',
-    labTitle: '4 Tons & Hanzi',
-    labIcon: 'draw'
-  },
-  ko: {
-    id: 'ko',
-    iso: 'KO',
-    name: 'Coreano',
-    nativeName: '한국어',
-    speechLang: 'ko-KR',
-    mymemoryPair: 'ko|pt-BR',
-    badgeBg: 'bg-teal-600',
-    softBg: 'bg-teal-50',
-    softBorder: 'border-teal-200',
-    textAccent: 'text-teal-700',
-    btnBg: 'bg-teal-600 hover:bg-teal-700',
-    ring: 'ring-teal-200',
-    labTitle: 'Hangul & Sílabas',
-    labIcon: 'grid_view'
-  },
-  fr: {
-    id: 'fr',
-    iso: 'FR',
-    name: 'Francês',
-    nativeName: 'Français',
-    speechLang: 'fr-FR',
-    mymemoryPair: 'fr|pt-BR',
-    badgeBg: 'bg-violet-600',
-    softBg: 'bg-violet-50',
-    softBorder: 'border-violet-200',
-    textAccent: 'text-violet-700',
-    btnBg: 'bg-violet-600 hover:bg-violet-700',
-    ring: 'ring-violet-200',
-    labTitle: 'Fonética & Verbos',
-    labIcon: 'graphic_eq'
-  }
+export const LANGS = {
+  en: { code: 'en', name: 'Inglês', nativeName: 'English', short: 'EN', color: '#4f46e5', bcp47: 'en-US' },
+  zh: { code: 'zh', name: 'Chinês', nativeName: '中文', short: 'ZH', color: '#e11d48', bcp47: 'zh-CN' },
+  ko: { code: 'ko', name: 'Coreano', nativeName: '한국어', short: 'KO', color: '#0d9488', bcp47: 'ko-KR' },
+  fr: { code: 'fr', name: 'Francês', nativeName: 'Français', short: 'FR', color: '#7c3aed', bcp47: 'fr-FR' },
 };
 
-export const LANG_ORDER = ['en', 'zh', 'ko', 'fr'];
+function todayKey() {
+  return new Date().toISOString().slice(0, 10);
+}
 
-export const defaultState = {
-  activeLang: 'en',
+const DEFAULT_STATE = {
   darkMode: true,
-  wordScale: 1.25,     // 0.85 to 1.8
+  fontScale: 1.25,
+  speechRate: 0.95,
+  accentEn: 'en-US',
+  accentFr: 'fr-FR',
   xp: 0,
-  dailyXp: 0,
-  dailyGoal: 100,
-  streak: 1,
-  lastActiveDate: new Date().toISOString().slice(0, 10),
-  lastAccessed: null,
-  speechRate: 1.0,     // 0.5, 0.7, 0.85, 1.0, 1.2
-  slowRate: 0.58,      // Dedicated "Ler devagar" rate
-  sfxEnabled: true,
-  mastered: {},
-  favorites: {},
-  dialoguesDone: {},
-  roadmapChecks: {},
-  srsLevel: {},
-  quizzesDone: 0,
-  quizCorrectTotal: 0,
-  quizAnsweredTotal: 0
+  xpHistory: {},
+  streak: 0,
+  lastActiveDate: null,
+  completedModules: {}, // { en: [1, 2], ... }
+  bookmarks: {}, // { en: [{ native, roman, pt }], ... }
+  srs: {}, // { "en:expr": { interval, ease, reps, due } }
+  convDone: {}, // { "en-cafe-1": true }
+  convBest: {}, // { "en-cafe-1": 92 }
+  convLast: {}, // { en: { scenario: 'cafe', index: 0 } }
+  roadmapChecks: {}, // { "en-m1": true }
+  examBest: {}, // { en: 80 }
 };
 
-let currentState = loadState();
-const dataCache = {};
-let labExtraCache = {};
-let flashExtraCache = {};
-
-export function applyPreferencesToDOM() {
-  const html = document.documentElement;
-  if (currentState.darkMode) {
-    html.classList.add('dark');
-  } else {
-    html.classList.remove('dark');
-  }
-  const scale = Math.min(1.85, Math.max(0.85, Number(currentState.wordScale) || 1.25));
-  html.style.setProperty('--word-scale', String(scale));
-}
-
-export function loadState() {
+function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('poliglota_studio_v3') || localStorage.getItem('poliglota_studio_v2');
-    if (!raw) return structuredClone(defaultState);
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(DEFAULT_STATE);
     const parsed = JSON.parse(raw);
-    const merged = { ...structuredClone(defaultState), ...parsed };
-    const today = new Date().toISOString().slice(0, 10);
-    if (merged.lastActiveDate !== today) {
-      const last = new Date(merged.lastActiveDate);
-      const now = new Date(today);
-      const diffDays = Math.round((now - last) / 86400000);
-      merged.streak = diffDays === 1 ? (merged.streak || 1) + 1 : 1;
-      merged.dailyXp = 0;
-      merged.lastActiveDate = today;
-    }
-    return merged;
+    return { ...structuredClone(DEFAULT_STATE), ...parsed };
   } catch {
-    return structuredClone(defaultState);
+    return structuredClone(DEFAULT_STATE);
   }
 }
 
-export function getState() {
-  return currentState;
-}
+export const state = loadState();
 
 export function saveState() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(currentState));
-  } catch {
-    // Ignore storage errors
-  }
-  applyPreferencesToDOM();
-}
-
-export function resetState() {
-  currentState = structuredClone(defaultState);
-  saveState();
-}
-
-export function importState(obj) {
-  if (!obj || typeof obj !== 'object') throw new Error('JSON inválido');
-  currentState = { ...structuredClone(defaultState), ...obj };
-  saveState();
-}
-
-export function addXp(amount, label = '') {
-  currentState.xp += amount;
-  currentState.dailyXp += amount;
-  saveState();
-  if (label) {
-    import('./ui.js').then(m => m.showToast(`+${amount} XP · ${label}`, 'success'));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    console.warn('localStorage save error:', e);
   }
 }
 
-export function setLastAccessed(lang, unitId, unitTitle, tab = 'lesson') {
-  currentState.activeLang = lang;
-  currentState.lastAccessed = { lang, unitId, unitTitle, tab };
+export function applyThemeAndScale() {
+  document.documentElement.classList.toggle('dark', Boolean(state.darkMode));
+  document.documentElement.style.setProperty('--word-scale', String(state.fontScale || 1.25));
+}
+
+export function addXP(amount = 10) {
+  const today = todayKey();
+  if (state.lastActiveDate !== today) {
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    state.streak = state.lastActiveDate === yesterday ? (state.streak || 0) + 1 : 1;
+    state.lastActiveDate = today;
+  }
+  state.xp = (state.xp || 0) + amount;
+  state.xpHistory = state.xpHistory || {};
+  state.xpHistory[today] = (state.xpHistory[today] || 0) + amount;
   saveState();
 }
 
-export async function loadLanguageData(langId) {
-  if (!LANG_META[langId]) return null;
-  if (dataCache[langId]) return dataCache[langId];
-  const res = await fetch(`js/data/${langId}.json`);
-  if (!res.ok) throw new Error(`Falha ao carregar dados de ${langId}`);
-  const json = await res.json();
-  dataCache[langId] = json;
-  return json;
-}
-
-export async function loadAllLanguagesData() {
-  await Promise.all(LANG_ORDER.map(id => loadLanguageData(id)));
-  return dataCache;
-}
-
-export function getCachedData(langId) {
-  return dataCache[langId] || null;
-}
-
-
-export async function loadExtras() {
-  try {
-    const [labRes, flashRes] = await Promise.all([
-      fetch('js/data/lab_extra.json'),
-      fetch('js/data/flash_extra.json')
-    ]);
-    if (labRes.ok) labExtraCache = await labRes.json();
-    if (flashRes.ok) flashExtraCache = await flashRes.json();
-  } catch {
-    // Extras optional fallback
+export function getLast7DaysXP() {
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(Date.now() - i * 86400000);
+    const key = d.toISOString().slice(0, 10);
+    const label = d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
+    days.push({ key, label, xp: (state.xpHistory && state.xpHistory[key]) || 0 });
   }
+  return days;
 }
 
-export async function loadLabBank(langId) {
-  if (labExtraCache[langId] && labExtraCache[langId].length > 250) return labExtraCache[langId];
-  try {
-    const res = await fetch(`js/data/lab_${langId}.json`);
-    if (res.ok) labExtraCache[langId] = await res.json();
-  } catch {
-    // Fallback to already cached labExtra
+export function toggleModuleDone(lang, num) {
+  state.completedModules[lang] = state.completedModules[lang] || [];
+  const arr = state.completedModules[lang];
+  const idx = arr.indexOf(num);
+  if (idx >= 0) {
+    arr.splice(idx, 1);
+    saveState();
+    return false;
   }
-  return labExtraCache[langId] || [];
+  arr.push(num);
+  addXP(30);
+  return true;
 }
 
-export function getLabExtra(langId) {
-  return labExtraCache[langId] || [];
+export function isModuleDone(lang, num) {
+  return Boolean(state.completedModules[lang] && state.completedModules[lang].includes(num));
 }
 
-export function getFlashExtra(langId) {
-  return flashExtraCache[langId] || [];
+export function getLangProgress(lang, totalModules = 14) {
+  const done = (state.completedModules[lang] || []).length;
+  return { done, total: totalModules, pct: totalModules ? Math.round((done / totalModules) * 100) : 0 };
 }
 
-export function getAllItems(langData) {
-  if (!langData || !langData.units) return [];
-  const unitItems = langData.units.flatMap(u =>
-    u.items.map(it => ({ ...it, unitId: u.num, unitTitle: u.title }))
-  );
-  const extra = flashExtraCache[langData.id] || [];
-  return [...unitItems, ...extra];
+export function getActiveVoiceLang(lang) {
+  if (lang === 'en') return state.accentEn || 'en-US';
+  if (lang === 'fr') return state.accentFr || 'fr-FR';
+  return LANGS[lang]?.bcp47 || 'en-US';
 }
 
-export function getLangProgress(langId) {
-  const data = dataCache[langId];
-  if (!data) return { masteredCount: 0, total: 0, pct: 0, dialoguesCount: 0, dialoguesTotal: 0 };
-  const items = getAllItems(data);
-  const masteredCount = items.filter(it => currentState.mastered[it.id]).length;
-  const pct = items.length ? Math.round((masteredCount / items.length) * 100) : 0;
-  const dialogues = data.dialogues || [];
-  const dialoguesCount = dialogues.filter(d => currentState.dialoguesDone[d.id]).length;
-  return { masteredCount, total: items.length, pct, dialoguesCount, dialoguesTotal: dialogues.length };
+// SM-2 Spaced Repetition Algorithm
+export function rateCardSM2(cardKey, quality) {
+  // quality: 0 (Errei), 3 (Difícil), 4 (Bom), 5 (Fácil)
+  const prev = state.srs[cardKey] || { interval: 0, ease: 2.5, reps: 0, due: 0 };
+  let { interval, ease, reps } = prev;
+  if (quality < 3) {
+    reps = 0;
+    interval = 1;
+  } else {
+    if (reps === 0) interval = 1;
+    else if (reps === 1) interval = 6;
+    else interval = Math.round(interval * ease);
+    reps += 1;
+  }
+  ease = Math.max(1.3, +(ease + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02))).toFixed(2));
+  const due = Date.now() + interval * 86400000;
+  state.srs[cardKey] = { interval, ease, reps, due };
+  addXP(quality >= 3 ? 10 : 4);
+  return state.srs[cardKey];
+}
+
+export function getDueCardsCount(lang, cards) {
+  const now = Date.now();
+  return cards.filter((c) => {
+    const rec = state.srs[`${lang}:${c.native}`];
+    return !rec || rec.due <= now;
+  }).length;
+}
+
+export function recordConversation(lang, id, score) {
+  state.convDone[id] = true;
+  const prev = state.convBest[id] || 0;
+  if (score > prev) state.convBest[id] = score;
+  addXP(score >= 70 ? 15 : 8);
+}
+
+export function getUnlockedBadges() {
+  const totalModulesDone = Object.values(state.completedModules).reduce((s, a) => s + a.length, 0);
+  const convCount = Object.keys(state.convDone || {}).length;
+  const srsCount = Object.keys(state.srs || {}).length;
+  const examCount = Object.keys(state.examBest || {}).length;
+  return [
+    { id: 'first_xp', icon: 'bolt', title: 'Primeiro Passo', desc: 'Ganhe seus primeiros 10 XP', ok: state.xp >= 10 },
+    { id: 'mod_5', icon: 'menu_book', title: 'Estudante Dedicado', desc: 'Conclua 5 módulos', ok: totalModulesDone >= 5 },
+    { id: 'conv_10', icon: 'mic', title: 'Boa Pronúncia', desc: 'Complete 10 conversas por voz', ok: convCount >= 10 },
+    { id: 'srs_20', icon: 'style', title: 'Memória Afiada', desc: 'Revise 20 cards no SM-2', ok: srsCount >= 20 },
+    { id: 'streak_3', icon: 'local_fire_department', title: 'Ritmo Constante', desc: 'Sequência de 3 dias', ok: state.streak >= 3 },
+    { id: 'exam_1', icon: 'workspace_premium', title: 'Rumo à Certificação', desc: 'Finalize 1 simulado', ok: examCount >= 1 },
+  ];
+}
+
+export function exportBackup() {
+  return JSON.stringify(state, null, 2);
+}
+
+export function importBackup(jsonText) {
+  const parsed = JSON.parse(jsonText);
+  Object.assign(state, structuredClone(DEFAULT_STATE), parsed);
+  saveState();
+  applyThemeAndScale();
+}
+
+export function resetProgress() {
+  Object.assign(state, structuredClone(DEFAULT_STATE));
+  saveState();
+  applyThemeAndScale();
+}
+
+// Unified Data Caches (in-memory)
+const dataCache = {};
+const convCache = {};
+const labCache = {};
+
+async function fetchJson(path) {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(`Falha ao carregar ${path}`);
+  return res.json();
+}
+
+export async function loadLanguageData(lang) {
+  if (!dataCache[lang]) dataCache[lang] = await fetchJson(`js/data/${lang}.json`);
+  return dataCache[lang];
+}
+
+export async function loadConversationBank(lang) {
+  if (!convCache[lang]) convCache[lang] = await fetchJson(`js/data/conv_${lang}.json`);
+  return convCache[lang];
+}
+
+export async function loadLabBank(lang) {
+  if (!labCache[lang]) labCache[lang] = await fetchJson(`js/data/lab_${lang}.json`);
+  return labCache[lang];
+}
+
+export async function loadSharedJson(name) {
+  const key = `__shared_${name}`;
+  if (!dataCache[key]) dataCache[key] = await fetchJson(`js/data/${name}.json`);
+  return dataCache[key];
+}
+
+// Unified flashcard deck derived from module expressions + lab items (no duplicated files)
+export async function buildUnifiedDeck(lang) {
+  const langData = await loadLanguageData(lang);
+  const labItems = await loadLabBank(lang);
+  const deck = [];
+  for (const mod of langData.modules) {
+    for (const ex of mod.expressions) {
+      deck.push({
+        native: ex.native,
+        roman: ex.roman || '',
+        pt: ex.pt,
+        source: `M${mod.num} · ${mod.level}`,
+      });
+    }
+  }
+  const seen = new Set(deck.map((d) => d.native));
+  for (const it of labItems.slice(0, 260)) {
+    if (!seen.has(it.native)) {
+      seen.add(it.native);
+      deck.push({
+        native: it.native,
+        roman: it.roman || '',
+        pt: it.pt,
+        source: `Lab · ${it.cat}`,
+      });
+    }
+  }
+  return deck;
 }

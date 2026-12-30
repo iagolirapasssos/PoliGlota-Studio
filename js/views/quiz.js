@@ -1,272 +1,151 @@
-import { LANG_META, getAllItems } from '../state.js';
-import { icon, escapeHtml, renderBreadcrumb, shuffle } from '../ui.js';
+// PoliGlota Studio v4.0 — Quiz Arena (5 Modes: Multiple Choice, Listening, Sentence, Cloze, Dictation)
+import { LANGS, addXP } from '../state.js';
+import { speakText, speakSlow, playSfx } from '../audio.js';
+import { icon, escapeHtml, shuffle, renderBreadcrumb } from '../ui.js';
 
-export let quizState = {
-  mode: 'choice',
-  active: false,
-  questions: [],
-  current: 0,
-  score: 0,
-  answered: false,
-  lastCorrect: false,
-  selectedOptionId: null,
-  builtTokens: [],
-  poolTokens: []
-};
+export function renderQuiz(container, lang, deck = []) {
+  const lg = LANGS[lang];
+  const modes = [
+    { id: 'mc', label: 'Múltipla Escolha' },
+    { id: 'listen', label: 'Escuta' },
+    { id: 'cloze', label: 'Cloze (Lacuna)' },
+    { id: 'dictation', label: 'Ditado' },
+  ];
+  let mode = 'mc';
+  let score = 0;
+  let total = 0;
+  let current = null;
+  let feedback = null;
 
-export function createQuizSession(data, mode) {
-  const allItems = getAllItems(data);
-  let questions = [];
+  function nextQuestion() {
+    if (!deck.length) return;
+    const item = deck[Math.floor(Math.random() * deck.length)];
+    const distractors = shuffle(deck.filter((x) => x.native !== item.native)).slice(0, 3);
+    const options = shuffle([item, ...distractors]);
+    let clozePrompt = '';
+    const words = item.native.split(/\s+/);
+    let clozeAnswer = item.native;
+    if (words.length >= 2) {
+      const targetIdx = Math.floor(words.length / 2);
+      clozeAnswer = words[targetIdx].replace(/[.,!?]/g, '');
+      clozePrompt = words.map((w, i) => (i === targetIdx ? '______' : w)).join(' ');
+    } else {
+      clozePrompt = '______';
+      clozeAnswer = item.native;
+    }
+    current = { item, options, clozePrompt, clozeAnswer };
+    feedback = null;
+    render();
+    if (mode === 'listen') speakText(item.native, lang);
+    if (mode === 'dictation') speakSlow(item.native, lang);
+  }
 
-  if (mode === 'sentence') {
-    questions = shuffle(data.sentences || []).slice(0, 6).map(s => ({
-      type: 'sentence',
-      pt: s.pt,
-      tokens: s.tokens,
-      answer: s.answer
+  function render() {
+    if (!current) { nextQuestion(); return; }
+    const { item, options, clozePrompt, clozeAnswer } = current;
+
+    let body = '';
+    if (mode === 'mc') {
+      body = `
+        <div class="word-display-lg font-native text-center" style="font-weight:800">${escapeHtml(item.native)}</div>
+        ${item.roman ? `<div class="small text-soft text-center">${escapeHtml(item.roman)}</div>` : ''}
+        <div class="grid grid-2 mt-3" style="gap:10px">
+          ${options.map((o) => `<button type="button" class="btn btn-outline opt-btn" data-val="${escapeHtml(o.pt)}" style="padding:14px">${escapeHtml(o.pt)}</button>`).join('')}
+        </div>`;
+    } else if (mode === 'listen') {
+      body = `
+        <div class="row" style="justify-content:center">
+          <button type="button" class="btn btn-primary speak-btn" data-speak="${escapeHtml(item.native)}">${icon('volume_up', 'ms-sm')} Ouvir normal</button>
+          <button type="button" class="btn btn-warn slow-btn" data-slow="${escapeHtml(item.native)}">${icon('slow_motion_video', 'ms-sm')} Ouvir devagar</button>
+        </div>
+        <div class="grid grid-2 mt-3" style="gap:10px">
+          ${options.map((o) => `<button type="button" class="btn btn-outline opt-btn" data-val="${escapeHtml(o.pt)}" style="padding:14px">${escapeHtml(o.pt)}</button>`).join('')}
+        </div>`;
+    } else if (mode === 'cloze') {
+      body = `
+        <div class="small text-soft text-center">Complete a lacuna: <strong>${escapeHtml(item.pt)}</strong></div>
+        <div class="word-display-lg font-native text-center mt-2" style="font-weight:800">${escapeHtml(clozePrompt)}</div>
+        <form id="cloze-form" class="row mt-3" style="justify-content:center">
+          <input id="cloze-input" class="input" style="max-width:260px" placeholder="Digite a palavra que falta..." autocomplete="off" />
+          <button type="submit" class="btn btn-primary">Verificar</button>
+        </form>`;
+    } else {
+      body = `
+        <div class="small text-soft text-center">Ouça em velocidade lenta e digite exatamente o que escutou:</div>
+        <div class="row mt-2" style="justify-content:center">
+          <button type="button" class="btn btn-warn slow-btn" data-slow="${escapeHtml(item.native)}">${icon('slow_motion_video', 'ms-sm')} Ouvir devagar</button>
+          <button type="button" class="btn btn-primary speak-btn" data-speak="${escapeHtml(item.native)}">${icon('volume_up', 'ms-sm')} Normal</button>
+        </div>
+        <form id="dict-form" class="row mt-3" style="justify-content:center">
+          <input id="dict-input" class="input" style="max-width:320px" placeholder="Digite o que ouviu..." autocomplete="off" />
+          <button type="submit" class="btn btn-primary">Verificar</button>
+        </form>`;
+    }
+
+    container.innerHTML = `
+    <section class="stack">
+      ${renderBreadcrumb([
+        { label: 'Início', href: '#/' },
+        { label: lg.name, href: `#/${lang}` },
+        { label: 'Quiz Arena', href: `#/${lang}/quiz` },
+      ])}
+
+      <div class="card row-between">
+        <div>
+          <h1 style="margin:0">${icon('quiz', 'ms-sm')} Quiz Arena — ${escapeHtml(lg.name)}</h1>
+          <p class="small text-muted" style="margin:4px 0 0">Pontuação da sessão: <strong>${score}/${total}</strong></p>
+        </div>
+        <div class="row">
+          ${modes.map((m) => `<button type="button" class="chip qm-btn ${m.id === mode ? 'active' : ''}" data-m="${m.id}">${m.label}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        ${body}
+        ${feedback ? `
+        <div class="card-soft mt-3" style="border-color:${feedback.ok ? 'var(--ok)' : 'var(--err)'}">
+          <strong style="color:${feedback.ok ? 'var(--ok)' : 'var(--err)'}">${feedback.ok ? 'Correto! +12 XP' : 'Quase!'}</strong>
+          <div class="small mt-1">${escapeHtml(feedback.msg)}</div>
+          <button type="button" id="next-q" class="btn btn-primary btn-sm mt-2">Próxima pergunta ${icon('chevron_right', 'ms-sm')}</button>
+        </div>` : ''}
+      </div>
+    </section>`;
+
+    container.querySelectorAll('.qm-btn').forEach((b) => b.addEventListener('click', () => { mode = b.dataset.m; nextQuestion(); }));
+    container.querySelectorAll('.opt-btn').forEach((b) => b.addEventListener('click', () => {
+      if (feedback) return;
+      total++;
+      const ok = b.dataset.val === item.pt;
+      if (ok) { score++; addXP(12); }
+      playSfx(ok ? 'ok' : 'err');
+      feedback = { ok, msg: `${item.native} = ${item.pt}` };
+      render();
     }));
-  } else {
-    const picked = shuffle(allItems).slice(0, 8);
-    questions = picked.map(item => {
-      const distractors = shuffle(allItems.filter(x => x.id !== item.id)).slice(0, 3);
-      return {
-        type: mode,
-        item,
-        options: shuffle([item, ...distractors])
-      };
+    container.querySelector('#cloze-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (feedback) return;
+      const val = container.querySelector('#cloze-input').value.trim().toLowerCase();
+      total++;
+      const ok = val === clozeAnswer.toLowerCase();
+      if (ok) { score++; addXP(12); }
+      playSfx(ok ? 'ok' : 'err');
+      feedback = { ok, msg: `Resposta: ${clozeAnswer} — (${item.native})` };
+      render();
     });
+    container.querySelector('#dict-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (feedback) return;
+      const clean = (s) => s.toLowerCase().replace(/[.,!?。，！？]/g, '').trim();
+      const val = clean(container.querySelector('#dict-input').value);
+      total++;
+      const ok = val === clean(item.native);
+      if (ok) { score++; addXP(12); }
+      playSfx(ok ? 'ok' : 'err');
+      feedback = { ok, msg: `Original: ${item.native} — ${item.pt}` };
+      render();
+    });
+    container.querySelector('#next-q')?.addEventListener('click', nextQuestion);
   }
 
-  quizState = {
-    mode,
-    active: true,
-    questions,
-    current: 0,
-    score: 0,
-    answered: false,
-    lastCorrect: false,
-    selectedOptionId: null,
-    builtTokens: [],
-    poolTokens:
-      questions[0] && questions[0].type === 'sentence'
-        ? shuffle(questions[0].tokens.map((t, idx) => ({ id: idx, text: t })))
-        : []
-  };
-  return quizState;
-}
-
-export function renderQuiz(langId) {
-  const meta = LANG_META[langId];
-  const header = renderBreadcrumb([
-    { label: 'Dashboard', href: '#/' },
-    { label: meta.name, href: `#/${langId}` },
-    { label: 'Quiz Arena' }
-  ]);
-
-  if (!quizState.active) {
-    return `
-      <div class="max-w-3xl mx-auto space-y-6 animate-pop">
-        ${header}
-        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs text-center">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${meta.softBg} ${meta.textAccent} mb-3">
-            ${icon('emoji_events', 'ms-sm')}
-            <span>Quiz Arena · ${meta.name}</span>
-          </span>
-          <h1 class="text-2xl font-extrabold text-slate-900">Escolha seu modo de desafio</h1>
-          <p class="text-sm text-slate-500 mt-1">Treine leitura, compreensão auditiva e construção gramatical de frases.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <button type="button" data-start-quiz="choice" class="start-quiz-btn text-left bg-white rounded-2xl border border-slate-200 hover:border-slate-400 p-5 shadow-xs transition flex flex-col justify-between gap-4">
-            <div>
-              <div class="w-10 h-10 rounded-xl ${meta.softBg} ${meta.textAccent} flex items-center justify-center mb-3">${icon('check_box', 'ms-md')}</div>
-              <h2 class="font-extrabold text-slate-900">Múltipla escolha</h2>
-              <p class="text-xs text-slate-500 mt-1">Associe a escrita nativa ao significado correto em português.</p>
-            </div>
-            <span class="text-xs font-bold ${meta.textAccent}">Iniciar 8 perguntas</span>
-          </button>
-
-          <button type="button" data-start-quiz="listening" class="start-quiz-btn text-left bg-white rounded-2xl border border-slate-200 hover:border-slate-400 p-5 shadow-xs transition flex flex-col justify-between gap-4">
-            <div>
-              <div class="w-10 h-10 rounded-xl ${meta.softBg} ${meta.textAccent} flex items-center justify-center mb-3">${icon('headphones', 'ms-md')}</div>
-              <h2 class="font-extrabold text-slate-900">Desafio de escuta</h2>
-              <p class="text-xs text-slate-500 mt-1">Ouça o áudio sem ver o texto e identifique a tradução correta.</p>
-            </div>
-            <span class="text-xs font-bold ${meta.textAccent}">Treinar ouvido</span>
-          </button>
-
-          <button type="button" data-start-quiz="sentence" class="start-quiz-btn text-left bg-white rounded-2xl border border-slate-200 hover:border-slate-400 p-5 shadow-xs transition flex flex-col justify-between gap-4">
-            <div>
-              <div class="w-10 h-10 rounded-xl ${meta.softBg} ${meta.textAccent} flex items-center justify-center mb-3">${icon('view_module', 'ms-md')}</div>
-              <h2 class="font-extrabold text-slate-900">Montar frases</h2>
-              <p class="text-xs text-slate-500 mt-1">Organize os blocos na ordem correta da gramática de ${meta.name}.</p>
-            </div>
-            <span class="text-xs font-bold ${meta.textAccent}">Construir frases</span>
-          </button>
-        </div>
-      </div>
-    `;
-  }
-
-  if (quizState.current >= quizState.questions.length) {
-    const total = quizState.questions.length;
-    const acc = total ? Math.round((quizState.score / total) * 100) : 0;
-    return `
-      <div class="max-w-lg mx-auto space-y-4 animate-pop">
-        ${header}
-        <div class="bg-white rounded-3xl border border-slate-200 p-8 text-center shadow-sm">
-          <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-4">
-            ${icon('workspace_premium', 'ms-xl ms-filled')}
-          </div>
-          <h2 class="text-2xl font-extrabold text-slate-900">Desafio concluído</h2>
-          <p class="text-sm text-slate-500 mt-1">Sessão finalizada em ${meta.name}.</p>
-          <div class="grid grid-cols-2 gap-3 my-6">
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-              <div class="text-2xl font-extrabold text-slate-900">${quizState.score}/${total}</div>
-              <div class="text-xs text-slate-500 font-semibold">Acertos</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
-              <div class="text-2xl font-extrabold text-emerald-700">${acc}%</div>
-              <div class="text-xs text-emerald-700 font-semibold">Precisão</div>
-            </div>
-          </div>
-          <div class="flex items-center justify-center gap-3">
-            <button type="button" id="btn-quiz-menu" class="px-4 py-2.5 rounded-xl text-sm font-bold border border-slate-200 text-slate-700 hover:bg-slate-50 transition">Outros modos</button>
-            <button type="button" data-start-quiz="${quizState.mode}" class="start-quiz-btn px-5 py-2.5 rounded-xl text-sm font-bold text-white ${meta.btnBg} transition">Jogar novamente</button>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  const q = quizState.questions[quizState.current];
-  const progressPct = Math.round((quizState.current / quizState.questions.length) * 100);
-
-  return `
-    <div class="max-w-2xl mx-auto space-y-5 animate-pop">
-      ${header}
-      <div class="flex items-center gap-3">
-        <button type="button" id="btn-quiz-menu" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-slate-900 transition" title="Voltar ao menu">
-          ${icon('close', 'ms-sm')}
-        </button>
-        <div class="flex-1 h-2.5 bg-slate-200 rounded-full overflow-hidden">
-          <div class="h-full ${meta.badgeBg} transition-all duration-300" style="width:${progressPct}%"></div>
-        </div>
-        <span class="text-xs font-bold text-slate-600">${quizState.current + 1}/${quizState.questions.length}</span>
-      </div>
-
-      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs">
-        ${
-          q.type === 'sentence'
-            ? `
-              <span class="text-xs font-bold uppercase tracking-wider ${meta.textAccent}">Monte a frase em ${meta.name}</span>
-              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">${escapeHtml(q.pt)}</h3>
-              <div class="min-h-[68px] mt-5 p-3 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-200 flex flex-wrap gap-2 items-center">
-                ${
-                  quizState.builtTokens.length === 0
-                    ? `<span class="text-xs text-slate-400 px-2">Selecione os blocos abaixo na ordem correta...</span>`
-                    : quizState.builtTokens
-                        .map(
-                          (t, i) => `
-                  <button type="button" data-remove-token="${i}" ${quizState.answered ? 'disabled' : ''} class="token-remove font-native px-3.5 py-2 rounded-xl bg-white border border-slate-300 font-bold text-slate-900 shadow-2xs hover:bg-rose-50 transition">
-                    ${escapeHtml(t.text)}
-                  </button>
-                `
-                        )
-                        .join('')
-                }
-              </div>
-              <div class="mt-4 flex flex-wrap gap-2">
-                ${quizState.poolTokens
-                  .map(
-                    (t, i) => `
-                  <button type="button" data-add-token="${i}" ${quizState.answered ? 'disabled' : ''} class="token-add font-native px-3.5 py-2 rounded-xl ${meta.softBg} border ${meta.softBorder} font-bold ${meta.textAccent} hover:opacity-85 transition">
-                    ${escapeHtml(t.text)}
-                  </button>
-                `
-                  )
-                  .join('')}
-              </div>
-              ${
-                !quizState.answered
-                  ? `
-                <div class="mt-6 flex justify-end">
-                  <button type="button" id="btn-check-sentence" ${quizState.builtTokens.length === 0 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl text-sm font-bold text-white ${meta.btnBg} disabled:opacity-40 transition">
-                    Verificar frase
-                  </button>
-                </div>
-              `
-                  : ''
-              }
-            `
-            : `
-              <div class="text-center">
-                <span class="text-xs font-bold uppercase tracking-wider ${meta.textAccent}">
-                  ${q.type === 'listening' ? 'Ouça e escolha o significado' : 'Qual é a tradução correta?'}
-                </span>
-                ${
-                  q.type === 'listening'
-                    ? `
-                      <div class="my-6 flex flex-col items-center">
-                        <button type="button" data-speak="${escapeHtml(q.item.native)}" class="speak-btn w-20 h-20 rounded-full ${meta.badgeBg} text-white flex items-center justify-center shadow-md hover:scale-105 transition">
-                          ${icon('volume_up', 'ms-xl')}
-                        </button>
-                        <span class="text-xs text-slate-400 mt-3">Clique para ouvir novamente</span>
-                      </div>
-                    `
-                    : `
-                      <div class="my-5">
-                        <div class="font-native text-3xl sm:text-4xl font-extrabold text-slate-900">${escapeHtml(q.item.native)}</div>
-                        <div class="text-sm font-semibold ${meta.textAccent} mt-1">${escapeHtml(q.item.roman)}</div>
-                        <button type="button" data-speak="${escapeHtml(q.item.native)}" class="speak-btn mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition">
-                          ${icon('volume_up', 'ms-sm')}
-                          <span>Ouvir</span>
-                        </button>
-                      </div>
-                    `
-                }
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
-                ${q.options
-                  .map(opt => {
-                    let cls = 'bg-white border-slate-200 hover:border-slate-400 text-slate-800';
-                    if (quizState.answered) {
-                      if (opt.id === q.item.id) cls = 'bg-emerald-50 border-emerald-500 text-emerald-900';
-                      else if (opt.id === quizState.selectedOptionId) cls = 'bg-rose-50 border-rose-500 text-rose-900';
-                      else cls = 'bg-slate-50 border-slate-200 text-slate-400';
-                    }
-                    return `
-                      <button type="button" data-opt="${opt.id}" ${quizState.answered ? 'disabled' : ''} class="quiz-opt-btn text-left p-4 rounded-2xl border-2 font-bold text-sm transition ${cls}">
-                        ${escapeHtml(opt.pt)}
-                      </button>
-                    `;
-                  })
-                  .join('')}
-              </div>
-            `
-        }
-
-        ${
-          quizState.answered
-            ? `
-              <div class="mt-6 p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3 ${quizState.lastCorrect ? 'bg-emerald-50 border border-emerald-200' : 'bg-rose-50 border border-rose-200'}">
-                <div>
-                  <div class="font-extrabold text-sm ${quizState.lastCorrect ? 'text-emerald-800' : 'text-rose-800'}">
-                    ${quizState.lastCorrect ? 'Correto! +20 XP' : 'Resposta correta:'}
-                  </div>
-                  <div class="font-native text-xs font-semibold text-slate-700 mt-0.5">
-                    ${q.type === 'sentence' ? escapeHtml(q.answer) : `${escapeHtml(q.item.native)} (${escapeHtml(q.item.roman)}) — ${escapeHtml(q.item.pt)}`}
-                  </div>
-                </div>
-                <button type="button" id="btn-next-q" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 transition">
-                  Próxima
-                </button>
-              </div>
-            `
-            : ''
-        }
-      </div>
-    </div>
-  `;
+  render();
 }

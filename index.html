@@ -4,98 +4,91 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PoliGlota Studio — Inglês, Chinês, Coreano e Francês</title>
-  <meta name="description" content="Plataforma web modular para aprender inglês, chinês mandarim, coreano e francês com diálogos, dicionário ao vivo, áudio, flashcards SRS e quizzes." />
+  <meta name="description" content="Plataforma web gratuita e offline-first para aprender inglês, chinês mandarim, coreano e francês com 56 módulos, 3.779 itens no Laboratório, 4.800 conversas por voz, rádios ao vivo, leituras graduadas, SM-2 e simulados." />
+  <meta name="theme-color" content="#0b1120" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0f172a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class'
-    };
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <link rel="stylesheet" href="css/styles.css" />
+  <!-- Hanzi Writer (MIT / Make Me a Hanzi) for animated Chinese stroke order -->
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js" defer></script>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+<body>
+  <header id="app-header"></header>
+  <main id="app" aria-live="polite"></main>
 
-  <!-- Top Navigation Shell -->
-  <header id="app-header" class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors"></header>
-
-  <!-- Main View Container -->
-  <main id="app" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8"></main>
-
-  <!-- Footer -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 mt-10 transition-colors">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-      <span>PoliGlota Studio · Dicionários via Free Dictionary API, Wiktionary &amp; MyMemory</span>
+  <footer>
+    <div class="container row-between">
+      <span>PoliGlota Studio v4.0 · Dicionários: Free Dictionary API, Wiktionary, Datamuse &amp; MyMemory · Rádios: Radio Browser API</span>
       <span>EN · ZH · KO · FR</span>
     </div>
   </footer>
 
+  <!-- Persistent Mini Radio Bar -->
+  <div id="radio-bar" aria-live="polite">
+    <div class="container row-between">
+      <div class="row" style="min-width:0;flex:1">
+        <span class="badge badge-accent"><span class="ms ms-sm">radio</span> AO VIVO</span>
+        <div style="min-width:0">
+          <div id="radio-bar-title" class="small" style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px">Nenhuma estação</div>
+          <div id="radio-bar-meta" class="tiny text-soft"></div>
+        </div>
+      </div>
+      <div class="row">
+        <input id="radio-volume" type="range" min="0" max="1" step="0.05" value="0.7" style="width:90px" aria-label="Volume da rádio" />
+        <button id="radio-bar-toggle" type="button" class="btn btn-primary btn-sm"><span class="ms ms-sm">pause</span> Pausar</button>
+        <button id="radio-bar-close" type="button" class="btn btn-outline btn-sm btn-icon" aria-label="Fechar player"><span class="ms ms-sm">close</span></button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-container" aria-live="polite"></div>
 
   <!-- Magnifier (Lupa) Overlay -->
-  <div id="magnifier-overlay" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 animate-pop">
-      <div class="flex items-center justify-between gap-3 mb-4">
-        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-          <span class="ms ms-sm">zoom_in</span>
-          <span>Modo Lupa — Inspeção de Escrita</span>
+  <div id="magnifier-overlay" class="overlay" role="dialog" aria-modal="true" aria-label="Modo Lupa">
+    <div class="modal-box wide">
+      <div class="row-between mb-3">
+        <span class="badge badge-accent"><span class="ms ms-sm">zoom_in</span> Modo Lupa — Inspeção de Escrita</span>
+        <button id="mag-close" type="button" class="btn btn-outline btn-sm btn-icon" aria-label="Fechar lupa"><span class="ms ms-sm">close</span></button>
+      </div>
+      <div class="card-soft text-center" style="min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-x:auto">
+        <div id="mag-native" class="font-native" style="font-weight:800;font-size:3rem;line-height:1.2;word-break:break-word"></div>
+        <div id="mag-roman" class="small text-en mt-2" style="font-weight:700"></div>
+        <div id="mag-pt" class="small text-muted mt-1"></div>
+      </div>
+      <div id="mag-chars-wrap" class="mt-3" style="display:none">
+        <div class="tiny text-soft mb-2" style="font-weight:800;text-transform:uppercase">Decomposição por caractere</div>
+        <div id="mag-chars" class="row"></div>
+      </div>
+      <div class="divider"></div>
+      <div class="row-between">
+        <div class="row" style="flex:1;min-width:190px">
+          <span class="ms ms-sm text-soft">text_decrease</span>
+          <input id="mag-zoom-range" type="range" min="1.6" max="5.0" step="0.2" value="3.2" style="flex:1" aria-label="Nível de zoom" />
+          <span class="ms ms-sm text-soft">text_increase</span>
+          <span id="mag-zoom-label" class="tiny text-soft" style="width:36px;text-align:right;font-weight:700">3.2x</span>
         </div>
-        <button id="mag-close" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" aria-label="Fechar lupa">
-          <span class="ms ms-sm">close</span>
-        </button>
-      </div>
-
-      <div id="mag-stage" class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 min-h-[160px] p-6 flex flex-col items-center justify-center text-center overflow-x-auto">
-        <div id="mag-native" class="font-native font-extrabold text-slate-900 dark:text-white leading-tight break-words transition-all" style="font-size: 3rem;"></div>
-        <div id="mag-roman" class="text-base sm:text-lg font-semibold text-indigo-600 dark:text-indigo-400 mt-3"></div>
-        <div id="mag-pt" class="text-sm sm:text-base font-medium text-slate-600 dark:text-slate-300 mt-1"></div>
-      </div>
-
-      <!-- Character breakdown for CJK / Hangul -->
-      <div id="mag-chars-wrap" class="mt-4 hidden">
-        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Decomposição por caractere</div>
-        <div id="mag-chars" class="flex flex-wrap gap-2"></div>
-      </div>
-
-      <!-- Zoom Slider & Audio Controls -->
-      <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-2.5 flex-1 min-w-[180px]">
-          <span class="ms ms-sm text-slate-400">text_decrease</span>
-          <input id="mag-zoom-range" type="range" min="1.6" max="5.0" step="0.2" value="3.2" class="flex-1 accent-indigo-600 cursor-pointer" />
-          <span class="ms ms-sm text-slate-400">text_increase</span>
-          <span id="mag-zoom-label" class="text-xs font-bold text-slate-500 dark:text-slate-400 w-10 text-right">3.2x</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="mag-speak-slow" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 hover:opacity-90 transition">
-            <span class="ms ms-sm">slow_motion_video</span>
-            <span>Ler devagar</span>
-          </button>
-          <button id="mag-speak-normal" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">
-            <span class="ms ms-sm">volume_up</span>
-            <span>Ouvir normal</span>
-          </button>
+        <div class="row">
+          <button id="mag-speak-slow" type="button" class="btn btn-warn btn-sm"><span class="ms ms-sm">slow_motion_video</span> Ler devagar</button>
+          <button id="mag-speak-normal" type="button" class="btn btn-primary btn-sm"><span class="ms ms-sm">volume_up</span> Ouvir normal</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal Overlay -->
-  <div id="modal-overlay" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div id="modal-box" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl max-w-md w-full p-6 animate-pop">
-      <h3 id="modal-title" class="text-lg font-bold text-slate-900 dark:text-white"></h3>
-      <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-300 mt-2"></p>
-      <div id="modal-extra" class="mt-4"></div>
-      <div class="mt-6 flex items-center justify-end gap-2">
-        <button id="modal-cancel" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Cancelar</button>
-        <button id="modal-confirm" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition">Confirmar</button>
+  <!-- Generic Modal Overlay -->
+  <div id="modal-overlay" class="overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc" class="small text-muted mt-2"></p>
+      <div id="modal-extra" class="mt-3"></div>
+      <div class="row mt-4" style="justify-content:flex-end">
+        <button id="modal-cancel" type="button" class="btn btn-outline">Cancelar</button>
+        <button id="modal-confirm" type="button" class="btn btn-primary">Confirmar</button>
       </div>
     </div>
   </div>

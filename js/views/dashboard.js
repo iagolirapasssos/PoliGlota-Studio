@@ -1,200 +1,123 @@
-import { getState, LANG_META, LANG_ORDER, getLangProgress } from '../state.js';
+// PoliGlota Studio v4.0 — Dashboard View
+import { state, LANGS, getLangProgress, getLast7DaysXP, getUnlockedBadges, buildUnifiedDeck, getDueCardsCount } from '../state.js';
 import { icon, escapeHtml } from '../ui.js';
 
-export function renderDashboard() {
-  const state = getState();
-  const dailyPct = Math.min(100, Math.round((state.dailyXp / Math.max(1, state.dailyGoal)) * 100));
-  const last = state.lastAccessed;
-  const lastMeta = last ? LANG_META[last.lang] : null;
+export function renderDashboard(container, { dueCounts = {} } = {}) {
+  const days = getLast7DaysXP();
+  const maxXp = Math.max(20, ...days.map((d) => d.xp));
+  const badges = getUnlockedBadges();
+  const totalConv = Object.keys(state.convDone || {}).length;
+  const totalDue = Object.values(dueCounts).reduce((a, b) => a + b, 0);
 
-  return `
-    <div class="space-y-6 animate-pop">
-      <!-- Welcome / Stats Strip -->
-      <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between">
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-3">
-              ${icon('translate', 'ms-sm')}
-              <span>PoliGlota Studio</span>
-            </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
-              Seu painel de estudos em 4 idiomas
-            </h1>
-            <p class="text-sm text-slate-500 mt-1.5 max-w-xl">
-              Escolha um idioma para explorar módulos organizados, centenas de conversas reais, laboratório de escrita/fonética, flashcards SRS e quizzes.
-            </p>
-          </div>
+  container.innerHTML = `
+  <section class="stack">
+    <div class="card-hero">
+      <div class="row-between">
+        <div>
+          <span class="badge" style="background:rgba(255,255,255,.15);color:#fff">${icon('public', 'ms-sm')} Plataforma Aberta · Offline-First · v4.0</span>
+          <h1 style="margin:10px 0 6px;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.15">Aprenda 4 idiomas com voz, escrita, rádios ao vivo e SM-2</h1>
+          <p class="small" style="color:rgba(255,255,255,.8);max-width:650px;margin:0">56 módulos com diálogos completos, 3.779 itens no Laboratório (com ordem de traços Hanzi), 4.800 conversas por voz, leituras graduadas clicáveis, simulados de certificação e rádios online em inglês.</p>
+        </div>
+        <div class="row">
+          <a href="#/media" class="btn btn-primary" style="background:#fff;color:#1e1b4b">${icon('radio', 'ms-sm')} Rádios & Mídia</a>
+          <a href="#/settings" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.3)">${icon('settings', 'ms-sm')} Voz & Sotaque</a>
+        </div>
+      </div>
+      <div class="grid grid-4 mt-4">
+        <div class="card-soft" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff">
+          <div class="tiny" style="opacity:.8">XP Total</div>
+          <div style="font-size:1.5rem;font-weight:800">${state.xp || 0}</div>
+        </div>
+        <div class="card-soft" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff">
+          <div class="tiny" style="opacity:.8">Sequência</div>
+          <div style="font-size:1.5rem;font-weight:800">${state.streak || 0} dias</div>
+        </div>
+        <div class="card-soft" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff">
+          <div class="tiny" style="opacity:.8">Para revisar hoje (SM-2)</div>
+          <div style="font-size:1.5rem;font-weight:800">${totalDue} cards</div>
+        </div>
+        <div class="card-soft" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff">
+          <div class="tiny" style="opacity:.8">Conversas concluídas</div>
+          <div style="font-size:1.5rem;font-weight:800">${totalConv} / 4800</div>
+        </div>
+      </div>
+    </div>
 
-          <div class="mt-5 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-4">
-            <div class="flex items-center gap-2.5">
-              <div class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
-                ${icon('local_fire_department', 'ms-lg ms-filled')}
-              </div>
+    <div class="grid grid-2">
+      ${Object.values(LANGS).map((lg) => {
+        const p = getLangProgress(lg.code, 14);
+        const due = dueCounts[lg.code] ?? 0;
+        return `
+        <div class="card stack-sm">
+          <div class="row-between">
+            <div class="row">
+              <span class="badge" style="background:${lg.color};color:#fff;font-size:.82rem;padding:5px 10px">${lg.short}</span>
               <div>
-                <div class="text-xs font-semibold text-slate-500">Sequência</div>
-                <div class="text-base font-extrabold text-slate-900">${state.streak} ${state.streak === 1 ? 'dia' : 'dias'}</div>
+                <div style="font-weight:800;font-size:1.1rem">${escapeHtml(lg.name)} <span class="font-native text-soft" style="font-weight:600">· ${escapeHtml(lg.nativeName)}</span></div>
+                <div class="tiny text-soft">${p.done}/${p.total} módulos · ${due} cards para revisar hoje</div>
               </div>
             </div>
-            <div class="flex items-center gap-2.5">
-              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-                ${icon('bolt', 'ms-lg ms-filled')}
-              </div>
-              <div>
-                <div class="text-xs font-semibold text-slate-500">XP Total</div>
-                <div class="text-base font-extrabold text-slate-900">${state.xp} XP</div>
-              </div>
-            </div>
-            <div class="flex-1 min-w-[160px]">
-              <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1">
-                <span>Meta diária</span>
-                <span>${state.dailyXp}/${state.dailyGoal} XP</span>
-              </div>
-              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                <div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width:${dailyPct}%"></div>
-              </div>
-            </div>
+            <span class="badge badge-neutral">${p.pct}%</span>
           </div>
-        </div>
-
-        <!-- Continue Studying Card -->
-        <div class="lg:col-span-5 bg-slate-900 text-white rounded-3xl p-6 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-300">
-              ${icon('play_circle', 'ms-sm')}
-              <span>Continuar estudando</span>
-            </div>
-            ${
-              last && lastMeta
-                ? `
-                  <div class="mt-4 flex items-center gap-3">
-                    <span class="px-2.5 py-1 rounded-lg ${lastMeta.badgeBg} text-white lang-iso-badge">${lastMeta.iso}</span>
-                    <span class="text-sm font-semibold text-slate-300">${escapeHtml(lastMeta.name)}</span>
-                  </div>
-                  <h2 class="text-xl font-extrabold mt-2 leading-snug">${escapeHtml(last.unitTitle || `Módulo ${last.unitId}`)}</h2>
-                  <p class="text-xs text-slate-400 mt-1">Retome exatamente de onde você parou.</p>
-                `
-                : `
-                  <h2 class="text-xl font-extrabold mt-4 leading-snug">Comece pelo Módulo 1</h2>
-                  <p class="text-xs text-slate-400 mt-1">Inicie sua jornada em Inglês, Chinês, Coreano ou Francês e seu progresso aparecerá aqui.</p>
-                `
-            }
+          <div class="progress-track"><div class="progress-fill" style="width:${p.pct}%;background:${lg.color}"></div></div>
+          <div class="row">
+            <a href="#/${lg.code}" class="btn btn-primary btn-sm" style="background:${lg.color}">${icon('menu_book', 'ms-sm')} Módulos</a>
+            <a href="#/${lg.code}/lab" class="btn btn-outline btn-sm">${icon('science', 'ms-sm')} Lab</a>
+            <a href="#/${lg.code}/conversation" class="btn btn-outline btn-sm">${icon('mic', 'ms-sm')} Conversar</a>
+            <a href="#/${lg.code}/readings" class="btn btn-outline btn-sm">${icon('article', 'ms-sm')} Leituras</a>
+            <a href="#/${lg.code}/exams" class="btn btn-outline btn-sm">${icon('workspace_premium', 'ms-sm')} Simulado</a>
           </div>
+        </div>`;
+      }).join('')}
+    </div>
 
-          <div class="mt-6 flex flex-wrap items-center gap-2.5">
-            <a href="${last && lastMeta ? `#/${last.lang}/m/${last.unitId}/${last.tab || 'lesson'}` : '#/en/m/1/lesson'}"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-900 text-sm font-bold hover:bg-slate-100 transition">
-              <span>${last ? 'Retomar módulo' : 'Começar agora'}</span>
-              ${icon('arrow_forward', 'ms-sm')}
-            </a>
-            <a href="#/${last && lastMeta ? last.lang : 'en'}/dialogues"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 text-white text-sm font-semibold hover:bg-white/20 transition">
-              ${icon('forum', 'ms-sm')}
-              <span>Diálogos</span>
-            </a>
-          </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="row-between mb-3">
+          <h3 style="margin:0">${icon('bar_chart', 'ms-sm')} Consistência (últimos 7 dias)</h3>
+          <span class="tiny text-soft">Meta diária: 30 XP</span>
         </div>
-      </section>
-
-      <!-- 4 Language Cards -->
-      <section>
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="text-lg font-extrabold text-slate-900">Idiomas disponíveis</h2>
-          <a href="#/settings" class="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-slate-900 transition">
-            ${icon('settings', 'ms-sm')}
-            <span>Configurações</span>
-          </a>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          ${LANG_ORDER.map(langId => {
-            const meta = LANG_META[langId];
-            const p = getLangProgress(langId);
-            return `
-              <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between hover:border-slate-300 transition">
-                <div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="px-2.5 py-1 rounded-lg ${meta.badgeBg} text-white lang-iso-badge">${meta.iso}</span>
-                    <span class="text-xs font-extrabold ${meta.textAccent}">${p.pct}%</span>
-                  </div>
-                  <h3 class="text-lg font-extrabold text-slate-900 mt-3">${meta.name}</h3>
-                  <p class="font-native text-xs font-semibold text-slate-400">${meta.nativeName}</p>
-
-                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-4">
-                    <div class="h-full ${meta.badgeBg} rounded-full transition-all duration-300" style="width:${p.pct}%"></div>
-                  </div>
-                  <div class="mt-2.5 flex items-center justify-between text-[11px] font-semibold text-slate-500">
-                    <span>${p.masteredCount}/${p.total} expressões</span>
-                    <span>${p.dialoguesCount}/${p.dialoguesTotal} diálogos</span>
-                  </div>
-                </div>
-
-                <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
-                  <a href="#/${langId}" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-white ${meta.btnBg} transition">
-                    <span>Abrir trilha</span>
-                    ${icon('arrow_forward', 'ms-sm')}
-                  </a>
-                  <a href="#/${langId}/dialogues" title="Biblioteca de diálogos"
-                    class="p-2 rounded-xl ${meta.softBg} ${meta.textAccent} hover:opacity-85 transition">
-                    ${icon('headphones', 'ms-sm')}
-                  </a>
-                </div>
-              </div>
-            `;
+        <div class="xp-chart">
+          ${days.map((d) => {
+            const pct = Math.max(4, Math.round((d.xp / maxXp) * 100));
+            return `<div class="xp-bar-col">
+              <div class="tiny text-soft">${d.xp || ''}</div>
+              <div class="xp-bar-wrap"><div class="xp-bar" style="height:${pct}%"></div></div>
+              <div class="tiny text-soft" style="text-transform:capitalize">${escapeHtml(d.label)}</div>
+            </div>`;
           }).join('')}
         </div>
-      </section>
+      </div>
 
-      <!-- Quick Study Shortcuts -->
-      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <a href="#/${state.activeLang}/roadmap" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs hover:border-slate-300 transition flex items-center gap-3.5">
-          <div class="w-11 h-11 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center shrink-0">
-            ${icon('route', 'ms-lg')}
-          </div>
-          <div>
-            <div class="text-sm font-extrabold text-slate-900">Trilha até a Fluência</div>
-            <div class="text-xs text-slate-500">Ordem dos 10 módulos e plano pós-módulos.</div>
-          </div>
-        </a>
-
-        <a href="#/${state.activeLang}/conversation" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs hover:border-slate-300 transition flex items-center gap-3.5">
-          <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center shrink-0">
-            ${icon('mic', 'ms-lg')}
-          </div>
-          <div>
-            <div class="text-sm font-extrabold text-slate-900">Conversar Grátis</div>
-            <div class="text-xs text-slate-500">Prática por voz no navegador sem pagar nada.</div>
-          </div>
-        </a>
-        <a href="#/${state.activeLang}/dialogues" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs hover:border-slate-300 transition flex items-center gap-3.5">
-          <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0">
-            ${icon('forum', 'ms-lg')}
-          </div>
-          <div>
-            <div class="text-sm font-extrabold text-slate-900">Biblioteca de Diálogos</div>
-            <div class="text-xs text-slate-500">Conversas filtradas por nível, tema e situação.</div>
-          </div>
-        </a>
-
-        <a href="#/${state.activeLang}/flashcards" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs hover:border-slate-300 transition flex items-center gap-3.5">
-          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-            ${icon('style', 'ms-lg')}
-          </div>
-          <div>
-            <div class="text-sm font-extrabold text-slate-900">Revisão com Flashcards SRS</div>
-            <div class="text-xs text-slate-500">Pratique memória espaçada com áudio.</div>
-          </div>
-        </a>
-
-        <a href="#/${state.activeLang}/quiz" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs hover:border-slate-300 transition flex items-center gap-3.5">
-          <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
-            ${icon('emoji_events', 'ms-lg')}
-          </div>
-          <div>
-            <div class="text-sm font-extrabold text-slate-900">Quiz Arena</div>
-            <div class="text-xs text-slate-500">Múltipla escolha, escuta e montagem de frases.</div>
-          </div>
-        </a>
-      </section>
+      <div class="card">
+        <div class="row-between mb-3">
+          <h3 style="margin:0">${icon('military_tech', 'ms-sm')} Conquistas</h3>
+          <span class="tiny text-soft">${badges.filter((b) => b.ok).length}/${badges.length} desbloqueadas</span>
+        </div>
+        <div class="grid grid-2" style="gap:10px">
+          ${badges.map((b) => `
+            <div class="card-soft row" style="opacity:${b.ok ? 1 : 0.45};padding:10px">
+              <span class="badge ${b.ok ? 'badge-ok' : 'badge-neutral'}">${icon(b.icon, 'ms-sm')}</span>
+              <div style="min-width:0">
+                <div class="small" style="font-weight:700">${escapeHtml(b.title)}</div>
+                <div class="tiny text-soft">${escapeHtml(b.desc)}</div>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>
     </div>
-  `;
+  </section>`;
+}
+
+export async function preloadDueCounts() {
+  const res = {};
+  for (const code of Object.keys(LANGS)) {
+    try {
+      const deck = await buildUnifiedDeck(code);
+      res[code] = getDueCardsCount(code, deck);
+    } catch {
+      res[code] = 0;
+    }
+  }
+  return res;
 }

@@ -1,54 +1,38 @@
-import { LANG_META } from './state.js';
+// PoliGlota Studio v4.0 — Hash Router (GitHub Pages compatible)
+const VALID_LANGS = ['en', 'zh', 'ko', 'fr'];
 
 export function parseRoute(hashStr = window.location.hash) {
-  const clean = (hashStr || '#/').replace(/^#\/?/, '').split('?')[0];
+  const clean = String(hashStr || '#/').replace(/^#/, '').split('?')[0];
   const parts = clean.split('/').filter(Boolean);
 
-  if (parts.length === 0) {
-    return { view: 'dashboard' };
-  }
-
-  if (parts[0] === 'settings') {
-    return { view: 'settings' };
-  }
+  if (parts.length === 0) return { name: 'dashboard' };
+  if (parts[0] === 'settings') return { name: 'settings' };
+  if (parts[0] === 'media') return { name: 'media' };
 
   const lang = parts[0];
-  if (!LANG_META[lang]) {
-    return { view: 'dashboard' };
-  }
-
-  if (parts.length === 1) {
-    return { view: 'language', lang };
-  }
+  if (!VALID_LANGS.includes(lang)) return { name: 'dashboard' };
+  if (parts.length === 1) return { name: 'language', lang };
 
   const section = parts[1];
   if (section === 'm' && parts[2]) {
-    const unitNum = Math.max(1, parseInt(parts[2], 10) || 1);
-    const allowedTabs = ['lesson', 'dialogue', 'grammar', 'practice'];
-    const tab = allowedTabs.includes(parts[3]) ? parts[3] : 'lesson';
-    return { view: 'unit', lang, unitNum, tab };
+    return { name: 'unit', lang, num: Number(parts[2]) || 1, tab: parts[3] || 'vocab' };
   }
-
-  if (['roadmap', 'conversation', 'dialogues', 'dictionary', 'lab', 'flashcards', 'quiz', 'progress'].includes(section)) {
-    return { view: section, lang };
-  }
-
-  return { view: 'language', lang };
+  const map = {
+    roadmap: 'roadmap',
+    conversation: 'conversation',
+    dialogues: 'dialogues',
+    dictionary: 'dictionary',
+    lab: 'lab',
+    readings: 'readings',
+    flashcards: 'flashcards',
+    quiz: 'quiz',
+    exams: 'exams',
+    progress: 'progress',
+  };
+  if (map[section]) return { name: map[section], lang };
+  return { name: 'language', lang };
 }
 
 export function navigate(hash) {
-  if (window.location.hash === hash) {
-    window.dispatchEvent(new HashChangeEvent('hashchange'));
-  } else {
-    window.location.hash = hash;
-  }
-}
-
-export function startRouter(onRoute) {
-  const handle = () => {
-    const route = parseRoute(window.location.hash);
-    onRoute(route);
-  };
-  window.addEventListener('hashchange', handle);
-  handle();
+  window.location.hash = hash;
 }

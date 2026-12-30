@@ -1,128 +1,140 @@
-import { getState } from '../state.js';
-import { icon, renderBreadcrumb } from '../ui.js';
+// PoliGlota Studio v4.0 — Settings (Voice Pack Detector, Accent Selector, Theme, Scale, Backup)
+import { state, saveState, applyThemeAndScale, exportBackup, importBackup, resetProgress } from '../state.js';
+import { getVoiceStatus, speakText } from '../audio.js';
+import { icon, renderBreadcrumb, showToast, openModal } from '../ui.js';
 
-export function renderSettings() {
-  const state = getState();
-  const goals = [50, 100, 150, 200, 300];
-  const rates = [0.5, 0.7, 0.85, 1.0, 1.2];
-  const scalePct = Math.round((Number(state.wordScale) || 1.25) * 100);
+export function renderSettings(container) {
+  const vs = getVoiceStatus();
 
-  return `
-    <div class="max-w-3xl mx-auto space-y-6 animate-pop">
-      ${renderBreadcrumb([
-        { label: 'Dashboard', href: '#/' },
-        { label: 'Configurações' }
-      ])}
+  container.innerHTML = `
+  <section class="stack">
+    ${renderBreadcrumb([{ label: 'Início', href: '#/' }, { label: 'Configurações', href: '#/settings' }])}
 
-      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs">
-        <h1 class="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
-          ${icon('settings', 'ms-lg text-slate-700')}
-          <span>Configurações &amp; Acessibilidade</span>
-        </h1>
-        <p class="text-sm text-slate-500 mt-1">Personalize tema escuro, tamanho das fontes, velocidade de leitura e backup do progresso.</p>
-      </div>
+    <div class="card stack-sm">
+      <h1 style="margin:0">${icon('settings', 'ms-sm')} Configurações e Acessibilidade</h1>
+      <p class="small text-muted" style="margin:0">Personalize tema, tamanho da escrita, sotaque e confira os pacotes de voz do seu dispositivo.</p>
+    </div>
 
-      <!-- Appearance & Font Scale -->
-      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 class="text-base font-extrabold text-slate-900">Tema de cores</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Alterne entre modo claro e modo escuro para estudar com mais conforto.</p>
+    <div class="grid grid-2">
+      <div class="card stack-sm">
+        <h3 style="margin:0">${icon('palette', 'ms-sm')} Aparência e Leitura</h3>
+        <label class="row-between card-soft" style="cursor:pointer">
+          <span class="small" style="font-weight:700">Tema escuro (padrão)</span>
+          <input type="checkbox" id="set-dark" ${state.darkMode ? 'checked' : ''} style="width:18px;height:18px" />
+        </label>
+        <div class="card-soft">
+          <div class="row-between mb-2">
+            <span class="small" style="font-weight:700">Escala das palavras (A- / A+)</span>
+            <span id="set-scale-lbl" class="small text-soft">${Number(state.fontScale || 1.25).toFixed(2)}x</span>
           </div>
-          <button type="button" id="btn-toggle-theme-settings" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-100 text-slate-800 hover:bg-slate-200 transition">
-            ${icon(state.darkMode ? 'light_mode' : 'dark_mode', 'ms-sm')}
-            <span>${state.darkMode ? 'Ativar modo claro' : 'Ativar modo escuro'}</span>
-          </button>
+          <input type="range" id="set-scale" min="0.9" max="1.9" step="0.05" value="${state.fontScale || 1.25}" style="width:100%" />
         </div>
-
-        <div class="pt-5 border-t border-slate-100">
-          <div class="flex items-center justify-between gap-3">
-            <div>
-              <h2 class="text-base font-extrabold text-slate-900">Tamanho das fontes das palavras</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Ajuste manualmente a leitura de Inglês, Chinês, Coreano e Francês.</p>
-            </div>
-            <span id="settings-scale-label" class="text-sm font-extrabold text-indigo-600">${scalePct}%</span>
+        <div class="card-soft">
+          <div class="row-between mb-2">
+            <span class="small" style="font-weight:700">Velocidade normal de fala</span>
+            <span id="set-rate-lbl" class="small text-soft">${Number(state.speechRate || 0.95).toFixed(2)}x</span>
           </div>
-          <div class="mt-3 flex items-center gap-3">
-            <button type="button" id="btn-scale-dec" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 transition">A-</button>
-            <input id="settings-scale-range" type="range" min="0.85" max="1.8" step="0.05" value="${state.wordScale}" class="flex-1 accent-indigo-600 cursor-pointer" />
-            <button type="button" id="btn-scale-inc" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 transition">A+</button>
-          </div>
-          <div class="mt-3 p-4 rounded-2xl bg-slate-50 border border-slate-100 text-center">
-            <div class="font-native word-display font-extrabold text-slate-900">你好 · 안녕하세요 · Bonjour · Hello</div>
-          </div>
+          <input type="range" id="set-rate" min="0.5" max="1.3" step="0.05" value="${state.speechRate || 0.95}" style="width:100%" />
         </div>
       </div>
 
-      <!-- Audio & SFX -->
-      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-5">
-        <div>
-          <h2 class="text-base font-extrabold text-slate-900">Velocidade padrão da pronúncia</h2>
-          <p class="text-xs text-slate-500 mt-0.5">O botão "Ler devagar" usa sempre velocidade reduzida (${Number(state.slowRate || 0.58).toFixed(2)}x).</p>
-          <div class="flex flex-wrap items-center gap-2 mt-3">
-            ${rates
-              .map(
-                r => `
-              <button type="button" data-rate="${r}" class="rate-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition ${
-                Number(state.speechRate) === r ? 'bg-slate-900 text-white border-slate-900' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
-              }">${r.toFixed(r === 0.85 ? 2 : 1)}x</button>
-            `
-              )
-              .join('')}
+      <div class="card stack-sm">
+        <h3 style="margin:0">${icon('record_voice_over', 'ms-sm')} Sotaques & Pacotes de Voz</h3>
+        <div class="card-soft row-between">
+          <span class="small" style="font-weight:700">Sotaque de Inglês</span>
+          <select id="set-accent-en" class="input" style="width:auto">
+            <option value="en-US" ${state.accentEn === 'en-US' ? 'selected' : ''}>EUA (en-US)</option>
+            <option value="en-GB" ${state.accentEn === 'en-GB' ? 'selected' : ''}>Reino Unido (en-GB)</option>
+          </select>
+        </div>
+        <div class="card-soft row-between">
+          <span class="small" style="font-weight:700">Sotaque de Francês</span>
+          <select id="set-accent-fr" class="input" style="width:auto">
+            <option value="fr-FR" ${state.accentFr === 'fr-FR' ? 'selected' : ''}>França (fr-FR)</option>
+            <option value="fr-CA" ${state.accentFr === 'fr-CA' ? 'selected' : ''}>Canadá (fr-CA)</option>
+          </select>
+        </div>
+        <div class="card-soft stack-sm" style="gap:6px">
+          <div class="small" style="font-weight:800">Diagnóstico de vozes instaladas (${vs.total}):</div>
+          <div class="row">
+            ${[['en', 'EN'], ['zh', 'ZH'], ['ko', 'KO'], ['fr', 'FR']].map(([k, lbl]) => `
+              <span class="badge ${vs[k] ? 'badge-ok' : 'badge-warn'}">${lbl}: ${vs[k] ? 'OK' : 'Ausente'}</span>
+            `).join('')}
           </div>
-        </div>
-
-        <div class="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 class="text-base font-extrabold text-slate-900">Efeitos sonoros (SFX)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Tons discretos ao acertar, errar ou virar flashcards.</p>
+          ${(!vs.zh || !vs.ko) ? `<div class="tiny text-warn">Alguns pacotes de voz (ex.: ZH/KO) não foram detectados neste dispositivo. Instale o idioma nas configurações do sistema ou use Chrome/Edge.</div>` : ''}
+          <div class="row mt-1">
+            <button type="button" class="btn btn-outline btn-sm test-v" data-l="en" data-t="Hello, welcome to PoliGlota Studio!">Testar EN</button>
+            <button type="button" class="btn btn-outline btn-sm test-v" data-l="zh" data-t="你好，欢迎学习中文！">Testar ZH</button>
+            <button type="button" class="btn btn-outline btn-sm test-v" data-l="ko" data-t="안녕하세요, 반갑습니다!">Testar KO</button>
+            <button type="button" class="btn btn-outline btn-sm test-v" data-l="fr" data-t="Bonjour et bienvenue !">Testar FR</button>
           </div>
-          <button type="button" id="btn-toggle-sfx" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition ${
-            state.sfxEnabled ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'
-          }">
-            ${icon(state.sfxEnabled ? 'volume_up' : 'volume_off', 'ms-sm')}
-            <span>${state.sfxEnabled ? 'Ativado' : 'Desativado'}</span>
-          </button>
-        </div>
-
-        <div class="pt-5 border-t border-slate-100">
-          <h2 class="text-base font-extrabold text-slate-900">Meta diária de XP</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Defina o ritmo ideal para manter sua sequência.</p>
-          <div class="flex flex-wrap items-center gap-2 mt-3">
-            ${goals
-              .map(
-                g => `
-              <button type="button" data-goal="${g}" class="goal-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition ${
-                state.dailyGoal === g ? 'bg-slate-900 text-white border-slate-900' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
-              }">${g} XP</button>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
-      </div>
-
-      <!-- Backup & Reset -->
-      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-4">
-        <div>
-          <h2 class="text-base font-extrabold text-slate-900">Backup local (JSON)</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Seu progresso é salvo automaticamente no navegador.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button type="button" id="btn-export-json" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition">
-            ${icon('download', 'ms-sm')}
-            <span>Exportar backup JSON</span>
-          </button>
-          <button type="button" id="btn-import-json" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 hover:bg-slate-200 transition">
-            ${icon('upload', 'ms-sm')}
-            <span>Importar JSON</span>
-          </button>
-          <button type="button" id="btn-reset-progress" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
-            ${icon('delete_forever', 'ms-sm')}
-            <span>Resetar progresso</span>
-          </button>
         </div>
       </div>
     </div>
-  `;
+
+    <div class="card stack-sm">
+      <h3 style="margin:0">${icon('save', 'ms-sm')} Backup do Progresso</h3>
+      <div class="row">
+        <button type="button" id="btn-export" class="btn btn-primary btn-sm">${icon('download', 'ms-sm')} Exportar JSON</button>
+        <label class="btn btn-outline btn-sm" style="cursor:pointer">
+          ${icon('upload', 'ms-sm')} Importar JSON
+          <input type="file" id="inp-import" accept="application/json" style="display:none" />
+        </label>
+        <button type="button" id="btn-reset" class="btn btn-outline btn-sm" style="color:var(--err);border-color:var(--err)">${icon('delete_forever', 'ms-sm')} Zerar progresso</button>
+      </div>
+    </div>
+  </section>`;
+
+  container.querySelector('#set-dark')?.addEventListener('change', (e) => {
+    state.darkMode = e.target.checked;
+    saveState();
+    applyThemeAndScale();
+  });
+  container.querySelector('#set-scale')?.addEventListener('input', (e) => {
+    state.fontScale = Number(e.target.value);
+    container.querySelector('#set-scale-lbl').textContent = `${state.fontScale.toFixed(2)}x`;
+    saveState();
+    applyThemeAndScale();
+  });
+  container.querySelector('#set-rate')?.addEventListener('input', (e) => {
+    state.speechRate = Number(e.target.value);
+    container.querySelector('#set-rate-lbl').textContent = `${state.speechRate.toFixed(2)}x`;
+    saveState();
+  });
+  container.querySelector('#set-accent-en')?.addEventListener('change', (e) => { state.accentEn = e.target.value; saveState(); showToast('Sotaque inglês atualizado.', 'ok'); });
+  container.querySelector('#set-accent-fr')?.addEventListener('change', (e) => { state.accentFr = e.target.value; saveState(); showToast('Sotaque francês atualizado.', 'ok'); });
+  container.querySelectorAll('.test-v').forEach((b) => b.addEventListener('click', () => speakText(b.dataset.t, b.dataset.l)));
+
+  container.querySelector('#btn-export')?.addEventListener('click', () => {
+    const blob = new Blob([exportBackup()], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'poliglota-studio-backup.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Backup exportado!', 'ok');
+  });
+
+  container.querySelector('#inp-import')?.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      importBackup(text);
+      showToast('Backup importado com sucesso!', 'ok');
+      renderSettings(container);
+    } catch {
+      showToast('Arquivo JSON inválido.', 'err');
+    }
+  });
+
+  container.querySelector('#btn-reset')?.addEventListener('click', () => {
+    openModal({
+      title: 'Zerar todo o progresso?',
+      desc: 'Esta ação remove XP, módulos concluídos, flashcards SM-2 e histórico de conversas.',
+      confirmText: 'Sim, zerar',
+      onConfirm: () => { resetProgress(); showToast('Progresso zerado.', 'info'); renderSettings(container); },
+    });
+  });
 }

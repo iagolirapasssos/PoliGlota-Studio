@@ -1,148 +1,106 @@
-import { getState, LANG_META } from './state.js';
-import { showToast } from './ui.js';
+// PoliGlota Studio v4.0 — Speech Synthesis, Voice Detector & Sound Effects
+import { state, getActiveVoiceLang } from './state.js';
 
-let audioCtx = null;
-let currentAudioEl = null;
+let cachedVoices = [];
 
-export function playSfx(type) {
-  const state = getState();
-  if (!state.sfxEnabled) return;
+function refreshVoices() {
+  if (!('speechSynthesis' in window)) return [];
+  cachedVoices = window.speechSynthesis.getVoices() || [];
+  return cachedVoices;
+}
+
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  refreshVoices();
+  window.speechSynthesis.onvoiceschanged = refreshVoices;
+}
+
+export function getVoiceStatus() {
+  const voices = refreshVoices();
+  const hasPrefix = (prefix) => voices.some((v) => v.lang && v.lang.toLowerCase().startsWith(prefix));
+  return {
+    supported: 'speechSynthesis' in window,
+    total: voices.length,
+    en: hasPrefix('en'),
+    zh: hasPrefix('zh'),
+    ko: hasPrefix('ko'),
+    fr: hasPrefix('fr'),
+  };
+}
+
+function pickVoice(bcp47) {
+  const voices = refreshVoices();
+  const lower = bcp47.toLowerCase();
+  const exact = voices.find((v) => v.lang.toLowerCase() === lower);
+  if (exact) return exact;
+  const prefix = lower.split('-')[0];
+  return voices.find((v) => v.lang.toLowerCase().startsWith(prefix)) || null;
+}
+
+export function stopSpeaking() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+export function speakText(text, lang, rateOverride = null) {
+  if (!text || !('speechSynthesis' in window)) return false;
+  stopSpeaking();
+  const bcp47 = getActiveVoiceLang(lang);
+  const utter = new SpeechSynthesisUtterance(String(text));
+  utter.lang = bcp47;
+  const voice = pickVoice(bcp47);
+  if (voice) utter.voice = voice;
+  utter.rate = rateOverride !== null ? rateOverride : (state.speechRate || 0.95);
+  utter.pitch = 1.0;
+  window.speechSynthesis.speak(utter);
+  return true;
+}
+
+export function speakSlow(text, lang) {
+  return speakText(text, lang, 0.52);
+}
+
+export function speakDialogue(lines, lang, onLine = null) {
+  if (!Array.isArray(lines) || !('speechSynthesis' in window)) return;
+  stopSpeaking();
+  lines.forEach((line, idx) => {
+    const utter = new SpeechSynthesisUtterance(line.native);
+    const bcp47 = getActiveVoiceLang(lang);
+    utter.lang = bcp47;
+    const voice = pickVoice(bcp47);
+    if (voice) utter.voice = voice;
+    utter.rate = state.speechRate || 0.95;
+    utter.onstart = () => { if (onLine) onLine(idx); };
+    utter.onend = () => { if (idx === lines.length - 1 && onLine) onLine(-1); };
+    window.speechSynthesis.speak(utter);
+  });
+}
+
+export function playAudioUrl(url) {
+  if (!url) return;
+  const audio = new Audio(url);
+  audio.play().catch(() => {});
+}
+
+export function playSfx(kind = 'ok') {
   try {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return;
-    if (!audioCtx) audioCtx = new Ctx();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
+    const ctx = new Ctx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
     osc.connect(gain);
-    gain.connect(audioCtx.destination);
-
-    const now = audioCtx.currentTime;
-    if (type === 'success') {
-      osc.type = 'sine';
+    gain.connect(ctx.destination);
+    osc.type = 'sine';
+    const now = ctx.currentTime;
+    if (kind === 'ok') {
       osc.frequency.setValueAtTime(523.25, now);
       osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
-      gain.gain.setValueAtTime(0.12, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-      osc.start(now);
-      osc.stop(now + 0.25);
-    } else if (type === 'error') {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(240, now);
-      osc.frequency.exponentialRampToValueAtTime(160, now + 0.15);
-      gain.gain.setValueAtTime(0.12, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-      osc.start(now);
-      osc.stop(now + 0.23);
     } else {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(440, now);
-      gain.gain.setValueAtTime(0.05, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-      osc.start(now);
-      osc.stop(now + 0.09);
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.exponentialRampToValueAtTime(170, now + 0.16);
     }
-  } catch {
-    // Ignore
-  }
-}
-
-export function stopSpeech() {
-  try {
-    if (currentAudioEl) {
-      currentAudioEl.pause();
-      currentAudioEl.currentTime = 0;
-      currentAudioEl = null;
-    }
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  } catch {
-    // Ignore
-  }
-}
-
-export function playAudioUrl(url, fallbackText = '', langCode = 'en-US', customRate = null) {
-  stopSpeech();
-  const state = getState();
-  if (!url) {
-    speakText(fallbackText, langCode, customRate);
-    return;
-  }
-  try {
-    const audio = new Audio(url);
-    audio.playbackRate = customRate || state.speechRate || 1.0;
-    currentAudioEl = audio;
-    audio.play().catch(() => {
-      speakText(fallbackText, langCode, customRate);
-    });
-  } catch {
-    speakText(fallbackText, langCode, customRate);
-  }
-}
-
-export function speakText(text, langCode, customRate = null) {
-  const state = getState();
-  try {
-    if (!('speechSynthesis' in window)) {
-      showToast('Seu navegador não suporta síntese de voz.', 'info');
-      return;
-    }
-    stopSpeech();
-    const utter = new SpeechSynthesisUtterance(text);
-    const resolvedLang = langCode || LANG_META[state.activeLang]?.speechLang || 'en-US';
-    utter.lang = resolvedLang;
-    utter.rate = customRate !== null ? customRate : (state.speechRate || 1.0);
-
-    const voices = window.speechSynthesis.getVoices();
-    const prefix = resolvedLang.split('-')[0].toLowerCase();
-    const match =
-      voices.find(v => v.lang.toLowerCase() === resolvedLang.toLowerCase()) ||
-      voices.find(v => v.lang.toLowerCase().startsWith(prefix));
-    if (match) utter.voice = match;
-
-    window.speechSynthesis.speak(utter);
-  } catch {
-    showToast('Não foi possível reproduzir o áudio.', 'error');
-  }
-}
-
-export function speakSlow(text, langCode) {
-  const state = getState();
-  const slow = Number(state.slowRate) || 0.58;
-  speakText(text, langCode, slow);
-}
-
-export function speakDialogue(lines, langCode, onLineChange = null, customRate = null) {
-  const state = getState();
-  try {
-    if (!('speechSynthesis' in window)) {
-      showToast('Seu navegador não suporta síntese de voz.', 'info');
-      return;
-    }
-    stopSpeech();
-    const voices = window.speechSynthesis.getVoices();
-    const prefix = langCode.split('-')[0].toLowerCase();
-    const match =
-      voices.find(v => v.lang.toLowerCase() === langCode.toLowerCase()) ||
-      voices.find(v => v.lang.toLowerCase().startsWith(prefix));
-
-    const rate = customRate !== null ? customRate : (state.speechRate || 1.0);
-
-    lines.forEach((line, idx) => {
-      const utter = new SpeechSynthesisUtterance(line.native);
-      utter.lang = langCode;
-      utter.rate = rate;
-      if (match) utter.voice = match;
-      utter.onstart = () => {
-        if (onLineChange) onLineChange(idx);
-      };
-      utter.onend = () => {
-        if (idx === lines.length - 1 && onLineChange) onLineChange(-1);
-      };
-      window.speechSynthesis.speak(utter);
-    });
-    showToast(rate < 0.8 ? `Reproduzindo devagar (${rate.toFixed(2)}x)...` : 'Reproduzindo conversa...', 'info');
-  } catch {
-    showToast('Erro ao reproduzir diálogo.', 'error');
-  }
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    osc.start(now);
+    osc.stop(now + 0.19);
+  } catch {}
 }
