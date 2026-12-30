@@ -33,7 +33,12 @@ async function ensureModel(modelId, onProgress) {
   if (onProgress) onProgress({ status: 'import', message: 'Carregando motor Transformers.js...', pct: 5 });
 
   const mod = await import(/* @vite-ignore */ TRANSFORMERS_CDN);
-  const { pipeline } = mod;
+  const { pipeline, env } = mod;
+  if (env) {
+    env.allowLocalModels = true;
+    env.localModelPath = './models/';
+    env.allowRemoteModels = true;
+  }
 
   const opts = {
     progress_callback: (info) => {
@@ -50,12 +55,15 @@ async function ensureModel(modelId, onProgress) {
     },
   };
 
-  // Try WebGPU first if available, else fall back cleanly to WASM (q8 quantized for speed/size)
-  if ('gpu' in navigator) {
+  // Probe WebGPU adapter explicitly before trying WebGPU; otherwise use WASM directly
+  if ('gpu' in navigator && navigator.gpu) {
     try {
-      asrPipeline = await pipeline('automatic-speech-recognition', modelId, { ...opts, device: 'webgpu', dtype: 'q4' });
-      loadedModelId = modelId;
-      return asrPipeline;
+      const adapter = await navigator.gpu.requestAdapter();
+      if (adapter) {
+        asrPipeline = await pipeline('automatic-speech-recognition', modelId, { ...opts, device: 'webgpu', dtype: 'q4' });
+        loadedModelId = modelId;
+        return asrPipeline;
+      }
     } catch {
       // Fallback to WASM below
     }

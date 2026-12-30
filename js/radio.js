@@ -1,4 +1,4 @@
-// PoliGlota Studio v4.0 — Online Radio Player (Radio Browser API, keyless, CORS-friendly)
+// PoliGlota Studio v4.1.1 — Online Radio Player (Radio Browser API, keyless, CORS-friendly)
 const RADIO_NODES = [
   'https://de1.api.radio-browser.info/json',
   'https://fi1.api.radio-browser.info/json',
@@ -6,12 +6,25 @@ const RADIO_NODES = [
 
 let audioEl = null;
 let currentStation = null;
+let onRadioError = null;
+
+export function setRadioErrorHandler(fn) {
+  onRadioError = fn;
+}
 
 function ensureAudio() {
   if (!audioEl) {
     audioEl = new Audio();
     audioEl.preload = 'none';
     audioEl.volume = 0.7;
+    audioEl.addEventListener('error', () => {
+      if (currentStation && onRadioError) {
+        onRadioError(`A estação "${currentStation.name}" bloqueou a reprodução ou está fora do ar. Tente outra estação.`);
+      }
+      updateRadioBar();
+    });
+    audioEl.addEventListener('playing', updateRadioBar);
+    audioEl.addEventListener('pause', updateRadioBar);
   }
   return audioEl;
 }
@@ -57,7 +70,9 @@ export function playStation(station) {
   const el = ensureAudio();
   currentStation = station;
   el.src = station.url;
-  el.play().catch(() => {});
+  el.play().catch(() => {
+    if (onRadioError) onRadioError(`Não foi possível tocar "${station.name}". Tente outra estação.`);
+  });
   if (station.uuid) {
     fetch(`${RADIO_NODES[0]}/url/${encodeURIComponent(station.uuid)}`).catch(() => {});
   }

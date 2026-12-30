@@ -1,5 +1,5 @@
 // PoliGlota Studio v4.1 — Online Radios + Live Whisper Captions (Karaoke Mode) & Audio/Video Conversation Hub
-import { searchRadios, playStation, getCurrentStation } from '../radio.js';
+import { searchRadios, playStation, getCurrentStation, setRadioErrorHandler } from '../radio.js';
 import { WHISPER_MODELS, isCaptureSupported, getTranscribeState, startTabTranscription, stopTabTranscription, transcribeLocalFile } from '../transcribe.js';
 import { lookupWord } from '../dictionary.js';
 import { icon, escapeHtml, renderBreadcrumb, openMagnifier, showToast } from '../ui.js';
@@ -325,5 +325,7 @@ export function renderMedia(container, mediaData = { radioPresets: [], resources
     });
   }
 
+  setRadioErrorHandler((msg) => showToast(msg, 'warn'));
   render();
+  loadLiveStations();
 }

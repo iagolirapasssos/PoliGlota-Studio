@@ -1,5 +1,5 @@
 // PoliGlota Studio v4.0 — Offline-First Service Worker (caches ALL assets & JSON data)
-const CACHE_NAME = 'poliglota-studio-v4-1-0';
+const CACHE_NAME = 'poliglota-studio-v4-1-2';
 
 const CORE_ASSETS = [
   './',
