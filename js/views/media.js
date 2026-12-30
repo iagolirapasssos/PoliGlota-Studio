@@ -1,6 +1,19 @@
-// PoliGlota Studio v4.0 — Online Radios (English Music + ZH/KO/FR) & Audio/Video Conversation Hub
+// PoliGlota Studio v4.1 — Online Radios + Live Whisper Captions (Karaoke Mode) & Audio/Video Conversation Hub
 import { searchRadios, playStation, getCurrentStation } from '../radio.js';
-import { icon, escapeHtml, renderBreadcrumb } from '../ui.js';
+import { WHISPER_MODELS, isCaptureSupported, getTranscribeState, startTabTranscription, stopTabTranscription, transcribeLocalFile } from '../transcribe.js';
+import { lookupWord } from '../dictionary.js';
+import { icon, escapeHtml, renderBreadcrumb, openMagnifier, showToast } from '../ui.js';
+
+function makeClickableWords(text) {
+  return String(text || '')
+    .split(/(\s+)/)
+    .map((tok) => {
+      const clean = tok.replace(/[.,!?;:"'()]/g, '');
+      if (!clean || /^\s+$/.test(tok)) return escapeHtml(tok);
+      return `<span class="read-word" data-w="${escapeHtml(clean)}">${escapeHtml(tok)}</span>`;
+    })
+    .join('');
+}
 
 export function renderMedia(container, mediaData = { radioPresets: [], resources: [] }) {
   let radioLang = 'english';
@@ -8,6 +21,74 @@ export function renderMedia(container, mediaData = { radioPresets: [], resources
   let stations = mediaData.radioPresets || [];
   let loading = false;
   let resFilter = 'all';
+
+  // Live transcription / karaoke state
+  let selectedModel = WHISPER_MODELS[0].id;
+  let selectedLang = 'english';
+  let statusMsg = 'Pronto para transcrever qualquer rádio (música ou conversa) direto no navegador.';
+  let progressPct = 0;
+  let progressLabel = '';
+  let transcriptHistory = []; // [{ text, time }]
+  let activeLine = '';
+
+  function mapWhisperToDictLang() {
+    const m = { english: 'en', french: 'fr', korean: 'ko', chinese: 'zh' };
+    return m[selectedLang] || 'en';
+  }
+
+  function updateCaptionUI() {
+    const stEl = container.querySelector('#tr-status');
+    const progWrap = container.querySelector('#tr-prog-wrap');
+    const progBar = container.querySelector('#tr-prog-bar');
+    const progLbl = container.querySelector('#tr-prog-lbl');
+    const kLine = container.querySelector('#tr-karaoke-line');
+    const histEl = container.querySelector('#tr-history');
+    const btnStart = container.querySelector('#tr-start-btn');
+    const running = getTranscribeState().running;
+
+    if (stEl) stEl.textContent = statusMsg;
+    if (progWrap) progWrap.style.display = progressPct > 0 && progressPct < 100 ? 'block' : 'none';
+    if (progBar) progBar.style.width = `${progressPct}%`;
+    if (progLbl) progLbl.textContent = progressLabel;
+    if (btnStart) {
+      btnStart.innerHTML = running
+        ? `${icon('stop_circle', 'ms-sm')} Parar legenda`
+        : `${icon('subtitles', 'ms-sm')} Ativar legenda ao vivo`;
+      btnStart.classList.toggle('btn-ok', running);
+      btnStart.classList.toggle('btn-primary', !running);
+    }
+    if (kLine) {
+      kLine.innerHTML = activeLine
+        ? makeClickableWords(activeLine)
+        : `<span class="text-soft">A legenda ao vivo aparecerá aqui em destaque (clique em qualquer palavra para traduzir).</span>`;
+      bindWordClicks(kLine);
+    }
+    if (histEl) {
+      histEl.innerHTML = transcriptHistory
+        .slice(-18)
+        .reverse()
+        .map((row) => `
+          <div class="card-soft row-between" style="padding:10px 12px">
+            <div class="small" style="flex:1">${makeClickableWords(row.text)}</div>
+            <span class="tiny text-soft">${escapeHtml(row.time || '')}</span>
+          </div>`)
+        .join('');
+      bindWordClicks(histEl);
+    }
+  }
+
+  function bindWordClicks(root) {
+    if (!root) return;
+    root.querySelectorAll('.read-word').forEach((el) => {
+      el.addEventListener('click', async () => {
+        const w = el.dataset.w;
+        const dLang = mapWhisperToDictLang();
+        openMagnifier({ native: w, roman: 'Buscando tradução...', pt: '', lang: dLang });
+        const res = await lookupWord(w, dLang);
+        openMagnifier({ native: w, roman: res.phonetic || '', pt: res.translation || 'Sem tradução offline', lang: dLang });
+      });
+    });
+  }
 
   async function loadLiveStations() {
     loading = true;
@@ -21,17 +102,69 @@ export function renderMedia(container, mediaData = { radioPresets: [], resources
   function render() {
     const active = getCurrentStation();
     const resources = (mediaData.resources || []).filter((r) => resFilter === 'all' || r.lang === resFilter);
+    const running = getTranscribeState().running;
+    const supported = isCaptureSupported();
 
     container.innerHTML = `
     <section class="stack">
       ${renderBreadcrumb([{ label: 'Início', href: '#/' }, { label: 'Rádios Online & Mídia', href: '#/media' }])}
 
       <div class="card-hero">
-        <span class="badge" style="background:rgba(255,255,255,.15);color:#fff">${icon('radio', 'ms-sm')} Rádio ao Vivo · Radio Browser API</span>
-        <h1 style="margin:8px 0 4px">Rádios Online com Músicas em Inglês & Conversação em Áudio e Vídeo</h1>
-        <p class="small" style="color:rgba(255,255,255,.82);margin:0">Ouça estações ao vivo direto no navegador (com mini-player persistente no rodapé) enquanto estuda e explore canais gratuitos de conversação.</p>
+        <span class="badge" style="background:rgba(255,255,255,.15);color:#fff">${icon('radio', 'ms-sm')} Rádio ao Vivo + Whisper no Navegador</span>
+        <h1 style="margin:8px 0 4px">Rádios Online com Legenda Automática (Karaokê)</h1>
+        <p class="small" style="color:rgba(255,255,255,.82);margin:0">Ouça rádios em inglês/FR/KO/ZH e ative a transcrição ao vivo com IA local (captura da guia + Whisper). Clique em qualquer palavra da legenda para abrir a Lupa e tradução.</p>
       </div>
 
+      <!-- Live Karaoke / Whisper Transcription Panel -->
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div>
+            <h2 style="margin:0">${icon('subtitles', 'ms-sm')} Legenda Automática ao Vivo (Opção 1 — Whisper Local)</h2>
+            <p id="tr-status" class="small text-muted" style="margin:4px 0 0">${escapeHtml(statusMsg)}</p>
+          </div>
+          <div class="row">
+            <select id="tr-model-sel" class="input" style="width:auto">
+              ${WHISPER_MODELS.map((m) => `<option value="${m.id}" ${selectedModel === m.id ? 'selected' : ''}>${escapeHtml(m.label)}</option>`).join('')}
+            </select>
+            <select id="tr-lang-sel" class="input" style="width:auto">
+              <option value="english" ${selectedLang === 'english' ? 'selected' : ''}>Inglês</option>
+              <option value="auto" ${selectedLang === 'auto' ? 'selected' : ''}>Auto-detectar</option>
+              <option value="french" ${selectedLang === 'french' ? 'selected' : ''}>Francês</option>
+              <option value="korean" ${selectedLang === 'korean' ? 'selected' : ''}>Coreano</option>
+              <option value="chinese" ${selectedLang === 'chinese' ? 'selected' : ''}>Chinês</option>
+            </select>
+            <button type="button" id="tr-start-btn" class="btn ${running ? 'btn-ok' : 'btn-primary'} btn-sm" ${supported ? '' : 'disabled'}>
+              ${icon(running ? 'stop_circle' : 'subtitles', 'ms-sm')} ${running ? 'Parar legenda' : 'Ativar legenda ao vivo'}
+            </button>
+          </div>
+        </div>
+
+        ${!supported ? `<div class="tiny text-warn">Seu navegador atual não suporta captura de áudio da aba (use Chrome ou Edge no desktop). Você ainda pode usar a transcrição de arquivo MP3/WAV abaixo.</div>` : `
+        <div class="tiny text-soft">Como usar: dê play em qualquer rádio abaixo, clique em <strong>Ativar legenda ao vivo</strong>, escolha a guia atual do navegador e marque <strong>Compartilhar áudio da guia</strong>.</div>`}
+
+        <div id="tr-prog-wrap" style="display:${progressPct > 0 && progressPct < 100 ? 'block' : 'none'}">
+          <div class="row-between tiny text-soft mb-1"><span id="tr-prog-lbl">${escapeHtml(progressLabel)}</span><span>${progressPct}%</span></div>
+          <div class="progress-track"><div id="tr-prog-bar" class="progress-fill" style="width:${progressPct}%"></div></div>
+        </div>
+
+        <div class="card-soft text-center" style="min-height:92px;display:flex;align-items:center;justify-content:center;padding:18px;border:1px dashed var(--accent)">
+          <div id="tr-karaoke-line" class="word-display font-native" style="font-weight:800;line-height:1.45">
+            ${activeLine ? makeClickableWords(activeLine) : `<span class="text-soft">A legenda ao vivo aparecerá aqui em destaque (clique em qualquer palavra para traduzir).</span>`}
+          </div>
+        </div>
+
+        <div class="row-between">
+          <label class="btn btn-outline btn-sm" style="cursor:pointer">
+            ${icon('upload_file', 'ms-sm')} Transcrever MP3/WAV local
+            <input type="file" id="tr-local-file" accept="audio/*" style="display:none" />
+          </label>
+          <button type="button" id="tr-clear-btn" class="btn btn-outline btn-sm">${icon('delete_sweep', 'ms-sm')} Limpar histórico</button>
+        </div>
+
+        <div id="tr-history" class="stack-sm" style="max-height:220px;overflow-y:auto"></div>
+      </div>
+
+      <!-- Radio Browser Stations -->
       <div class="card stack-sm">
         <div class="row-between">
           <h2 style="margin:0">${icon('music_note', 'ms-sm')} Estações de Rádio ao Vivo</h2>
@@ -73,6 +206,7 @@ export function renderMedia(container, mediaData = { radioPresets: [], resources
         </div>`}
       </div>
 
+      <!-- Audio & Video Conversation Hub -->
       <div class="card stack-sm">
         <div class="row-between">
           <h2 style="margin:0">${icon('play_circle', 'ms-sm')} Conteúdos de Conversação (Áudio & Vídeo)</h2>
@@ -98,6 +232,81 @@ export function renderMedia(container, mediaData = { radioPresets: [], resources
         </div>
       </div>
     </section>`;
+
+    bindWordClicks(container.querySelector('#tr-karaoke-line'));
+    updateCaptionUI();
+
+    container.querySelector('#tr-model-sel')?.addEventListener('change', (e) => { selectedModel = e.target.value; });
+    container.querySelector('#tr-lang-sel')?.addEventListener('change', (e) => { selectedLang = e.target.value; });
+    container.querySelector('#tr-clear-btn')?.addEventListener('click', () => {
+      transcriptHistory = [];
+      activeLine = '';
+      updateCaptionUI();
+    });
+    container.querySelector('#tr-start-btn')?.addEventListener('click', async () => {
+      if (getTranscribeState().running) {
+        stopTabTranscription();
+        statusMsg = 'Legenda ao vivo pausada.';
+        updateCaptionUI();
+        return;
+      }
+      progressPct = 5;
+      progressLabel = 'Iniciando Whisper...';
+      updateCaptionUI();
+      await startTabTranscription({
+        modelId: selectedModel,
+        language: selectedLang,
+        chunkMs: 5000,
+        onProgress: (p) => { progressPct = p.pct; progressLabel = p.message; updateCaptionUI(); },
+        onStatus: (msg) => { statusMsg = msg; updateCaptionUI(); },
+        onSegment: (seg) => {
+          activeLine = seg.text;
+          transcriptHistory.push(seg);
+          updateCaptionUI();
+        },
+        onError: (msg) => {
+          statusMsg = msg;
+          progressPct = 0;
+          showToast(msg, 'warn');
+          updateCaptionUI();
+        },
+      });
+    });
+    container.querySelector('#tr-local-file')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        progressPct = 5;
+        statusMsg = `Preparando transcrição de ${file.name}...`;
+        updateCaptionUI();
+        const res = await transcribeLocalFile(file, {
+          modelId: selectedModel,
+          language: selectedLang,
+          onProgress: (p) => { progressPct = p.pct; progressLabel = p.message; updateCaptionUI(); },
+          onStatus: (msg) => { statusMsg = msg; updateCaptionUI(); },
+        });
+        progressPct = 100;
+        if (res.chunks && res.chunks.length) {
+          res.chunks.forEach((c) => {
+            if (c.text && c.text.trim()) {
+              const ts = Array.isArray(c.timestamp) ? `${Math.round(c.timestamp[0] || 0)}s` : '';
+              transcriptHistory.push({ text: c.text.trim(), time: ts });
+              activeLine = c.text.trim();
+            }
+          });
+        } else if (res.text) {
+          activeLine = res.text;
+          transcriptHistory.push({ text: res.text, time: file.name });
+        }
+        updateCaptionUI();
+        showToast('Arquivo transcrito com sucesso!', 'ok');
+      } catch (err) {
+        statusMsg = `Erro: ${err.message}`;
+        progressPct = 0;
+        showToast(statusMsg, 'err');
+        updateCaptionUI();
+      }
+    });
 
     container.querySelector('#radio-lang-sel')?.addEventListener('change', (e) => { radioLang = e.target.value; });
     container.querySelector('#radio-tag-sel')?.addEventListener('change', (e) => { radioTag = e.target.value; });
