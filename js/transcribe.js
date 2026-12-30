@@ -41,8 +41,11 @@ async function ensureModel(modelId, onProgress) {
   }
 
   const opts = {
-    progress_callback: (info) => {
+    progress_callback: (() => { let lastTs = 0; return (info) => {
       if (!onProgress) return;
+      const now = Date.now();
+      if (info.status === 'progress' && now - lastTs < 200) return;
+      lastTs = now;
       if (info.status === 'progress' && typeof info.progress === 'number') {
         onProgress({
           status: 'download',
@@ -52,7 +55,7 @@ async function ensureModel(modelId, onProgress) {
       } else if (info.status === 'ready') {
         onProgress({ status: 'ready', message: 'Modelo Whisper pronto no navegador!', pct: 100 });
       }
-    },
+    }; })(),
   };
 
   // Probe WebGPU adapter explicitly before trying WebGPU; otherwise use WASM directly
@@ -194,6 +197,8 @@ export async function startTabTranscription({
       if (isProcessingChunk) continue;
       isProcessingChunk = true;
       try {
+        // Yield briefly to keep UI responsive on CPU/WASM
+        await new Promise((r) => setTimeout(r, 80));
         const pcm = await blobToFloat32Mono16k(blob);
         if (pcm) {
           const opts = { chunk_length_s: 30, stride_length_s: 5, return_timestamps: false };
@@ -209,6 +214,7 @@ export async function startTabTranscription({
         console.warn('Whisper chunk error:', err);
       } finally {
         isProcessingChunk = false;
+        await new Promise((r) => setTimeout(r, 1000));
       }
     }
   })();
