@@ -1,5 +1,5 @@
 // PoliGlota Studio v4.0 — Offline-First Service Worker (caches ALL assets & JSON data)
-const CACHE_NAME = 'poliglota-studio-v4-1-3';
+const CACHE_NAME = 'poliglota-studio-v4-2-0';
 
 const CORE_ASSETS = [
   './',
@@ -14,7 +14,6 @@ const CORE_ASSETS = [
   './js/audio.js',
   './js/dictionary.js',
   './js/radio.js',
-  './js/transcribe.js',
   './js/router.js',
   './js/ui.js',
   './js/views/dashboard.js',

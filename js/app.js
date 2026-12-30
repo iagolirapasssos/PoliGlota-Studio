@@ -1,4 +1,4 @@
-// PoliGlota Studio v4.1 — Application Bootstrap, Header & Event Delegation
+// PoliGlota Studio v4.2 — Application Bootstrap, Header & Event Delegation
 import { state, saveState, applyThemeAndScale, LANGS, loadLanguageData, loadConversationBank, loadLabBank, loadSharedJson, buildUnifiedDeck } from './state.js';
 import { speakText, speakSlow } from './audio.js';
 import { initRadioBar } from './radio.js';
@@ -52,7 +52,7 @@ function renderHeader(route) {
       <div class="brand-badge">PG</div>
       <div>
         <div class="brand-title">PoliGlota Studio</div>
-        <div class="brand-sub">v4.1 · Offline-First</div>
+        <div class="brand-sub">v4.2 · Offline-First</div>
       </div>
     </a>
 
