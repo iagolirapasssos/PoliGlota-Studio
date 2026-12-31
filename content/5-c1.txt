@@ -1,0 +1,405 @@
+%C1
+#lideranca|Liderança e negociação|handshake|Decisões, crises, contratos e gestão de pessoas
+@Negociando um contrato|Fornecedor|1|"Leverage" é poder de barganha. "That's a deal-breaker" = isso inviabiliza o acordo.
+Gostamos da proposta, mas o preço está acima do nosso orçamento.|We like the proposal, but the price is above our budget.|La proposition nous plaît, mais le prix dépasse notre budget.|我们喜欢这个方案，但价格超出了预算。|제안은 마음에 드는데 가격이 예산을 넘습니다.
+Podemos rever o valor se o contrato for de três anos.|We could revisit the price if you commit to three years.|Nous pouvons revoir le prix si vous vous engagez sur trois ans.|如果签三年合同，价格可以再谈。|삼 년 계약이라면 가격을 다시 검토할 수 있습니다.
+Três anos é muito. Aceitaríamos dois, com cláusula de saída.|Three years is a lot. We'd accept two, with an exit clause.|Trois ans, c'est long. Nous accepterions deux ans avec une clause de sortie.|三年太长了，两年加退出条款可以接受。|삼 년은 깁니다. 해지 조항이 있는 이 년이면 수락하겠습니다.
+A cláusula de saída complica nossa margem.|The exit clause squeezes our margin.|La clause de sortie réduit notre marge.|退出条款会压缩我们的利润。|해지 조항은 저희 이윤에 부담이 됩니다.
+E se dividirmos o risco: aviso prévio de seis meses?|What if we share the risk: six months' notice?|Et si nous partagions le risque avec un préavis de six mois ?|如果共担风险，提前六个月通知呢？|위험을 나누는 건 어떨까요? 육 개월 전 통보로요.
+Nesses termos, acredito que chegamos a um acordo.|On those terms, I believe we have an agreement.|À ces conditions, je crois que nous avons un accord.|按这些条件，我想我们可以达成协议。|그 조건이라면 합의할 수 있을 것 같습니다.
+=orçamento|budget|budget|预算|예산
+=cláusula|clause|clause|条款|조항
+=aviso prévio|notice|préavis|提前通知|사전 통보
+@Gestão de crise|Porta-voz|2|"Get ahead of the story" = contar os fatos antes que outros contem por você.
+A falha já está em todos os jornais. O que dizemos?|The outage is all over the news. What do we say?|La panne est dans tous les journaux. Que disons-nous ?|故障已经上了各大新闻，我们怎么说？|장애가 온 뉴스에 나왔어요. 뭐라고 할까요?
+A verdade, e antes que alguém especule.|The truth, and before anyone starts speculating.|La vérité, et avant que quelqu'un ne spécule.|说实话，而且要赶在别人猜测之前。|사실을요. 누가 추측하기 전에요.
+O jurídico recomenda não assumir responsabilidade.|Legal recommends not accepting responsibility.|Le service juridique recommande de ne pas assumer la responsabilité.|法务建议不要承担责任。|법무팀은 책임을 인정하지 말라고 합니다.
+Podemos lamentar o impacto sem entrar em detalhes técnicos.|We can regret the impact without going into technical detail.|Nous pouvons regretter l'impact sans entrer dans les détails techniques.|我们可以对影响表示遗憾，不谈技术细节。|기술적인 내용 없이 피해에 유감을 표할 수 있어요.
+E se perguntarem quando o serviço volta?|And if they ask when the service will be back?|Et si on nous demande quand le service sera rétabli ?|如果他们问什么时候恢复服务呢？|언제 복구되는지 물으면요?
+Só prometemos o que temos certeza de cumprir.|We only promise what we're certain we can deliver.|On ne promet que ce qu'on est sûrs de tenir.|只承诺我们确定能做到的。|확실히 지킬 수 있는 것만 약속합니다.
+=falha|outage|panne|故障|장애
+=responsabilidade|responsibility|responsabilité|责任|책임
+=especular|to speculate|spéculer|猜测|추측하다
+@Convencendo investidores|Investidor|2|"The bottom line" é o resultado final, o que importa no fim da conta.
+Seu crescimento impressiona, mas por que vocês ainda dão prejuízo?|Your growth is impressive, but why are you still losing money?|Votre croissance impressionne, mais pourquoi perdez-vous encore de l'argent ?|增长令人印象深刻，但为什么还在亏损？|성장은 인상적인데 왜 아직 적자인가요?
+Porque reinvestimos cada centavo em novos mercados.|Because we reinvest every cent in new markets.|Parce que nous réinvestissons chaque centime dans de nouveaux marchés.|因为我们把每一分钱都投入新市场。|한 푼도 남김없이 새 시장에 재투자하기 때문입니다.
+Até quando essa estratégia se sustenta?|How long is that strategy sustainable?|Jusqu'à quand cette stratégie est-elle tenable ?|这个策略能维持多久？|그 전략은 언제까지 지속 가능한가요?
+Prevemos equilíbrio financeiro em dezoito meses.|We expect to break even in eighteen months.|Nous prévoyons l'équilibre financier dans dix-huit mois.|我们预计十八个月内收支平衡。|십팔 개월 안에 손익 분기점에 도달할 것으로 봅니다.
+E se o mercado encolher antes disso?|And if the market shrinks before then?|Et si le marché se contracte avant ?|如果市场在那之前萎缩呢？|그 전에 시장이 줄어들면요?
+Temos caixa para dois anos e um plano de corte já definido.|We have cash for two years and a cost-cutting plan in place.|Nous avons deux ans de trésorerie et un plan de réduction des coûts.|我们有两年的现金储备，也有削减成本的计划。|이 년 치 현금과 비용 절감 계획이 준비되어 있습니다.
+=prejuízo|loss|perte|亏损|손실
+=estratégia|strategy|stratégie|策略|전략
+=mercado|market|marché|市场|시장
+@Demitindo com respeito|Gerente de RH|2|"Let someone go" é a forma suave de demitir. "Severance" é a indenização.
+Você já preparou a conversa com o Daniel?|Have you prepared for the talk with Daniel?|Tu as préparé l'entretien avec Daniel ?|你准备好跟丹尼尔的谈话了吗？|다니엘과의 면담은 준비했어요?
+Já, mas confesso que perdi o sono por causa disso.|Yes, but I admit I've lost sleep over it.|Oui, mais j'avoue que j'en ai perdu le sommeil.|准备好了，但我承认为此失眠了。|네, 솔직히 그 일로 잠을 설쳤어요.
+Seja direto nos primeiros dois minutos, sem rodeios.|Be direct in the first two minutes; don't beat around the bush.|Sois direct dès les deux premières minutes, sans détour.|前两分钟就直说，不要拐弯抹角。|처음 이 분 안에 돌려 말하지 말고 분명히 하세요.
+E se ele perguntar o que poderia ter feito diferente?|What if he asks what he could have done differently?|Et s'il demande ce qu'il aurait pu faire autrement ?|如果他问本来可以怎么做呢？|뭘 다르게 할 수 있었냐고 물으면요?
+Diga a verdade: o cargo foi extinto, não foi o desempenho dele.|Tell him the truth: the position was cut; it wasn't his performance.|Dis-lui la vérité : le poste est supprimé, ce n'est pas sa performance.|说实话：是职位取消了，不是他的表现问题。|사실대로요. 자리가 없어진 거지 성과 때문이 아니라고요.
+Vou oferecer também uma carta de recomendação.|I'll also offer him a letter of recommendation.|Je lui proposerai aussi une lettre de recommandation.|我还会给他写推荐信。|추천서도 써 주겠다고 할게요.
+=demitir|to let go|licencier|解雇|해고하다
+=cargo|position|poste|职位|직책
+=sem rodeios|bluntly|sans détour|直截了当|단도직입적으로
+@Resistência à mudança|Diretor|2|"Buy-in" é a adesão das pessoas a uma ideia: "We need the team's buy-in".
+Por que a equipe resiste tanto ao novo sistema?|Why is the team resisting the new system so much?|Pourquoi l'équipe résiste-t-elle autant au nouveau système ?|团队为什么这么抵触新系统？|팀이 새 시스템에 왜 그렇게 저항하나요?
+Porque foi imposto de cima, sem ninguém ser consultado.|Because it was imposed from above without consulting anyone.|Parce qu'il a été imposé d'en haut, sans consulter personne.|因为是上面强加的，没征求任何人的意见。|아무에게도 묻지 않고 위에서 강요했으니까요.
+E o que ainda dá para salvar?|And what can still be salvaged?|Et qu'est-ce qu'on peut encore sauver ?|还有什么可以挽回的？|아직 되살릴 수 있는 게 있을까요?
+Se os mais céticos participarem do treinamento, o clima muda.|If the biggest skeptics take part in the training, the mood will change.|Si les plus sceptiques participent à la formation, l'ambiance changera.|如果最怀疑的人参与培训，气氛就会改变。|가장 회의적인 사람들이 교육에 참여하면 분위기가 바뀔 거예요.
+Você daria a eles poder de decisão?|Would you give them decision-making power?|Vous leur donneriez un pouvoir de décision ?|你会给他们决定权吗？|그분들에게 결정권을 주시겠어요?
+Sobre o ritmo, sim. Sobre a mudança em si, não.|Over the pace, yes. Over the change itself, no.|Sur le rythme, oui. Sur le changement lui-même, non.|节奏上可以，但改变本身不行。|속도에 대해서는요. 변화 자체는 아니고요.
+=cético|skeptical|sceptique|怀疑的|회의적인
+=impor|to impose|imposer|强加|강요하다
+=ritmo|pace|rythme|节奏|속도
+@Mediando um impasse|Representante|2|"Common ground" é o ponto em comum entre dois lados que discordam.
+Se eles não cederem, saímos da mesa agora.|If they don't budge, we're walking away right now.|S'ils ne cèdent pas, nous quittons la table immédiatement.|如果他们不让步，我们现在就离开谈判桌。|저쪽이 양보하지 않으면 지금 자리를 떠나겠습니다.
+Antes disso, posso resumir em que vocês já concordam?|Before that, may I sum up what you already agree on?|Avant cela, puis-je résumer vos points d'accord ?|在那之前，我可以总结一下你们已经达成的共识吗？|그 전에 이미 합의한 점을 정리해도 될까요?
+Duvido que seja muita coisa.|I doubt it's very much.|Je doute qu'il y en ait beaucoup.|我怀疑没有多少。|많지는 않을 텐데요.
+O prazo, a qualidade e o preço base. Falta só a garantia.|The deadline, the quality and the base price. Only the warranty is left.|Le délai, la qualité et le prix de base. Il ne reste que la garantie.|期限、质量和基本价格，只差保修了。|기한, 품질, 기본 가격이요. 보증만 남았습니다.
+Colocado assim, parece menos distante.|Put that way, it seems less far apart.|Dit comme ça, l'écart semble plus petit.|这么说，好像差距没那么大。|그렇게 말씀하시니 차이가 작아 보이네요.
+Então vamos fazer uma pausa e voltar só a esse ponto.|Then let's take a break and come back to that one point.|Alors faisons une pause et revenons seulement sur ce point.|那我们休息一下，回来只谈这一点。|그럼 잠시 쉬고 그 부분만 다시 얘기합시다.
+=ceder|to give in|céder|让步|양보하다
+=ponto em comum|common ground|point d'accord|共识|공통점
+=resumir|to sum up|résumer|总结|정리하다
+@Delegando com confiança|Mentora|2|"Micromanage" é controlar cada detalhe. Dizer "I trust your judgment" é o oposto.
+Sua equipe depende de você para tudo. Já percebeu?|Your team depends on you for everything. Have you noticed?|Ton équipe dépend de toi pour tout. Tu l'as remarqué ?|你的团队什么都依赖你，你发现了吗？|팀이 모든 걸 당신에게 의존해요. 느끼셨어요?
+Percebi quando tirei férias e recebi trinta ligações.|I noticed when I went on vacation and got thirty calls.|Je l'ai compris en vacances, en recevant trente appels.|我休假时接了三十个电话，才意识到。|휴가 중에 전화를 서른 통 받고 알았어요.
+E o que isso diz sobre a sua liderança?|And what does that say about your leadership?|Et qu'est-ce que ça dit de ton leadership ?|这说明你的领导方式怎么样？|그게 리더십에 대해 뭘 말해 줄까요?
+Que eu resolvo rápido demais, em vez de ensinar.|That I solve things too quickly instead of teaching.|Que je règle tout trop vite au lieu d'apprendre aux autres.|说明我解决得太快，而不是教别人。|가르치지 않고 너무 빨리 해결해 버린다는 거죠.
+Experimente responder com uma pergunta na próxima vez.|Try answering with a question next time.|Essaie de répondre par une question la prochaine fois.|下次试着用问题来回答。|다음에는 질문으로 대답해 보세요.
+Vai ser desconfortável, mas faz todo o sentido.|It'll be uncomfortable, but it makes perfect sense.|Ce sera inconfortable, mais c'est tout à fait logique.|会不太舒服，但很有道理。|불편하겠지만 충분히 일리가 있네요.
+=liderança|leadership|leadership|领导力|리더십
+=depender de|to depend on|dépendre de|依赖|의존하다
+=desconfortável|uncomfortable|inconfortable|不舒服的|불편한
+@Dilema ético|Colega de confiança|2|"Turn a blind eye" = fechar os olhos para algo errado.
+Você descobriu que os números foram alterados. E agora?|You found out the numbers were altered. Now what?|Tu as découvert que les chiffres ont été modifiés. Et maintenant ?|你发现数据被改过，现在怎么办？|숫자가 조작된 걸 알았네요. 이제 어떻게 할 거예요?
+Não consigo fingir que não vi.|I can't pretend I didn't see it.|Je ne peux pas faire semblant de n'avoir rien vu.|我不能假装没看见。|못 본 척할 수는 없어요.
+Denunciar pode custar o seu emprego.|Reporting it could cost you your job.|Le signaler pourrait te coûter ton poste.|举报可能会让你丢掉工作。|신고하면 직장을 잃을 수도 있어요.
+Ficar calado me custaria mais, a longo prazo.|Keeping quiet would cost me more in the long run.|Me taire me coûterait plus cher à long terme.|从长远看，沉默的代价更大。|길게 보면 침묵이 더 큰 대가를 치르게 할 거예요.
+Então reúna provas e procure o canal interno primeiro.|Then gather evidence and go through the internal channel first.|Alors rassemble des preuves et passe d'abord par le canal interne.|那就收集证据，先走内部渠道。|그럼 증거를 모아서 먼저 내부 창구로 가세요.
+É o que vou fazer. Obrigado por não me desencorajar.|That's what I'll do. Thank you for not discouraging me.|C'est ce que je vais faire. Merci de ne pas me décourager.|我会这么做，谢谢你没有劝阻我。|그렇게 할게요. 말리지 않아 줘서 고마워요.
+=denunciar|to report|signaler|举报|신고하다
+=prova (evidência)|evidence|preuve|证据|증거
+=a longo prazo|in the long run|à long terme|从长远看|장기적으로
+@Apresentando resultados ruins|Presidente do conselho|2|Dê a má notícia cedo e com contexto: "We fell short of our target, and here's why".
+Os resultados ficaram abaixo da meta. O que houve?|The results fell short of the target. What happened?|Les résultats sont en dessous de l'objectif. Que s'est-il passé ?|业绩低于目标，怎么回事？|실적이 목표에 못 미쳤습니다. 어떻게 된 겁니까?
+Subestimamos o impacto do aumento dos custos.|We underestimated the impact of rising costs.|Nous avons sous-estimé l'impact de la hausse des coûts.|我们低估了成本上涨的影响。|비용 상승의 영향을 과소평가했습니다.
+Isso não era previsível?|Wasn't that foreseeable?|N'était-ce pas prévisible ?|这不是可以预见的吗？|예측할 수 없었습니까?
+Em parte, sim, e eu assumo essa responsabilidade.|Partly, yes, and I take responsibility for that.|En partie, oui, et j'en assume la responsabilité.|部分可以，这个责任由我承担。|일부는 그렇습니다. 그 책임은 제가 지겠습니다.
+O que muda no próximo trimestre?|What changes next quarter?|Qu'est-ce qui change au prochain trimestre ?|下个季度会有什么改变？|다음 분기에는 뭐가 달라집니까?
+Renegociamos os contratos e vamos rever os números a cada mês.|We've renegotiated contracts and will review the numbers monthly.|Nous avons renégocié les contrats et reverrons les chiffres chaque mois.|我们重新谈了合同，并且每月检查数据。|계약을 재협상했고 매달 수치를 점검하겠습니다.
+=meta|target|objectif|目标|목표
+=subestimar|to underestimate|sous-estimer|低估|과소평가하다
+=custo|cost|coût|成本|비용
+@Passando o bastão|Diretor que se aposenta|2|"Pass the torch" ou "hand over the reins" = passar a liderança para outra pessoa.
+A partir de segunda, a empresa está nas suas mãos.|From Monday, the company is in your hands.|À partir de lundi, l'entreprise est entre tes mains.|从星期一起，公司就交给你了。|월요일부터 회사는 당신 손에 달렸어요.
+Não vou negar que isso me tira o fôlego.|I won't deny that it takes my breath away.|Je ne vais pas nier que ça me coupe le souffle.|不瞒您说，这让我喘不过气来。|솔직히 숨이 막힐 정도예요.
+Eu senti o mesmo há vinte anos.|I felt the same way twenty years ago.|J'ai ressenti la même chose il y a vingt ans.|二十年前我也有同样的感受。|저도 이십 년 전에 똑같이 느꼈어요.
+Que conselho o senhor daria a si mesmo naquela época?|What advice would you give yourself back then?|Quel conseil vous donneriez-vous à l'époque ?|您会给当年的自己什么建议？|그때의 자신에게 어떤 조언을 하시겠어요?
+Ouvir mais quem discorda de mim.|To listen more to the people who disagree with me.|D'écouter davantage ceux qui ne sont pas d'accord avec moi.|多听听不同意我的人。|저와 의견이 다른 사람들의 말을 더 들으라고요.
+Vou guardar isso. Posso ligar para o senhor de vez em quando?|I'll hold on to that. May I call you from time to time?|Je m'en souviendrai. Je pourrai vous appeler de temps en temps ?|我会记住的，我可以偶尔给您打电话吗？|명심할게요. 가끔 전화드려도 될까요?
+=fôlego|breath|souffle|呼吸|숨
+=discordar|to disagree|ne pas être d'accord|不同意|의견이 다르다
+=de vez em quando|from time to time|de temps en temps|偶尔|가끔
+#sociedade|Sociedade e cultura|public|Educação, cidades, igualdade e meio ambiente
+@O futuro da educação|Apresentadora|2|"Bridge the gap" = diminuir a distância entre dois grupos.
+A tecnologia melhorou ou piorou a educação?|Has technology made education better or worse?|La technologie a-t-elle amélioré ou dégradé l'éducation ?|科技让教育变好了还是变差了？|기술이 교육을 더 좋게 했을까요, 나쁘게 했을까요?
+Depende de quem tem acesso a ela.|It depends on who has access to it.|Cela dépend de qui y a accès.|这取决于谁能使用它。|누가 이용할 수 있느냐에 달려 있죠.
+Então ela pode aumentar a desigualdade?|So it could increase inequality?|Elle peut donc accroître les inégalités ?|所以它可能会加剧不平等？|그럼 불평등을 키울 수도 있나요?
+Pode, se tratarmos aparelhos como solução e não como ferramenta.|It can, if we treat devices as a solution rather than a tool.|Oui, si l'on traite les appareils comme une solution et non un outil.|会的，如果我们把设备当成答案而不是工具。|네, 기기를 도구가 아닌 해결책으로 여긴다면요.
+O que viria antes dos aparelhos?|What should come before the devices?|Qu'est-ce qui devrait passer avant les appareils ?|比设备更重要的是什么？|기기보다 먼저 필요한 건 뭘까요?
+Professores bem pagos, com tempo para preparar aulas.|Well-paid teachers with time to prepare lessons.|Des enseignants bien payés, avec du temps pour préparer leurs cours.|待遇好、有时间备课的老师。|좋은 대우를 받고 수업을 준비할 시간이 있는 교사요.
+=desigualdade|inequality|inégalité|不平等|불평등
+=ferramenta|tool|outil|工具|도구
+=aparelho|device|appareil|设备|기기
+@Cidades para pessoas|Urbanista|1|"Affordable housing" é moradia acessível. "Affordable" é aquilo que cabe no bolso.
+Por que tantas cidades estão repensando suas ruas?|Why are so many cities rethinking their streets?|Pourquoi tant de villes repensent-elles leurs rues ?|为什么这么多城市在重新规划街道？|왜 많은 도시가 거리를 다시 설계하고 있나요?
+Porque foram desenhadas para carros, não para gente.|Because they were designed for cars, not for people.|Parce qu'elles ont été conçues pour les voitures, pas pour les gens.|因为它们是为汽车设计的，不是为人。|사람이 아니라 자동차를 위해 만들어졌으니까요.
+Mudar isso não encarece os bairros?|Doesn't changing that make neighborhoods more expensive?|Changer cela ne rend-il pas les quartiers plus chers ?|改变这一点不会让房价上涨吗？|그걸 바꾸면 동네가 비싸지지 않나요?
+Sim, é o maior risco: melhorar o lugar e expulsar quem mora lá.|Yes, that's the biggest risk: improving a place and pushing out its residents.|Oui, c'est le plus grand risque : améliorer un lieu et chasser ses habitants.|是的，最大的风险是改善了环境，却赶走了居民。|네, 가장 큰 위험이죠. 동네를 개선하면서 주민을 내쫓는 것이요.
+Como se evita isso?|How do you prevent that?|Comment l'éviter ?|怎么避免呢？|어떻게 막을 수 있나요?
+Garantindo moradia acessível antes de começar as obras.|By guaranteeing affordable housing before the work begins.|En garantissant des logements abordables avant le début des travaux.|在开工前保证有负担得起的住房。|공사를 시작하기 전에 저렴한 주택을 보장하는 거죠.
+=moradia|housing|logement|住房|주택
+=morador|resident|habitant|居民|주민
+=projetar|to design|concevoir|设计|설계하다
+@Mudanças climáticas|Aluno|2|"Take action" = agir. "Raise awareness" = conscientizar. São colocações fixas.
+Adianta eu reciclar se as grandes empresas poluem tanto?|What's the point of recycling if big companies pollute so much?|À quoi bon recycler si les grandes entreprises polluent autant ?|大公司污染那么严重，我回收还有用吗？|대기업이 그렇게 오염시키는데 제가 재활용해 봐야 소용 있나요?
+Sozinho, muda pouco; somado, pressiona quem decide.|On its own it changes little; together it puts pressure on decision-makers.|Seul, ça change peu ; ensemble, ça met la pression sur les décideurs.|一个人改变不大，但大家一起就能给决策者压力。|혼자서는 작지만 모이면 결정권자에게 압력이 돼요.
+Mas não é uma forma de jogar a culpa em nós?|But isn't it a way of shifting the blame onto us?|Mais n'est-ce pas une façon de rejeter la faute sur nous ?|但这不是把责任推给我们吗？|하지만 우리에게 책임을 떠넘기는 거 아닌가요?
+Boa pergunta. As duas responsabilidades existem, em escalas diferentes.|Good question. Both responsibilities exist, on different scales.|Bonne question. Les deux responsabilités existent, à des échelles différentes.|问得好，两种责任都存在，只是规模不同。|좋은 질문이에요. 두 책임 모두 있지만 규모가 달라요.
+Então por onde eu começo?|So where do I start?|Alors, par où je commence ?|那我该从哪里开始？|그럼 어디서부터 시작해요?
+Pela sua escola: descubra quanto ela joga fora por dia.|With your school: find out how much it throws away each day.|Par ton école : découvre combien elle jette chaque jour.|从你的学校开始，看看它每天扔掉多少东西。|학교부터요. 하루에 얼마나 버리는지 알아보세요.
+=poluir|to pollute|polluer|污染|오염시키다
+=reciclar|to recycle|recycler|回收|재활용하다
+=culpa|blame|faute|责任|탓
+@Preservar uma língua|Guardiã da língua|1|"Mother tongue" ou "native language" é a língua materna.
+Quantas pessoas ainda falam a sua língua?|How many people still speak your language?|Combien de personnes parlent encore votre langue ?|现在还有多少人说你们的语言？|아직 몇 명이 그 언어를 쓰나요?
+Menos de duzentas, quase todas com mais de sessenta anos.|Fewer than two hundred, almost all over sixty.|Moins de deux cents, presque toutes de plus de soixante ans.|不到两百人，几乎都超过六十岁。|이백 명도 안 되고 거의 다 예순이 넘었어요.
+O que se perde quando uma língua desaparece?|What is lost when a language disappears?|Que perd-on quand une langue disparaît ?|一种语言消失时，我们失去了什么？|언어가 사라지면 무엇을 잃게 되나요?
+Um jeito de ver o mundo que não tem tradução.|A way of seeing the world that can't be translated.|Une façon de voir le monde qui ne se traduit pas.|一种无法翻译的看世界的方式。|번역할 수 없는, 세상을 보는 방식이요.
+Os jovens demonstram interesse?|Are young people interested?|Les jeunes s'y intéressent-ils ?|年轻人感兴趣吗？|젊은 사람들은 관심이 있나요?
+Cada vez mais. Minha neta canta rap na nossa língua!|More and more. My granddaughter raps in our language!|De plus en plus. Ma petite-fille rappe dans notre langue !|越来越感兴趣，我孙女用我们的语言说唱！|점점 더요. 손녀는 우리말로 랩을 해요!
+=língua materna|native language|langue maternelle|母语|모국어
+=tradução|translation|traduction|翻译|번역
+=neta|granddaughter|petite-fille|孙女|손녀
+@Humor tem limite?|Comediante|1|"To cross the line" = passar dos limites. "It was just a joke" nem sempre resolve.
+Você acha que existe assunto proibido na comédia?|Do you think any topic is off-limits in comedy?|Pensez-vous qu'il existe des sujets interdits en comédie ?|你觉得喜剧有禁忌话题吗？|코미디에 다루면 안 되는 주제가 있다고 생각하세요?
+Assunto, não. O que importa é quem é o alvo da piada.|Topic, no. What matters is who the joke is aimed at.|Un sujet, non. Ce qui compte, c'est la cible de la blague.|没有禁忌话题，重要的是笑话针对谁。|주제는 없어요. 누구를 겨냥한 농담인지가 중요하죠.
+Pode explicar melhor?|Could you elaborate?|Pouvez-vous préciser ?|能详细说说吗？|좀 더 설명해 주시겠어요?
+Rir de quem tem poder incomoda; rir de quem sofre humilha.|Laughing at the powerful unsettles; laughing at those who suffer humiliates.|Rire des puissants dérange ; rire de ceux qui souffrent humilie.|嘲笑有权势的人让人不安，嘲笑受苦的人是羞辱。|권력자를 비웃으면 불편하지만 고통받는 사람을 비웃으면 모욕이에요.
+Já se arrependeu de alguma piada?|Have you ever regretted a joke?|Avez-vous déjà regretté une blague ?|你后悔过讲某个笑话吗？|후회한 농담이 있나요?
+De várias. Errar em público também ensina.|Several. Getting it wrong in public teaches you too.|Plusieurs. Se tromper en public, ça apprend aussi.|好几个，当众犯错也是一种学习。|여러 번요. 사람들 앞에서 실수하는 것도 배움이에요.
+=alvo|target|cible|对象|대상
+=humilhar|to humiliate|humilier|羞辱|모욕하다
+=poder|power|pouvoir|权力|권력
+@Envelhecer hoje|Jornalista|2|"Ageism" é o preconceito por idade. "The elderly" soa frio: prefira "older people".
+A senhora voltou a estudar aos setenta. O que a motivou?|You went back to school at seventy. What motivated you?|Vous avez repris vos études à soixante-dix ans. Qu'est-ce qui vous a motivée ?|您七十岁重新上学，动力是什么？|일흔에 다시 공부를 시작하셨는데 계기가 뭐였나요?
+Passei a vida cuidando dos outros. Era a minha vez.|I spent my life taking care of others. It was my turn.|J'ai passé ma vie à m'occuper des autres. C'était mon tour.|我一辈子都在照顾别人，该轮到我自己了。|평생 남을 돌보며 살았어요. 이제 제 차례였죠.
+Sentiu preconceito na sala de aula?|Did you face prejudice in the classroom?|Avez-vous ressenti des préjugés en classe ?|您在课堂上感受到偏见了吗？|교실에서 편견을 느끼셨나요?
+Nos primeiros dias, até me pedirem ajuda em história.|In the first few days, until they asked me for help with history.|Les premiers jours, jusqu'à ce qu'on me demande de l'aide en histoire.|头几天有，直到他们找我帮忙学历史。|처음 며칠은요. 역사 공부를 도와 달라고 하기 전까지요.
+O que a juventude pode aprender com a senhora?|What can young people learn from you?|Que peuvent apprendre les jeunes de vous ?|年轻人可以从您身上学到什么？|젊은이들이 선생님께 뭘 배울 수 있을까요?
+Que não existe prazo de validade para a curiosidade.|That curiosity has no expiration date.|Que la curiosité n'a pas de date de péremption.|好奇心没有保质期。|호기심에는 유통 기한이 없다는 거요.
+=preconceito|prejudice|préjugé|偏见|편견
+=curiosidade|curiosity|curiosité|好奇心|호기심
+=motivar|to motivate|motiver|激励|동기를 주다
+@Tradição e modernidade|Turista curiosa|2|"Hand down" = passar de geração em geração.
+Esta festa acontece há quanto tempo?|How long has this festival been going on?|Depuis combien de temps cette fête existe-t-elle ?|这个节日有多久的历史了？|이 축제는 얼마나 오래됐어요?
+Há mais de trezentos anos, passada de geração em geração.|For over three hundred years, handed down through generations.|Depuis plus de trois cents ans, transmise de génération en génération.|三百多年了，一代一代传下来。|삼백 년도 넘게 대대로 전해 내려왔어요.
+E nada mudou nesse tempo?|And nothing has changed in all that time?|Et rien n'a changé depuis ?|这么久都没变过吗？|그동안 아무것도 안 바뀌었어요?
+Muita coisa. Antes, só os homens podiam dançar.|A lot has. Only men used to be allowed to dance.|Beaucoup de choses. Avant, seuls les hommes pouvaient danser.|变了很多，以前只有男人可以跳舞。|많이 바뀌었죠. 전에는 남자만 춤을 출 수 있었어요.
+Houve resistência quando mudaram?|Was there resistance when you changed it?|Y a-t-il eu de la résistance au changement ?|改变的时候有人反对吗？|바꿀 때 반대가 있었어요?
+Houve, mas tradição que não respira acaba no museu.|There was, but a tradition that can't breathe ends up in a museum.|Oui, mais une tradition qui ne respire pas finit au musée.|有，但是没有活力的传统最后只会进博物馆。|네, 하지만 숨 쉬지 않는 전통은 박물관에 남게 돼요.
+=geração|generation|génération|一代|세대
+=tradição|tradition|tradition|传统|전통
+=resistência|resistance|résistance|反对|반대
+@Inclusão de verdade|Diretora de escola|2|Fale primeiro da pessoa: "a person with a disability". "Accessible" é acessível.
+Construímos a rampa. Nossa escola já é inclusiva?|We built the ramp. Is our school inclusive now?|Nous avons construit la rampe. Notre école est-elle inclusive maintenant ?|我们修了坡道，学校算是无障碍了吗？|경사로를 만들었어요. 이제 우리 학교는 포용적인가요?
+É um começo, mas a porta aberta não garante participação.|It's a start, but an open door doesn't guarantee participation.|C'est un début, mais une porte ouverte ne garantit pas la participation.|这是开始，但门开了不代表能参与。|시작이죠. 하지만 문이 열렸다고 참여가 보장되진 않아요.
+O que ainda está faltando?|What's still missing?|Qu'est-ce qui manque encore ?|还缺什么？|아직 뭐가 부족한가요?
+Material em braile, legendas nos vídeos e, sobretudo, escuta.|Materials in Braille, captions on videos and, above all, listening.|Du matériel en braille, des sous-titres et, surtout, de l'écoute.|盲文材料、视频字幕，最重要的是倾听。|점자 자료, 영상 자막, 그리고 무엇보다 경청이요.
+Escuta de quem?|Listening to whom?|L'écoute de qui ?|听谁的？|누구의 말을요?
+Dos próprios alunos. Nada sobre eles sem eles.|The students themselves. Nothing about them without them.|Des élèves eux-mêmes. Rien sur eux sans eux.|听学生自己的，关于他们的事要有他们参与。|학생들 자신이요. 그들의 일은 그들 없이 정하지 말아야죠.
+=inclusão|inclusion|inclusion|包容|포용
+=legenda|caption|sous-titre|字幕|자막
+=rampa|ramp|rampe|坡道|경사로
+@Jornalismo e confiança|Estudante de jornalismo|2|"Reliable source" é fonte confiável. "To cover a story" é cobrir uma notícia.
+Como o público pode voltar a confiar na imprensa?|How can the public trust the press again?|Comment le public peut-il à nouveau faire confiance à la presse ?|公众怎样才能重新信任媒体？|대중이 다시 언론을 신뢰하려면 어떻게 해야 할까요?
+Mostrando como apuramos, e não só o resultado.|By showing how we investigate, not just the result.|En montrant comment nous enquêtons, pas seulement le résultat.|展示我们怎么调查，而不只是结果。|결과뿐 아니라 취재 과정을 보여 줘야죠.
+E quando o jornal erra?|And when the newspaper gets it wrong?|Et quand le journal se trompe ?|报纸出错的时候呢？|신문이 틀렸을 때는요?
+Corrige com o mesmo destaque que deu ao erro.|It should correct it as prominently as it made the mistake.|Il corrige avec la même visibilité que l'erreur.|用同样醒目的方式更正。|오보와 똑같은 비중으로 정정해야 해요.
+Poucos fazem isso hoje.|Few do that today.|Peu le font aujourd'hui.|现在很少有人这么做。|요즘 그렇게 하는 곳은 드물어요.
+E é justamente por isso que os que fazem se destacam.|And that's exactly why the ones that do stand out.|Et c'est justement pour ça que ceux qui le font se distinguent.|正因为如此，这么做的才更突出。|바로 그래서 그렇게 하는 곳이 돋보이는 거예요.
+=fonte|source|source|消息来源|출처
+=imprensa|press|presse|媒体|언론
+=confiança|trust|confiance|信任|신뢰
+@Migração e identidade|Amiga|2|"To fit in" = se encaixar. "To belong" = pertencer. A diferença é profunda.
+Depois de dez anos fora, você se sente de onde?|After ten years abroad, where do you feel you're from?|Après dix ans à l'étranger, tu te sens d'où ?|在国外十年，你觉得自己是哪里人？|십 년을 외국에서 살았는데 어디 사람 같아요?
+De dois lugares e, às vezes, de nenhum.|From two places and, sometimes, from neither.|De deux endroits et, parfois, d'aucun.|两个地方都是，有时候又都不是。|두 곳 다요. 가끔은 아무 데도 아닌 것 같고요.
+Isso soa solitário.|That sounds lonely.|Ça a l'air solitaire.|听起来很孤独。|외롭게 들리네요.
+Já foi. Hoje eu vejo como ter duas janelas para o mundo.|It used to be. Now I see it as having two windows on the world.|Ça l'a été. Aujourd'hui, j'y vois deux fenêtres sur le monde.|以前是，现在我觉得像有两扇看世界的窗。|예전엔 그랬죠. 지금은 세상을 보는 창이 두 개라고 생각해요.
+Em qual língua você sonha?|What language do you dream in?|Tu rêves dans quelle langue ?|你用什么语言做梦？|어떤 언어로 꿈을 꿔요?
+Depende de quem aparece no sonho!|It depends on who shows up in the dream!|Ça dépend de qui apparaît dans le rêve !|看梦里出现的是谁！|꿈에 누가 나오느냐에 따라 달라요!
+=pertencer|to belong|appartenir|属于|속하다
+=identidade|identity|identité|身份|정체성
+=solitário|lonely|solitaire|孤独的|외로운
+#natural|Fala natural e expressões|record_voice_over|Gírias leves, ironia, idiomatismos e ritmo real
+@Hoje não rola|Amigo|2|"Swamped" = atolado de trabalho. "Rain check" = deixar o convite para outra hora.
+E aí, bora jogar uma bola hoje?|Hey, up for a game tonight?|Salut, on se fait un match ce soir ?|嘿，今晚踢球去？|야, 오늘 한 게임 어때?
+Putz, hoje não rola. Estou atolado de trabalho.|Ugh, can't tonight. I'm swamped with work.|Mince, ce soir c'est mort. Je suis débordé.|哎呀，今天不行，我忙得要命。|아, 오늘은 안 돼. 일이 산더미야.
+De novo? Você precisa relaxar, cara.|Again? You need to chill, man.|Encore ? Il faut que tu décompresses.|又忙？你得放松一下啊。|또? 좀 쉬어야지.
+Eu sei, mas esse projeto está me matando.|I know, but this project is killing me.|Je sais, mais ce projet me tue.|我知道，可这个项目快把我累死了。|알아, 근데 이 프로젝트 때문에 죽겠어.
+Então fica para sábado, sem desculpa.|Then let's make it Saturday, no excuses.|Alors samedi, sans excuse.|那就星期六，不许找借口。|그럼 토요일로 해, 핑계 대지 말고.
+Fechou! Sábado eu vou com certeza.|You're on! Saturday, I'll be there for sure.|Ça marche ! Samedi, je viens, c'est sûr.|行！星期六我一定去。|콜! 토요일엔 꼭 갈게.
+=atolado|swamped|débordé|忙得要命|눈코 뜰 새 없는
+=desculpa|excuse|excuse|借口|핑계
+=relaxar|to chill|décompresser|放松|쉬다
+@Custou os olhos da cara|Amiga|2|"Cost an arm and a leg" (um braço e uma perna) = custou os olhos da cara.
+Gostei da jaqueta! É nova?|Love the jacket! Is it new?|J'adore ta veste ! Elle est neuve ?|这件夹克真好看！新买的？|재킷 예쁘다! 새 거야?
+É, e custou os olhos da cara.|Yeah, and it cost an arm and a leg.|Oui, et elle m'a coûté les yeux de la tête.|是啊，贵得要命。|응, 엄청 비쌌어.
+Você não estava economizando para viajar?|Weren't you saving up for a trip?|Tu ne mettais pas de l'argent de côté pour voyager ?|你不是在存钱旅行吗？|여행 가려고 돈 모으고 있지 않았어?
+Estava, mas foi amor à primeira vista.|I was, but it was love at first sight.|Si, mais ça a été le coup de foudre.|是啊，可我对它一见钟情。|그랬는데 첫눈에 반했어.
+Você não tem jeito mesmo!|You're hopeless!|Tu es incorrigible !|你真是没救了！|넌 정말 못 말려!
+Pelo menos vou ficar sem dinheiro com estilo.|At least I'll be broke in style.|Au moins, je serai fauché avec classe.|至少我穷得有型。|적어도 멋있게 가난해질 거야.
+=amor à primeira vista|love at first sight|coup de foudre|一见钟情|첫눈에 반하기
+=economizar dinheiro|to save up|mettre de côté|存钱|돈을 모으다
+=jaqueta|jacket|veste|夹克|재킷
+@Falou demais|Colega|1|"Let the cat out of the bag" = deixar escapar um segredo.
+Não acredito que você contou da festa surpresa!|I can't believe you told him about the surprise party!|Je n'en reviens pas que tu lui aies parlé de la fête surprise !|真不敢相信你把惊喜派对说出去了！|깜짝 파티를 말해 버리다니 믿을 수가 없어!
+Escapou! Ele perguntou por que eu estava comprando balões.|It slipped out! He asked why I was buying balloons.|Ça m'a échappé ! Il m'a demandé pourquoi j'achetais des ballons.|我说漏嘴了！他问我为什么买气球。|말이 튀어나왔어! 왜 풍선을 사냐고 물어보잖아.
+E você não podia inventar qualquer coisa?|And you couldn't make something up?|Et tu ne pouvais pas inventer un truc ?|你就不能随便编一个吗？|아무거나 지어낼 수 없었어?
+Você sabe que eu minto muito mal.|You know I'm a terrible liar.|Tu sais que je mens très mal.|你知道我最不会撒谎了。|나 거짓말 진짜 못하는 거 알잖아.
+Tudo bem, vamos fingir que cancelamos.|Fine, let's pretend we canceled it.|Bon, on va faire semblant d'avoir annulé.|算了，我们假装取消了吧。|됐어, 취소한 척하자.
+Genial! Desta vez minha boca é um túmulo.|Genius! This time my lips are sealed.|Génial ! Cette fois, je serai muet comme une tombe.|太聪明了！这次我一定守口如瓶。|천재다! 이번엔 입 꾹 다물게.
+=escapar (segredo)|to slip out|échapper|说漏嘴|말이 새다
+=fingir|to pretend|faire semblant|假装|~인 척하다
+=mentir|to lie|mentir|撒谎|거짓말하다
+@Fofoca no café|Colega|2|"Spill the tea" ou "dish" = contar a fofoca. É gíria: só entre amigos.
+Você ficou sabendo da última?|Have you heard the latest?|Tu connais la dernière ?|你听说最新消息了吗？|최신 소식 들었어?
+Não! Desembucha!|No! Spill it!|Non ! Raconte !|没有！快说！|아니! 빨리 말해 봐!
+Dizem que o Bruno vai largar tudo para vender coco na praia.|Word is Bruno's quitting everything to sell coconuts on the beach.|Il paraît que Bruno plaque tout pour vendre des noix de coco à la plage.|听说布鲁诺要辞职，去海边卖椰子。|브루누가 다 때려치우고 바닷가에서 코코넛을 판대.
+O Bruno? O cara mais certinho do escritório?|Bruno? The most by-the-book guy in the office?|Bruno ? Le mec le plus sérieux du bureau ?|布鲁诺？办公室里最守规矩的那个？|브루누가? 사무실에서 제일 모범적인 사람이?
+Pois é, quem diria!|I know, who would have thought!|Eh oui, qui l'eût cru !|是啊，谁想得到呢！|그러게, 누가 알았겠어!
+Olha, no fundo eu tenho é inveja.|Honestly, deep down I'm just jealous.|Franchement, au fond, je suis surtout jaloux.|说真的，其实我挺羡慕他的。|솔직히 속으로는 부러워.
+=fofoca|gossip|potin|八卦|소문
+=largar|to quit|plaquer|放弃|때려치우다
+=inveja|envy|jalousie|羡慕|부러움
+@Ironia fina|Amiga|2|Ironia em inglês está no tom: "Oh, great, another meeting" quase nunca é elogio.
+Adivinha quem vai trabalhar no domingo?|Guess who's working on Sunday?|Devine qui travaille dimanche ?|猜猜谁星期天要上班？|일요일에 누가 출근하는지 맞혀 봐.
+Que delícia, exatamente o que você queria!|Oh, lovely, just what you always wanted!|Quel bonheur, exactement ce que tu voulais !|太棒了，正合你意啊！|와, 딱 네가 바라던 거네!
+Muito engraçado. O chefe disse que é para o meu crescimento.|Very funny. My boss says it's for my personal growth.|Très drôle. Le chef dit que c'est pour mon développement.|真好笑，老板说这是为了我的成长。|퍽도 재밌다. 상사가 내 성장을 위한 거래.
+Claro, crescimento das olheiras.|Sure, growth of the bags under your eyes.|Bien sûr, le développement de tes cernes.|对，黑眼圈的成长。|그럼, 다크서클이 성장하겠지.
+Pelo menos o café é de graça.|At least the coffee is free.|Au moins, le café est gratuit.|至少咖啡是免费的。|적어도 커피는 공짜야.
+Uau, que pacote de benefícios!|Wow, what a benefits package!|Waouh, quels avantages !|哇，福利真好！|와, 복지 대단하다!
+=adivinhar|to guess|deviner|猜|맞히다
+=olheiras|bags under the eyes|cernes|黑眼圈|다크서클
+=benefícios|benefits|avantages|福利|복지
+@Enrolando para responder|Pai|1|"Beat around the bush" = enrolar. "Get to the point!" = vá direto ao assunto!
+Então, sabe o seu carro? Aquele de que você gosta tanto?|So, you know your car? The one you love so much?|Alors, tu vois ta voiture ? Celle que tu aimes tant ?|那个，你的车，你特别喜欢的那辆？|저기, 아빠 차 있잖아요? 정말 아끼시는 거요.
+Para de enrolar e fala logo.|Stop beating around the bush and spit it out.|Arrête de tourner autour du pot et dis-moi.|别拐弯抹角了，快说。|빙빙 돌리지 말고 빨리 말해.
+Digamos que ele ficou um pouquinho mais curto.|Let's just say it's a tiny bit shorter now.|Disons qu'elle est un tout petit peu plus courte.|这么说吧，它现在短了一点点。|차가 아주 조금 짧아졌다고 할까요.
+Você bateu o meu carro?|You crashed my car?|Tu as eu un accident avec ma voiture ?|你把我的车撞了？|내 차를 박았어?
+Tecnicamente, foi o poste que não saiu da frente.|Technically, it was the pole that didn't move out of the way.|Techniquement, c'est le poteau qui ne s'est pas poussé.|严格来说，是电线杆没让开。|엄밀히 말하면 전봇대가 안 비켰어요.
+Se eu não estivesse tão bravo, até acharia graça.|If I weren't so angry, I'd actually find that funny.|Si je n'étais pas si fâché, je trouverais ça drôle.|如果不是这么生气，我还真会觉得好笑。|이렇게 화나지 않았다면 웃겼을 거야.
+=enrolar|to beat around the bush|tourner autour du pot|拐弯抹角|빙빙 돌려 말하다
+=bater o carro|to crash|avoir un accident|撞车|차를 박다
+=poste|pole|poteau|电线杆|전봇대
+@Perdi o fio da meada|Colega|1|"You lost me" = não acompanhei. "Where was I?" = onde eu parei mesmo?
+Espera, você me perdeu. Quem é a Sônia?|Wait, you lost me. Who's Sonia?|Attends, je suis perdu. C'est qui, Sonia ?|等等，我听糊涂了，索尼娅是谁？|잠깐, 못 따라가겠어. 소니아가 누구야?
+A cunhada do vizinho, aquela do papagaio.|The neighbor's sister-in-law, the one with the parrot.|La belle-sœur du voisin, celle au perroquet.|邻居的嫂子，养鹦鹉的那个。|이웃집 처제, 앵무새 키우는 사람.
+Ah, tá! E o que o papagaio tem a ver com isso?|Oh, right! And what does the parrot have to do with it?|Ah, d'accord ! Et quel est le rapport avec le perroquet ?|哦，对！那跟鹦鹉有什么关系？|아, 그래! 근데 앵무새가 무슨 상관이야?
+Calma, já chego lá. Onde eu estava mesmo?|Hang on, I'm getting there. Where was I?|Patience, j'y arrive. J'en étais où, déjà ?|别急，马上就说到。我说到哪儿了？|기다려, 이제 말할 거야. 어디까지 했지?
+Na parte em que a polícia chegou.|At the part where the police showed up.|Au moment où la police est arrivée.|说到警察来了。|경찰이 온 부분까지.
+Isso! Então, foi o papagaio que tinha ligado!|Right! So, it was the parrot that had made the call!|Voilà ! Eh bien, c'est le perroquet qui avait appelé !|对！原来是鹦鹉打的电话！|맞아! 글쎄, 앵무새가 전화한 거였어!
+=papagaio|parrot|perroquet|鹦鹉|앵무새
+=ter a ver com|to have to do with|avoir un rapport avec|有关系|상관있다
+=polícia|police|police|警察|경찰
+@Mudando de assunto|Tia|2|"Speaking of which..." e "By the way..." mudam de assunto com naturalidade.
+E então, quando sai o casamento?|So, when's the wedding?|Alors, c'est pour quand, le mariage ?|那么，什么时候办婚礼呀？|그래서 결혼은 언제 하니?
+Falando nisso, este bolo está divino! É receita sua?|Speaking of which, this cake is divine! Is it your recipe?|En parlant de ça, ce gâteau est divin ! C'est ta recette ?|说到这个，这蛋糕太好吃了！是您的配方吗？|말이 나온 김에, 이 케이크 정말 맛있어요! 이모 레시피예요?
+Não mude de assunto!|Don't change the subject!|Ne change pas de sujet !|别转移话题！|말 돌리지 마!
+Eu? Jamais! Só quero saber o segredo da cobertura.|Me? Never! I just want to know the secret to the frosting.|Moi ? Jamais ! Je veux juste le secret du glaçage.|我？怎么会！我只想知道糖霜的秘诀。|제가요? 절대요! 크림 비결이 궁금할 뿐이에요.
+Eu conto no dia do casamento.|I'll tell you on your wedding day.|Je te le dirai le jour de ton mariage.|等你结婚那天我再告诉你。|결혼하는 날 알려 주마.
+Essa foi boa, tia. Um a zero para a senhora.|Good one, Auntie. One-nil to you.|Bien joué, tata. Un à zéro pour toi.|厉害，阿姨，一比零，您赢了。|한 방 먹었네요, 이모. 일 대 영이에요.
+=casamento|wedding|mariage|婚礼|결혼식
+=assunto|subject|sujet|话题|화제
+=receita (cozinha)|recipe|recette|配方|레시피
+@Deu tudo errado|Amigo|2|"One of those days" = um dia daqueles, em que nada dá certo.
+Que cara é essa? Teve um dia daqueles?|What's with the face? One of those days?|C'est quoi, cette tête ? Sale journée ?|怎么这个表情？今天很倒霉？|표정이 왜 그래? 힘든 하루였어?
+Você não faz ideia. Começou com o pneu furado.|You have no idea. It started with a flat tire.|Tu n'as pas idée. Ça a commencé par un pneu crevé.|你都想不到，先是轮胎爆了。|상상도 못 할걸. 타이어 펑크로 시작했어.
+Ai! E depois?|Ouch! And then?|Aïe ! Et après ?|哎哟！然后呢？|아이고! 그다음엔?
+Choveu, perdi a reunião e derramei café na camisa.|It rained, I missed the meeting and I spilled coffee on my shirt.|Il a plu, j'ai raté la réunion et renversé du café sur ma chemise.|下雨了，我错过了会议，还把咖啡洒在衬衫上。|비 오고, 회의 놓치고, 셔츠에 커피까지 쏟았어.
+Pior que está não fica, né?|It can't get any worse, right?|Ça ne peut pas être pire, hein ?|不会比这更糟了吧？|이보다 더 나쁠 순 없겠지?
+Não diga isso! Da última vez, faltou luz.|Don't say that! Last time, the power went out.|Ne dis pas ça ! La dernière fois, il y a eu une panne de courant.|别这么说！上次说完就停电了。|그런 말 마! 지난번엔 정전됐어.
+=pneu|tire|pneu|轮胎|타이어
+=derramar|to spill|renverser|洒|쏟다
+=falta de luz|power outage|panne de courant|停电|정전
+@Combinando um rolê|Amiga|2|"Play it by ear" = decidir na hora, sem plano fixo.
+Qual é a boa para hoje?|What's the plan for tonight?|C'est quoi le programme ce soir ?|今晚有什么安排？|오늘 뭐 할까?
+Sei lá, vamos decidir na hora.|I dunno, let's play it by ear.|Je sais pas, on verra sur le moment.|不知道，到时候再说吧。|글쎄, 그때 가서 정하자.
+Da última vez a gente acabou no supermercado.|Last time we ended up at the supermarket.|La dernière fois, on a fini au supermarché.|上次我们最后去了超市。|지난번엔 결국 슈퍼에 갔잖아.
+E foi ótimo! Você riu a noite inteira.|And it was great! You laughed all night.|Et c'était génial ! Tu as ri toute la soirée.|那次很开心啊！你笑了一整晚。|좋았잖아! 밤새 웃었으면서.
+É verdade. Então te pego às oito?|True. So I'll pick you up at eight?|C'est vrai. Je passe te prendre à huit heures ?|也是。那我八点去接你？|하긴. 그럼 여덟 시에 데리러 갈까?
+Oito e meia, que eu vou me atrasar de qualquer jeito.|Make it eight thirty, I'll be late anyway.|Huit heures et demie, je serai en retard de toute façon.|八点半吧，反正我会迟到。|여덟 시 반으로 해, 어차피 늦을 거야.
+=acabar em|to end up|finir|最后到了|결국 ~하게 되다
+=pegar (alguém)|to pick up|passer prendre|接|데리러 가다
+=de qualquer jeito|anyway|de toute façon|反正|어차피
+#ideias|Ciência e ideias|lightbulb|Argumentar com precisão: ciência, ética, arte e pensamento
+@Explicando uma pesquisa|Jornalista|2|"Correlation doesn't imply causation": andar junto não é ser a causa.
+Sua pesquisa diz que café prolonga a vida?|Does your research say that coffee extends your life?|Votre étude dit-elle que le café prolonge la vie ?|您的研究说咖啡能延长寿命吗？|연구 결과가 커피를 마시면 오래 산다는 건가요?
+Não exatamente. Encontramos uma relação, não uma causa.|Not exactly. We found a link, not a cause.|Pas exactement. Nous avons trouvé un lien, pas une cause.|不完全是，我们发现的是关联，不是原因。|꼭 그렇진 않아요. 원인이 아니라 연관성을 찾은 거예요.
+Qual é a diferença para quem não é cientista?|What's the difference for a non-scientist?|Quelle est la différence pour un non-scientifique ?|对普通人来说有什么区别？|과학자가 아닌 사람에게는 무슨 차이인가요?
+Quem toma café pode simplesmente ter mais tempo para se cuidar.|Coffee drinkers may simply have more time to look after themselves.|Les buveurs de café ont peut-être simplement plus de temps pour prendre soin d'eux.|喝咖啡的人可能只是更有时间照顾自己。|커피 마시는 사람이 단지 자기를 돌볼 시간이 많은 걸 수도 있어요.
+Então o título da minha matéria está errado.|So my headline is wrong.|Alors le titre de mon article est faux.|那我的文章标题错了。|그럼 제 기사 제목이 틀렸네요.
+Um ponto de interrogação já ajudaria bastante!|A question mark would already help a lot!|Un point d'interrogation aiderait déjà beaucoup !|加个问号就好多了！|물음표만 붙여도 훨씬 나아요!
+=causa|cause|cause|原因|원인
+=cientista|scientist|scientifique|科学家|과학자
+=manchete|headline|titre|标题|기사 제목
+@Vida fora da Terra|Criança curiosa|2|"As far as we know" = até onde sabemos. Honesta e muito usada na ciência.
+Existe vida em outros planetas?|Is there life on other planets?|Il y a de la vie sur d'autres planètes ?|其他星球上有生命吗？|다른 행성에도 생명이 있어요?
+Até onde sabemos, só na Terra. Mas estamos procurando.|As far as we know, only on Earth. But we're looking.|À notre connaissance, seulement sur Terre. Mais on cherche.|据我们所知只有地球有，但我们在寻找。|우리가 아는 한 지구에만 있어. 하지만 찾고 있단다.
+Procurando como, se fica tão longe?|How can you look if it's so far away?|Comment vous cherchez, si c'est si loin ?|那么远，怎么找呢？|그렇게 먼데 어떻게 찾아요?
+A luz das estrelas conta do que cada planeta é feito.|Starlight tells us what each planet is made of.|La lumière des étoiles révèle de quoi chaque planète est faite.|星光会告诉我们每个星球的成分。|별빛이 각 행성이 뭘로 이루어졌는지 알려 줘.
+E se encontrarem alguém, o que vão dizer?|And if you find someone, what will you say?|Et si vous trouvez quelqu'un, vous direz quoi ?|如果找到了，你们会说什么？|누군가를 찾으면 뭐라고 할 거예요?
+Provavelmente "olá", e depois faremos mil perguntas.|Probably "hello", and then we'll ask a thousand questions.|Sans doute « bonjour », puis mille questions.|可能先说“你好”，然后问一千个问题。|아마 "안녕"이라고 하고 질문을 천 개쯤 할 거야.
+=planeta|planet|planète|星球|행성
+=estrela|star|étoile|星星|별
+=luz das estrelas|starlight|lumière des étoiles|星光|별빛
+@Máquinas podem pensar?|Professor de filosofia|1|"It begs the question" gera briga entre puristas. Prefira "it raises the question".
+Se uma máquina conversa como nós, ela pensa?|If a machine talks like us, does it think?|Si une machine parle comme nous, pense-t-elle ?|如果机器能像我们一样对话，它在思考吗？|기계가 우리처럼 대화하면 생각하는 걸까요?
+Isso levanta outra pergunta: o que chamamos de pensar?|That raises another question: what do we call thinking?|Cela soulève une autre question : qu'appelle-t-on penser ?|这引出另一个问题：什么叫思考？|그건 다른 질문을 낳죠. 생각한다는 게 뭘까요?
+Ter consciência do que se diz, talvez.|Being aware of what you're saying, perhaps.|Avoir conscience de ce qu'on dit, peut-être.|也许是意识到自己在说什么。|자기가 하는 말을 의식하는 것일지도요.
+E como você provaria que eu tenho consciência?|And how would you prove that I'm conscious?|Et comment prouveriez-vous que j'ai une conscience ?|那你怎么证明我有意识？|그럼 제가 의식이 있다는 걸 어떻게 증명하겠어요?
+Não provaria. Eu apenas suponho.|I couldn't. I just assume it.|Je ne le prouverais pas. Je le suppose.|我证明不了，只是假设。|증명 못 하죠. 그냥 그렇게 가정해요.
+Exato. E essa suposição diz mais sobre nós do que sobre a máquina.|Exactly. And that assumption says more about us than about the machine.|Exactement. Et cette supposition en dit plus sur nous que sur la machine.|没错，这个假设更多地说明了我们自己，而不是机器。|맞아요. 그 가정은 기계보다 우리에 대해 더 많이 말해 줘요.
+=consciência|consciousness|conscience|意识|의식
+=supor|to assume|supposer|假设|가정하다
+=demonstrar|to prove|prouver|证明|증명하다
+@Ética na medicina|Estudante de medicina|2|"Informed consent" = consentimento informado, pilar da ética médica.
+Se o paciente recusa o tratamento, o que fazemos?|If a patient refuses treatment, what do we do?|Si le patient refuse le traitement, que fait-on ?|如果病人拒绝治疗，我们怎么办？|환자가 치료를 거부하면 어떻게 하나요?
+Primeiro, garantimos que ele entendeu as consequências.|First, we make sure they understand the consequences.|D'abord, on s'assure qu'il a compris les conséquences.|首先，确保他明白后果。|먼저 결과를 이해했는지 확인해야죠.
+E se ele entendeu e ainda assim recusa?|And if they understand and still refuse?|Et s'il a compris et refuse quand même ?|如果他明白了还是拒绝呢？|이해했는데도 거부하면요?
+Então respeitamos, mesmo que nos doa.|Then we respect it, even if it hurts us.|Alors on respecte son choix, même si cela nous fait mal.|那我们尊重他，即使我们很难受。|마음이 아파도 존중해야 합니다.
+Isso não contraria o nosso dever de salvar vidas?|Doesn't that go against our duty to save lives?|N'est-ce pas contraire à notre devoir de sauver des vies ?|这不违背我们救人的职责吗？|생명을 구할 의무에 어긋나지 않나요?
+Nosso dever é cuidar, e cuidar também é escutar.|Our duty is to care, and caring also means listening.|Notre devoir est de soigner, et soigner, c'est aussi écouter.|我们的职责是照顾，而照顾也包括倾听。|우리의 의무는 돌보는 것이고, 돌봄은 듣는 것이기도 해요.
+=tratamento|treatment|traitement|治疗|치료
+=dever|duty|devoir|职责|의무
+=consequência|consequence|conséquence|后果|결과
+@O valor do erro|Repórter|2|"Setback" é um contratempo. "Breakthrough" é a grande descoberta.
+Quantas vezes o experimento falhou antes de dar certo?|How many times did the experiment fail before it worked?|Combien de fois l'expérience a-t-elle échoué avant de réussir ?|实验成功之前失败了多少次？|실험이 성공하기 전에 몇 번이나 실패했나요?
+Perdemos a conta depois da centésima.|We lost count after the hundredth.|Nous avons arrêté de compter après la centième.|一百次以后我们就没再数了。|백 번째 이후로는 세지 않았어요.
+O que impediu vocês de desistir?|What kept you from giving up?|Qu'est-ce qui vous a empêchés d'abandonner ?|是什么让你们没有放弃？|포기하지 않은 이유가 뭔가요?
+Cada falha eliminava uma hipótese. Não era tempo perdido.|Each failure ruled out a hypothesis. It wasn't wasted time.|Chaque échec éliminait une hypothèse. Ce n'était pas du temps perdu.|每次失败都排除了一个假设，不算浪费时间。|실패할 때마다 가설이 하나씩 지워졌어요. 헛된 시간이 아니었죠.
+A descoberta veio como vocês esperavam?|Did the discovery come the way you expected?|La découverte est-elle venue comme prévu ?|发现的过程和预期的一样吗？|발견은 예상대로 이루어졌나요?
+De modo algum. Veio de uma amostra que quase jogamos fora.|Not at all. It came from a sample we almost threw away.|Pas du tout. Elle est venue d'un échantillon que nous avons failli jeter.|完全不是，它来自一个差点被扔掉的样本。|전혀요. 거의 버릴 뻔한 시료에서 나왔어요.
+=experimento|experiment|expérience|实验|실험
+=desistir|to give up|abandonner|放弃|포기하다
+=descoberta|discovery|découverte|发现|발견
+@História tem lado?|Aluno|2|"Biased" é tendencioso. "Take it with a grain of salt" = leia com um pé atrás.
+Professora, por que dois livros contam a mesma guerra de formas opostas?|Professor, why do two books tell the same war in opposite ways?|Professeure, pourquoi deux livres racontent-ils la même guerre de façon opposée ?|老师，为什么两本书对同一场战争说法相反？|선생님, 왜 두 책이 같은 전쟁을 반대로 설명해요?
+Porque cada autor escolhe quais fatos merecem destaque.|Because each author chooses which facts deserve attention.|Parce que chaque auteur choisit les faits à mettre en avant.|因为每个作者会选择强调哪些事实。|저자마다 어떤 사실을 강조할지 고르기 때문이에요.
+Então nenhum deles é confiável?|So neither one is reliable?|Alors aucun n'est fiable ?|那都不可靠吗？|그럼 둘 다 믿을 수 없어요?
+Ambos podem ser, se você souber o que cada um deixou de fora.|Both can be, if you know what each one left out.|Les deux peuvent l'être, si tu sais ce que chacun a omis.|都可以是可靠的，只要你知道各自省略了什么。|각각 무엇을 뺐는지 안다면 둘 다 믿을 수 있어요.
+E como eu descubro isso?|And how do I find that out?|Et comment je le découvre ?|我怎么知道呢？|그걸 어떻게 알아내요?
+Lendo os dois e perguntando a quem interessa cada versão.|By reading both and asking who benefits from each version.|En lisant les deux et en te demandant à qui profite chaque version.|两本都读，再问问每个版本对谁有利。|둘 다 읽고 각 이야기가 누구에게 이로운지 물어보세요.
+=guerra|war|guerre|战争|전쟁
+=fato|fact|fait|事实|사실
+=confiável|reliable|fiable|可靠的|믿을 만한
+@Por que ler ficção?|Engenheiro|2|"Put yourself in someone's shoes" = colocar-se no lugar do outro.
+Confesso que não vejo utilidade em ler romances.|I confess I don't see the use in reading novels.|J'avoue que je ne vois pas l'utilité de lire des romans.|我承认，我看不出读小说有什么用。|솔직히 소설을 읽는 게 무슨 쓸모인지 모르겠어요.
+Você já entendeu alguém melhor depois de ouvir a história dele?|Have you ever understood someone better after hearing their story?|Avez-vous déjà mieux compris quelqu'un après avoir entendu son histoire ?|你有没有听了别人的故事后更理解他？|누군가의 이야기를 듣고 그 사람을 더 이해한 적 있어요?
+Claro, isso acontece o tempo todo.|Of course, it happens all the time.|Bien sûr, ça arrive tout le temps.|当然，经常这样。|그럼요, 늘 있는 일이죠.
+Um romance faz isso com pessoas que você jamais conheceria.|A novel does that with people you'd never get to meet.|Un roman fait cela avec des gens que vous ne rencontreriez jamais.|小说让你理解那些永远不会遇见的人。|소설은 절대 만나지 못할 사람들과 그렇게 해 줘요.
+Mas são pessoas inventadas.|But they're made-up people.|Mais ce sont des gens inventés.|可他们是虚构的。|하지만 지어낸 사람들이잖아요.
+As emoções não são. Experimente um conto curto e me diga.|The emotions aren't. Try a short story and tell me.|Les émotions, non. Essayez une nouvelle et dites-moi.|情感不是虚构的，先读一篇短篇再告诉我吧。|감정은 진짜예요. 단편 하나 읽고 말해 주세요.
+=ficção|fiction|fiction|小说作品|픽션
+=emoção|emotion|émotion|情感|감정
+=conto|short story|nouvelle|短篇小说|단편
+@Tempo é relativo?|Amigo|2|"In a nutshell" = resumindo em poucas palavras.
+Você consegue explicar a relatividade sem matemática?|Can you explain relativity without math?|Tu peux expliquer la relativité sans maths ?|你能不用数学解释相对论吗？|수학 없이 상대성 이론을 설명할 수 있어요?
+Em poucas palavras: o tempo não passa igual para todos.|In a nutshell: time doesn't pass the same for everyone.|En deux mots : le temps ne passe pas pareil pour tous.|简单来说：时间对每个人流逝得不一样。|간단히 말하면 시간은 모두에게 똑같이 흐르지 않아요.
+Como naquela aula chata que nunca acaba?|Like that boring class that never ends?|Comme ce cours ennuyeux qui n'en finit pas ?|就像那堂永远上不完的无聊课？|끝나지 않는 지루한 수업처럼요?
+Isso é psicologia! Falo de relógios de verdade em velocidades diferentes.|That's psychology! I mean real clocks at different speeds.|Ça, c'est de la psychologie ! Je parle de vraies horloges à des vitesses différentes.|那是心理学！我说的是速度不同的真实时钟。|그건 심리학이죠! 속도가 다른 진짜 시계 얘기예요.
+E alguém já mediu isso?|And has anyone ever measured that?|Et quelqu'un l'a déjà mesuré ?|有人测量过吗？|누가 실제로 재 봤어요?
+Sim, o sistema do GPS precisa corrigir essa diferença.|Yes, the GPS system has to correct for that difference.|Oui, le système GPS doit corriger cet écart.|有，GPS系统必须修正这个差别。|네, GPS 시스템은 그 차이를 보정해야 해요.
+=velocidade|speed|vitesse|速度|속도
+=medir|to measure|mesurer|测量|재다
+=corrigir|to correct|corriger|修正|바로잡다
+@Defendendo uma tese|Banca examinadora|2|"To what extent...?" pergunta em que medida. Muito comum em provas orais.
+Em que medida seus resultados podem ser generalizados?|To what extent can your results be generalized?|Dans quelle mesure vos résultats sont-ils généralisables ?|您的结果在多大程度上可以推广？|연구 결과를 어느 정도까지 일반화할 수 있습니까?
+Com cautela, já que a amostra veio de uma única região.|With caution, since the sample came from a single region.|Avec prudence, car l'échantillon vient d'une seule région.|需要谨慎，因为样本只来自一个地区。|표본이 한 지역에서만 나왔기 때문에 신중해야 합니다.
+Por que não ampliou a amostra?|Why didn't you broaden the sample?|Pourquoi ne pas avoir élargi l'échantillon ?|为什么没有扩大样本？|왜 표본을 넓히지 않았습니까?
+Preferi aprofundar as entrevistas a multiplicar os dados.|I chose in-depth interviews over a larger data set.|J'ai préféré approfondir les entretiens plutôt que multiplier les données.|我选择深入访谈，而不是增加数据量。|자료를 늘리기보다 심층 면담을 택했습니다.
+E o que mudaria se começasse hoje?|And what would you change if you started today?|Et que changeriez-vous si vous commenciez aujourd'hui ?|如果今天重新开始，您会改变什么？|오늘 다시 시작한다면 무엇을 바꾸시겠습니까?
+Incluiria uma segunda região para comparar os resultados.|I would include a second region to compare the results.|J'inclurais une deuxième région pour comparer les résultats.|我会加入第二个地区来比较结果。|결과를 비교하기 위해 두 번째 지역을 포함하겠습니다.
+=amostra|sample|échantillon|样本|표본
+=entrevista|interview|entretien|访谈|면담
+=ampliar|to broaden|élargir|扩大|넓히다
+@O que é uma vida boa?|Velho amigo|1|"Looking back" = olhando para trás. Abre reflexões sobre a vida.
+Olhando para trás, o que você faria diferente?|Looking back, what would you do differently?|Avec le recul, que ferais-tu différemment ?|回头看，你会有什么不同的选择？|돌아보면 뭘 다르게 하겠어요?
+Teria me preocupado menos com o que os outros pensavam.|I would have worried less about what others thought.|Je me serais moins soucié de ce que pensaient les autres.|我会少在意别人的看法。|남들이 어떻게 생각하는지 덜 신경 썼을 거예요.
+E o que você repetiria sem pensar duas vezes?|And what would you do again without thinking twice?|Et que referais-tu sans hésiter ?|那什么是你会毫不犹豫再做一次的？|망설임 없이 다시 할 일은요?
+Aquela viagem sem dinheiro e sem mapa, com vocês.|That trip with you all, with no money and no map.|Ce voyage sans argent et sans carte, avec vous.|和你们一起那次没钱没地图的旅行。|돈도 지도도 없이 여러분과 떠난 그 여행이요.
+Dormimos na rodoviária e ainda rimos disso!|We slept at the bus station and we still laugh about it!|On a dormi à la gare routière et on en rit encore !|我们睡在汽车站，现在想起来还在笑！|버스 터미널에서 잤는데 아직도 그 얘기로 웃잖아요!
+Talvez uma vida boa seja isso: boas histórias e com quem contar.|Maybe that's a good life: good stories and people to share them with.|Une belle vie, c'est peut-être ça : de belles histoires et des gens avec qui les partager.|也许美好的人生就是这样：有好故事，还有可以分享的人。|좋은 삶이란 그런 건지도 몰라요. 좋은 이야기와 함께 나눌 사람이요.
+=preocupar-se|to worry|se soucier|在意|걱정하다
+=hesitar|to hesitate|hésiter|犹豫|망설이다
+=rodoviária|bus station|gare routière|汽车站|버스 터미널

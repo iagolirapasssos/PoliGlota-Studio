@@ -1,7 +1,7 @@
-// PoliGlota Studio v4.0 — Certification Mock Exams (IELTS/TOEFL, HSK, TOPIK, DELF)
+// PoliGlota Studio — Certification Mock Exams (IELTS/TOEFL, HSK, TOPIK, DELF)
 import { state, saveState, LANGS, addXP } from '../state.js';
-import { playSfx } from '../audio.js';
-import { icon, escapeHtml, renderBreadcrumb } from '../ui.js';
+import { playSfx } from '../speech.js';
+import { icon, escapeHtml, pageHead } from '../ui.js';
 
 export function renderExams(container, lang, examData) {
   const lg = LANGS[lang];
@@ -21,27 +21,16 @@ export function renderExams(container, lang, examData) {
 
     container.innerHTML = `
     <section class="stack">
-      ${renderBreadcrumb([
-        { label: 'Início', href: '#/' },
-        { label: lg.name, href: `#/${lang}` },
-        { label: 'Simulados', href: `#/${lang}/exams` },
-      ])}
+      ${pageHead({ title: 'Simulado', sub: `${examData.name}: ${qs.length} questões comentadas`, back: `#/${lang}/practice`, extra: best !== undefined ? `<span class="badge badge-ok">Melhor: ${best}%</span>` : '' })}
 
-      <div class="card row-between">
-        <div>
-          <h1 style="margin:0">${icon('workspace_premium', 'ms-sm')} ${escapeHtml(examData.name)}</h1>
-          <p class="small text-muted" style="margin:4px 0 0">${qs.length} questões estilo certificação oficial com explicações comentadas.</p>
-        </div>
-        ${best !== undefined ? `<span class="badge badge-ok">Recorde: ${best}%</span>` : ''}
-      </div>
-
+      
       ${finished ? `
       <div class="card text-center stack-sm">
-        <h2 style="margin:0">Resultado Final: ${Math.round((score / qs.length) * 100)}%</h2>
+        <h2 style="margin:0">Resultado: ${Math.round((score / qs.length) * 100)}%</h2>
         <p class="small text-muted">Você acertou ${score} de ${qs.length} questões.</p>
         <div class="row" style="justify-content:center">
           <button type="button" id="retry-exam" class="btn btn-primary">${icon('refresh', 'ms-sm')} Refazer simulado</button>
-          <a href="#/${lang}" class="btn btn-outline">Voltar ao idioma</a>
+          <a href="#/${lang}" class="btn btn-outline">Voltar ao início</a>
         </div>
       </div>` : `
       <div class="card stack-sm">
@@ -74,8 +63,9 @@ export function renderExams(container, lang, examData) {
       chosen = Number(b.dataset.oi);
       const ok = chosen === q.ans;
       if (ok) score++;
-      playSfx(ok ? 'ok' : 'err');
+      playSfx(ok ? 'ok' : 'no');
       render();
+      container.querySelector('#next-ex')?.focus();
     }));
     container.querySelector('#next-ex')?.addEventListener('click', () => {
       if (idx === qs.length - 1) {

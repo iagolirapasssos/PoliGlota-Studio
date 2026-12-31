@@ -1,23 +1,47 @@
-# PoliGlota Studio v4.0
+# PoliGlota Studio
 
-Plataforma web gratuita, **offline-first** e instalável (PWA) para aprender **Inglês (`en`)**, **Chinês Mandarim (`zh`)**, **Coreano (`ko`)** e **Francês (`fr`)**.
+Aprenda **inglês, francês, chinês e coreano** conversando. Grátis, sem cadastro, funciona sem internet e instala como aplicativo.
 
-## Novidades da v4.0
+Abrir: https://iagolirapasssos.github.io/PoliGlota-Studio/
 
-- **100% Offline-First**: CSS próprio sem dependência de Tailwind CDN e `sw.js` fazendo cache completo de HTML, CSS, JS, ícones e todos os arquivos `js/data/*.json`.
-- **Rádios Online & Mídia (`#/media`)**: player ao vivo com **Radio Browser API** (sem chave de API) focado em músicas em inglês, notícias e estações em FR/KO/ZH, além de mini-player persistente no rodapé e curadoria de canais de áudio e vídeo.
-- **Leituras Graduadas & Falsos Cognatos (`#/:lang/readings`)**: textos A1–B2 onde clicar em qualquer palavra abre a **Lupa** com tradução ao vivo.
-- **Simulados de Certificações (`#/:lang/exams`)**: **IELTS/TOEFL (EN)**, **HSK 1–3 (ZH)**, **TOPIK I (KO)** e **DELF A1–B2 (FR)** com explicações comentadas.
-- **Repetição Espaçada Real (SM-2)**: flashcards com notas **Errei / Difícil / Bom / Fácil**, cálculo de intervalo/facilidade e contador de cards pendentes no painel.
-- **Laboratório Unificado (3.779 itens)**: alfabeto, fonética/IPA, Pinyin e tons, radicais Kangxi, Hangul Jamo, blocos CVC, batchim, conjugações, prefixos/sufixos e **ordem animada de traços Hanzi** (`hanzi-writer@3.7.3`) + quadro de caligrafia.
-- **Conversação por Voz (4.800 variações)**: 10 cenários x 120 variações por idioma com **feedback palavra por palavra** (verde/âmbar), filtros (Todas / Pendentes / Concluídas), "Ir para #", **Modo Desafio (ocultar dica)** e progresso salvo.
-- **Quiz Arena (4 modos)**: Múltipla Escolha, Escuta, **Cloze (lacuna)** e **Ditado** (áudio lento + digitação).
-- **Configurações de Voz & Sotaque**: seletor **en-US / en-GB** e **fr-FR / fr-CA**, detector de pacotes de voz instalados, tema escuro padrão, escala `A-/A+`, backup/restauração JSON e gráfico de consistência XP de 7 dias + conquistas.
+## O que tem
 
-## Como publicar no GitHub Pages
+- **217 lições por idioma, do A1 ao C1.** São 200 novas, em 20 assuntos (café, viagem, saúde, trabalho, entrevistas, negociação...), mais os 14 módulos e os 3 diálogos da versão 4.
+- **Lição guiada em quatro passos:** ouvir a conversa, aprender as palavras, treinar e conversar.
+- **Conversa em turnos.** O app fala, o microfone abre na sua vez e a conversa segue sozinha. Dá para falar, montar a frase ou digitar, e trocar de papel.
+- **Correção tolerante:** aceita contrações, números falados e pequenas trocas, e mostra só o que faltou.
+- **Minhas lições:** crie ou cole suas conversas, abra de um arquivo e compartilhe por link.
+- **Acessibilidade:** tamanho e espaçamento do texto, alto contraste, uso sem microfone ou sem som, mais tempo para falar, menos movimento, teclado e leitor de tela.
+- **Praticar:** treino rápido, revisão espaçada, letras e sons, leituras, simulados, dicionário, rádios e vídeos.
 
-O repositório já inclui `.github/workflows/pages.yml`, `.nojekyll` e licença **MIT**. Em **Settings > Pages**, selecione **GitHub Actions** como fonte.
+O progresso fica só no aparelho. Quem usava a versão 4 mantém o que já tinha feito.
+
+A conversa por voz usa o reconhecimento do navegador, que funciona melhor no Chrome e no Edge e costuma precisar de internet. Sem ele, as outras formas de responder continuam disponíveis.
+
+## Acrescentar lições ao curso
+
+O conteúdo fica em `content/*.txt`, com o formato explicado em [content/LEIA-ME.md](content/LEIA-ME.md).
+
+```bash
+pip install pypinyin
+python3 scripts/build_course.py   # gera js/data/course_*.json
+npm install && npm test           # confere tudo
+```
+
+Ao mudar arquivos do app, troque o número de `VERSION` em `sw.js` para quem já instalou receber a novidade.
+
+## Estrutura
+
+| Pasta | O que guarda |
+| --- | --- |
+| `content/` | Texto das lições nos cinco níveis |
+| `js/views/` | Telas |
+| `js/chat.js`, `js/speech.js`, `js/compare.js` | Conversa, voz e correção |
+| `js/data/` | Dados gerados e material de consulta |
+| `scripts/`, `tests/` | Gerador do curso e testes |
+
+Não há etapa de montagem: `python3 -m http.server` na pasta já abre o app. O site é atualizado pelo workflow `pages.yml` a cada mudança na `main`.
 
 ## Licença
 
-MIT
+MIT. Fontes em [fonts/LICENCAS.md](fonts/LICENCAS.md). Traços do chinês: [Hanzi Writer](https://hanziwriter.org) (MIT).

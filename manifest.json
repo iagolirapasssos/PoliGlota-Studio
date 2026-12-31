@@ -1,18 +1,16 @@
 {
-  "name": "PoliGlota Studio — Inglês, Chinês, Coreano e Francês",
+  "name": "PoliGlota Studio",
   "short_name": "PoliGlota",
-  "description": "Plataforma web gratuita e offline-first para aprender inglês, chinês mandarim, coreano e francês com 56 módulos, 3.873 itens no Laboratório, 4.800 conversas por voz, rádios ao vivo, leituras graduadas, SM-2 e simulados.",
+  "description": "Inglês, francês, chinês e coreano com mais de 200 lições por idioma, conversas por voz e revisão. Grátis e funciona sem internet.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "theme_color": "#0b1120",
-  "background_color": "#020617",
+  "theme_color": "#f2f5f1",
+  "background_color": "#f2f5f1",
   "lang": "pt-BR",
   "categories": [
     "education",
-    "languages",
-    "music"
+    "languages"
   ],
   "icons": [
     {
@@ -33,5 +31,6 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "id": "./index.html"
 }

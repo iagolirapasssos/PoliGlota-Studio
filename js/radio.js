@@ -115,7 +115,7 @@ export function updateRadioBar() {
   if (meta) meta.textContent = `${currentStation.country || 'INTL'} · ${currentStation.tag || 'música'}`;
   if (toggle) {
     const paused = !audioEl || audioEl.paused;
-    toggle.innerHTML = `<span class="ms ms-sm">${paused ? 'play_arrow' : 'pause'}</span> ${paused ? 'Tocar' : 'Pausar'}`;
+    toggle.innerHTML = `<span class="ms ms-sm" aria-hidden="true">${paused ? 'play_arrow' : 'pause'}</span> ${paused ? 'Tocar' : 'Pausar'}`;
   }
 }
 

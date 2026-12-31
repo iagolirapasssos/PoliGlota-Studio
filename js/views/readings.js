@@ -1,6 +1,6 @@
-// PoliGlota Studio v4.0 — Graded Readings (click-any-word lookup) & False Cognates
+// PoliGlota Studio — Graded Readings (click-any-word lookup) & False Cognates
 import { LANGS } from '../state.js';
-import { icon, escapeHtml, renderBreadcrumb, openMagnifier } from '../ui.js';
+import { icon, escapeHtml, pageHead, openMagnifier } from '../ui.js';
 import { lookupWord } from '../dictionary.js';
 
 export function renderReadings(container, lang, readings = [], cognates = []) {
@@ -11,14 +11,14 @@ export function renderReadings(container, lang, readings = [], cognates = []) {
     if (lang === 'zh') {
       return [...txt].map((ch) =>
         /[\u4e00-\u9fff]/.test(ch)
-          ? `<span class="read-word" data-w="${escapeHtml(ch)}">${escapeHtml(ch)}</span>`
+          ? `<span class="read-word" role="button" tabindex="0" data-w="${escapeHtml(ch)}">${escapeHtml(ch)}</span>`
           : escapeHtml(ch)
       ).join('');
     }
     return txt.split(/(\s+)/).map((tok) => {
       const clean = tok.replace(/[.,!?;:"'()]/g, '');
       return clean && !/^\s+$/.test(tok)
-        ? `<span class="read-word" data-w="${escapeHtml(clean)}">${escapeHtml(tok)}</span>`
+        ? `<span class="read-word" role="button" tabindex="0" data-w="${escapeHtml(clean)}">${escapeHtml(tok)}</span>`
         : escapeHtml(tok);
     }).join('');
   }
@@ -26,22 +26,12 @@ export function renderReadings(container, lang, readings = [], cognates = []) {
   function render() {
     container.innerHTML = `
     <section class="stack">
-      ${renderBreadcrumb([
-        { label: 'Início', href: '#/' },
-        { label: lg.name, href: `#/${lang}` },
-        { label: 'Leituras & Falsos Cognatos', href: `#/${lang}/readings` },
-      ])}
+      ${pageHead({ title: 'Leituras', sub: 'Toque em qualquer palavra para ver o que ela significa', back: `#/${lang}/practice` })}
 
-      <div class="card row-between">
-        <div>
-          <h1 style="margin:0">${icon('article', 'ms-sm')} Leituras Graduadas & Falsos Cognatos</h1>
-          <p class="small text-muted" style="margin:4px 0 0">Clique em qualquer palavra do texto para abrir a Lupa e buscar a tradução.</p>
+      <div class="chips">
+          <button type="button" class="chip r-tab ${tab === 'readings' ? 'active' : ''}" data-t="readings">Textos</button>
+          <button type="button" class="chip r-tab ${tab === 'cognates' ? 'active' : ''}" data-t="cognates">Falsos cognatos</button>
         </div>
-        <div class="row">
-          <button type="button" class="chip r-tab ${tab === 'readings' ? 'active' : ''}" data-t="readings">Leituras (${readings.length})</button>
-          <button type="button" class="chip r-tab ${tab === 'cognates' ? 'active' : ''}" data-t="cognates">Falsos Cognatos (${cognates.length})</button>
-        </div>
-      </div>
 
       ${tab === 'readings' ? `
       <div class="stack">
@@ -59,7 +49,7 @@ export function renderReadings(container, lang, readings = [], cognates = []) {
             </div>
             <p class="dialogue-display font-native" style="line-height:1.85;margin:6px 0">${clickableText(r.text)}</p>
             <details class="card-soft">
-              <summary class="small" style="cursor:pointer;font-weight:700">Ver tradução em português</summary>
+              <summary class="small" style="cursor:pointer;font-weight:700">Tradução</summary>
               <p class="small text-muted" style="margin:8px 0 0">${escapeHtml(r.pt)}</p>
             </details>
           </div>`).join('')}
@@ -69,10 +59,10 @@ export function renderReadings(container, lang, readings = [], cognates = []) {
           <div class="card stack-sm">
             <div class="row-between">
               <div class="word-display font-native" style="font-weight:800">${escapeHtml(c.word)}</div>
-              <button type="button" class="btn btn-outline btn-sm btn-icon speak-btn" data-speak="${escapeHtml(c.word)}">${icon('volume_up', 'ms-sm')}</button>
+              <button type="button" class="btn btn-outline btn-sm btn-icon speak-btn" data-speak="${escapeHtml(c.word)}" aria-label="Ouvir ${escapeHtml(c.word)}">${icon('volume_up', 'ms-sm')}</button>
             </div>
             <div class="small text-err"><strong>Parece:</strong> ${escapeHtml(c.looksLike)}</div>
-            <div class="small text-ok"><strong>Na verdade significa:</strong> ${escapeHtml(c.real)}</div>
+            <div class="small text-ok"><strong>Quer dizer:</strong> ${escapeHtml(c.real)}</div>
             <div class="tiny text-soft">${escapeHtml(c.correctPt)}</div>
           </div>`).join('')}
       </div>`}
@@ -80,11 +70,12 @@ export function renderReadings(container, lang, readings = [], cognates = []) {
 
     container.querySelectorAll('.r-tab').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.t; render(); }));
     container.querySelectorAll('.read-word').forEach((el) => {
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
       el.addEventListener('click', async () => {
         const w = el.dataset.w;
-        openMagnifier({ native: w, roman: 'Buscando tradução...', pt: '', lang });
+        openMagnifier({ native: w, roman: 'Procurando...', pt: '', lang });
         const res = await lookupWord(w, lang);
-        openMagnifier({ native: w, roman: res.phonetic || '', pt: res.translation || 'Sem tradução offline', lang });
+        openMagnifier({ native: w, roman: res.phonetic || '', pt: res.translation || 'Sem tradução agora. Confira a internet.', lang });
       });
     });
   }
