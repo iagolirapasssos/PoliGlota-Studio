@@ -355,10 +355,10 @@ html.dark .btn-hero { background: var(--bg); color: var(--text); }
 .score { color: var(--soft); font-size: .9rem; font-weight: 600; white-space: nowrap; }
 .score:empty { display: none !important; }
 .score .ms { color: var(--star); margin-right: 3px; }
-.rate { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 16px; background: var(--surface); border-radius: var(--r); }
-.unit .rate { margin: 0 14px; padding: 14px 0; border-top: 1px solid var(--line); border-radius: 0; }
-.rate fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-.rate legend { font-weight: 700; padding: 0; margin: 0 auto 4px; }
+.rating { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 16px; background: var(--surface); border-radius: var(--r); }
+.unit .rating { margin: 0 14px; padding: 14px 0; border-top: 1px solid var(--line); border-radius: 0; }
+.rating fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.rating legend { font-weight: 700; padding: 0; margin: 0 auto 4px; }
 .stars { display: flex; justify-content: center; }
 .stars label { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; color: var(--soft); font-size: 1.25rem; }
 .stars label.on { color: var(--star); }

@@ -136,13 +136,13 @@ assert.equal(state.chatDone[`en:${lesson.id}:${mySide(lesson)}`], 100, 'conversa
 
 // Dar nota no fim da lição
 $('.stars input[value="4"]').click();
-await until(() => /Obrigado/.test($('.rate').textContent), 'nota enviada');
+await until(() => /Obrigado/.test($('.rating').textContent), 'nota enviada');
 assert.equal(relay.events.length, 1);
 await visit('#/en/learn');
 $('[data-level="A1"]').click();
 assert.match($(`[data-score="en:l:${lesson.id}"]`).textContent, /4,0 \(1\)/);
-assert($('.unit .rate'), 'módulo começado pode receber nota');
-$('.unit .rate input[value="5"]').click();
+assert($('.unit .rating'), 'módulo começado pode receber nota');
+$('.unit .rating input[value="5"]').click();
 await until(() => scoreOf(`en:u:${lesson.unit}`).count === 1, 'nota do módulo');
 await until(() => /5,0 \(1\)/.test($(`[data-score="en:u:${lesson.unit}"]`).textContent), 'média do módulo na tela');
 

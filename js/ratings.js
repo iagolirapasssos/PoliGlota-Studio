@@ -167,7 +167,7 @@ export function rateHtml(key, what) {
   if (state.ratingsOff) return '';
   const mine = myRating(key);
   const name = `nota-${++serial}`;
-  return `<form class="rate" data-rate="${escapeHtml(key)}">
+  return `<form class="rating" data-rate="${escapeHtml(key)}">
     <fieldset>
       <legend>${mine ? 'Sua nota para' : 'Que nota você dá para'} ${escapeHtml(what)}${mine ? '' : '?'}</legend>
       <div class="stars">${[1, 2, 3, 4, 5].map((n) => `<label class="${n <= mine ? 'on' : ''}"><input type="radio" name="${name}" value="${n}" ${n === mine ? 'checked' : ''} aria-label="${n} de 5, ${WORDS[n].toLowerCase()}">${icon('star')}</label>`).join('')}</div>
