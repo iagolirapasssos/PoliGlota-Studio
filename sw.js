@@ -1,82 +1,34 @@
-// PoliGlota Studio v4.0 — Offline-First Service Worker (caches ALL assets & JSON data)
-const CACHE_NAME = 'poliglota-studio-v4-2-0';
-
-const CORE_ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './favicon.svg',
-  './icon-192.png',
-  './icon-512.png',
-  './css/styles.css',
-  './js/app.js',
-  './js/state.js',
-  './js/audio.js',
-  './js/dictionary.js',
-  './js/radio.js',
-  './js/router.js',
-  './js/ui.js',
-  './js/views/dashboard.js',
-  './js/views/language.js',
-  './js/views/unit.js',
-  './js/views/dialogues.js',
-  './js/views/dictionary.js',
-  './js/views/lab.js',
-  './js/views/flashcards.js',
-  './js/views/quiz.js',
-  './js/views/progress.js',
-  './js/views/settings.js',
-  './js/views/roadmap.js',
-  './js/views/conversation.js',
-  './js/views/readings.js',
-  './js/views/exams.js',
-  './js/views/media.js',
-  './js/data/en.json',
-  './js/data/zh.json',
-  './js/data/ko.json',
-  './js/data/fr.json',
-  './js/data/conv_en.json',
-  './js/data/conv_zh.json',
-  './js/data/conv_ko.json',
-  './js/data/conv_fr.json',
-  './js/data/lab_en.json',
-  './js/data/lab_zh.json',
-  './js/data/lab_ko.json',
-  './js/data/lab_fr.json',
-  './js/data/readings.json',
-  './js/data/cognates.json',
-  './js/data/exams.json',
-  './js/data/media.json',
+// PoliGlota Studio 5 — guarda o app inteiro para funcionar sem internet
+const VERSION = 'poliglota-5.0.0';
+const ASSETS = [
+  './', './index.html', './manifest.json', './favicon.svg', './icon-192.png', './icon-512.png', './css/styles.css',
+  './fonts/icons.woff2', './fonts/atkinson.woff2', './fonts/bricolage.woff2',
+  ...['app', 'state', 'content', 'router', 'ui', 'a11y', 'speech', 'compare', 'chat', 'exercise', 'radio', 'dictionary'].map((f) => `./js/${f}.js`),
+  ...['home', 'learn', 'lesson', 'talk', 'practice', 'quiz', 'flashcards', 'mine', 'progress', 'settings', 'lab', 'readings', 'exams', 'dictionary', 'media'].map((f) => `./js/views/${f}.js`),
+  ...['en', 'fr', 'zh', 'ko'].flatMap((l) => [`./js/data/${l}.json`, `./js/data/course_${l}.json`, `./js/data/lab_${l}.json`]),
+  ...['readings', 'cognates', 'exams', 'media'].map((f) => `./js/data/${f}.json`),
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
-  );
+  // cache: 'reload' evita guardar arquivos velhos do cache do navegador numa versão nova.
+  event.waitUntil(caches.open(VERSION)
+    .then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' }))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
+  event.waitUntil(caches.keys()
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('poliglota-') && k !== VERSION).map((k) => caches.delete(k))))
+    .then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin) return;
-  event.respondWith(
-    caches.match(event.request).then((cached) =>
-      cached ||
-      fetch(event.request).then((res) => {
-        if (res && res.status === 200) {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        }
-        return res;
-      })
-    )
-  );
+  const { request } = event;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  // Páginas: tenta a rede para receber versões novas; sem internet, usa a cópia.
+  if (request.mode === 'navigate') {
+    event.respondWith(fetch(request).catch(() => caches.match('./index.html')));
+    return;
+  }
+  event.respondWith(caches.open(VERSION).then(async (c) => (await c.match(request)) || fetch(request)));
 });

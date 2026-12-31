@@ -1,5 +1,6 @@
-// PoliGlota Studio v4.0 — UI Helpers (Material Symbols, Zero Emojis, Lupa, Modal, Toast)
-import { speakText, speakSlow } from './audio.js';
+// PoliGlota Studio — peças de interface (ícones Material Symbols, janela, lupa, avisos)
+import { speakText, speakSlow } from './speech.js';
+import { state } from './state.js';
 
 export function icon(name, cls = 'ms-md') {
   return `<span class="ms ${cls}" aria-hidden="true">${name}</span>`;
@@ -30,17 +31,38 @@ export function showToast(msg, type = 'info') {
   el.className = `toast ${type}`;
   el.textContent = msg;
   container.appendChild(el);
-  setTimeout(() => { el.remove(); }, 2800);
+  setTimeout(() => { el.remove(); }, state.moreTime ? 7000 : 3200);
 }
 
-export function renderBreadcrumb(items) {
-  return `<nav class="breadcrumb" aria-label="Navegação">${items
-    .map((it, idx) =>
-      idx === items.length - 1
-        ? `<span>${escapeHtml(it.label)}</span>`
-        : `<a href="${it.href}">${escapeHtml(it.label)}</a> ${icon('chevron_right', 'ms-sm')}`
-    )
-    .join(' ')}</nav>`;
+/** Título de página com o caminho de volta. */
+export function pageHead({ title, sub = '', back = null, extra = '' }) {
+  return `<header class="page-head">
+    ${back ? `<a class="icon-btn" href="${back}" aria-label="Voltar">${icon('arrow_back')}</a>` : ''}
+    <div class="page-head-text"><h1>${escapeHtml(title)}</h1>${sub ? `<p>${escapeHtml(sub)}</p>` : ''}</div>
+    ${extra}
+  </header>`;
+}
+
+/** Frase no idioma estudado, com romanização e tradução. */
+export function phrase(item, lang, { pt = true, size = '' } = {}) {
+  return `<div class="phrase ${size}">
+    <div class="native" lang="${LANG_TAG[lang]}">${escapeHtml(item.native)}</div>
+    ${item.roman ? `<div class="roman">${escapeHtml(item.roman)}</div>` : ''}
+    ${pt ? `<div class="pt">${escapeHtml(item.pt)}</div>` : ''}
+  </div>`;
+}
+export const LANG_TAG = { en: 'en', fr: 'fr', zh: 'zh-Hans', ko: 'ko' };
+
+export const speakBtn = (text, label = 'Ouvir') =>
+  `<button type="button" class="icon-btn speak-btn" data-speak="${escapeHtml(text)}" aria-label="${label}: ${escapeHtml(text)}">${icon('volume_up')}</button>`;
+
+export function ring(value, goal, label) {
+  const pct = Math.min(1, goal ? value / goal : 0);
+  const c = 2 * Math.PI * 26;
+  return `<svg class="ring" viewBox="0 0 64 64" role="img" aria-label="${escapeHtml(label)}">
+    <circle cx="32" cy="32" r="26"></circle>
+    <circle class="ring-on" cx="32" cy="32" r="26" stroke-dasharray="${(c * pct).toFixed(1)} ${c.toFixed(1)}"></circle>
+  </svg>`;
 }
 
 export function renderPagination(page, totalPages) {
@@ -52,36 +74,53 @@ export function renderPagination(page, totalPages) {
   </div>`;
 }
 
-// Generic Modal
+// Janela: guarda o foco, fecha com Esc e devolve o foco a quem abriu
+let lastFocus = null;
+function openLayer(ov) {
+  lastFocus = document.activeElement;
+  ov.classList.add('open');
+  document.getElementById('shell')?.setAttribute('inert', '');
+  (ov.querySelector('[autofocus]') || ov.querySelector('button, input, select, textarea, a[href]'))?.focus();
+}
+function closeLayer(ov) {
+  if (!ov?.classList.contains('open')) return;
+  ov.classList.remove('open');
+  document.getElementById('shell')?.removeAttribute('inert');
+  if (lastFocus?.isConnected) lastFocus.focus();
+}
+export function closeAll() { document.querySelectorAll('.overlay.open').forEach(closeLayer); }
+
 let modalCb = null;
 export function initModal() {
   const ov = document.getElementById('modal-overlay');
-  const cancel = document.getElementById('modal-cancel');
-  const confirm = document.getElementById('modal-confirm');
-  if (!ov) return;
-  cancel?.addEventListener('click', closeModal);
-  confirm?.addEventListener('click', () => {
+  document.getElementById('modal-cancel').addEventListener('click', closeModal);
+  document.getElementById('modal-confirm').addEventListener('click', () => {
     const fn = modalCb;
+    if (fn && fn() === false) return;
     closeModal();
-    if (fn) fn();
   });
   ov.addEventListener('click', (e) => { if (e.target === ov) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
 }
 
-export function openModal({ title, desc, extraHtml = '', confirmText = 'Confirmar', onConfirm = null }) {
-  const ov = document.getElementById('modal-overlay');
-  if (!ov) return;
-  document.getElementById('modal-title').textContent = title || '';
-  document.getElementById('modal-desc').textContent = desc || '';
+export function openModal({ title, desc = '', extraHtml = '', confirmText = 'Confirmar', cancelText = 'Cancelar', danger = false, onConfirm = null }) {
+  document.getElementById('modal-title').textContent = title;
+  const d = document.getElementById('modal-desc');
+  d.textContent = desc;
+  d.hidden = !desc;
   document.getElementById('modal-extra').innerHTML = extraHtml;
   const confirm = document.getElementById('modal-confirm');
   confirm.textContent = confirmText;
+  confirm.className = `btn ${danger ? 'btn-err' : 'btn-primary'}`;
+  const cancel = document.getElementById('modal-cancel');
+  cancel.textContent = cancelText;
+  cancel.hidden = !cancelText;
   modalCb = onConfirm;
-  ov.classList.add('open');
+  openLayer(document.getElementById('modal-overlay'));
+  return document.getElementById('modal-extra');
 }
-
 export function closeModal() {
-  document.getElementById('modal-overlay')?.classList.remove('open');
+  closeLayer(document.getElementById('modal-overlay'));
   modalCb = null;
 }
 
@@ -97,8 +136,8 @@ export function initMagnifier() {
   const normBtn = document.getElementById('mag-speak-normal');
   if (!ov) return;
 
-  close?.addEventListener('click', () => ov.classList.remove('open'));
-  ov.addEventListener('click', (e) => { if (e.target === ov) ov.classList.remove('open'); });
+  close?.addEventListener('click', () => closeLayer(ov));
+  ov.addEventListener('click', (e) => { if (e.target === ov) closeLayer(ov); });
   range?.addEventListener('input', (e) => {
     const v = Number(e.target.value);
     if (label) label.textContent = `${v.toFixed(1)}x`;
@@ -134,5 +173,5 @@ export function openMagnifier({ native, roman = '', pt = '', lang = 'en' }) {
       wrap.style.display = 'none';
     }
   }
-  ov.classList.add('open');
+  if (!ov.classList.contains('open')) openLayer(ov);
 }

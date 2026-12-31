@@ -1,140 +1,76 @@
-// PoliGlota Studio v4.0 — Settings (Voice Pack Detector, Accent Selector, Theme, Scale, Backup)
-import { state, saveState, applyThemeAndScale, exportBackup, importBackup, resetProgress } from '../state.js';
-import { getVoiceStatus, speakText } from '../audio.js';
-import { icon, renderBreadcrumb, showToast, openModal } from '../ui.js';
+// Ajustes
+import { state, saveState, applyThemeAndScale, exportBackup, importBackup, resetProgress, dayKey } from '../state.js';
+import { getVoiceStatus, speakText } from '../speech.js';
+import { a11yHtml, wireA11y } from '../a11y.js';
+import { icon, pageHead, showToast, openModal } from '../ui.js';
 
-export function renderSettings(container) {
-  const vs = getVoiceStatus();
+const TEST = { en: 'Hello! Nice to meet you.', fr: 'Bonjour ! Enchanté.', zh: '你好！很高兴认识你。', ko: '안녕하세요! 만나서 반가워요.' };
 
-  container.innerHTML = `
-  <section class="stack">
-    ${renderBreadcrumb([{ label: 'Início', href: '#/' }, { label: 'Configurações', href: '#/settings' }])}
+export function renderSettings(root) {
+  const voices = getVoiceStatus();
+  const missing = [['en', 'inglês'], ['fr', 'francês'], ['zh', 'chinês'], ['ko', 'coreano']].filter(([k]) => !voices[k]).map(([, n]) => n);
+  const opts = (list, cur) => list.map(([v, t]) => `<option value="${v}" ${String(cur) === String(v) ? 'selected' : ''}>${t}</option>`).join('');
+  const row = (name, sub, control) => `<label class="switch-row"><span><strong>${name}</strong>${sub ? `<small>${sub}</small>` : ''}</span>${control}</label>`;
 
-    <div class="card stack-sm">
-      <h1 style="margin:0">${icon('settings', 'ms-sm')} Configurações e Acessibilidade</h1>
-      <p class="small text-muted" style="margin:0">Personalize tema, tamanho da escrita, sotaque e confira os pacotes de voz do seu dispositivo.</p>
-    </div>
-
-    <div class="grid grid-2">
-      <div class="card stack-sm">
-        <h3 style="margin:0">${icon('palette', 'ms-sm')} Aparência e Leitura</h3>
-        <label class="row-between card-soft" style="cursor:pointer">
-          <span class="small" style="font-weight:700">Tema escuro (padrão)</span>
-          <input type="checkbox" id="set-dark" ${state.darkMode ? 'checked' : ''} style="width:18px;height:18px" />
-        </label>
-        <div class="card-soft">
-          <div class="row-between mb-2">
-            <span class="small" style="font-weight:700">Escala das palavras (A- / A+)</span>
-            <span id="set-scale-lbl" class="small text-soft">${Number(state.fontScale || 1.25).toFixed(2)}x</span>
-          </div>
-          <input type="range" id="set-scale" min="0.9" max="1.9" step="0.05" value="${state.fontScale || 1.25}" style="width:100%" />
-        </div>
-        <div class="card-soft">
-          <div class="row-between mb-2">
-            <span class="small" style="font-weight:700">Velocidade normal de fala</span>
-            <span id="set-rate-lbl" class="small text-soft">${Number(state.speechRate || 0.95).toFixed(2)}x</span>
-          </div>
-          <input type="range" id="set-rate" min="0.5" max="1.3" step="0.05" value="${state.speechRate || 0.95}" style="width:100%" />
-        </div>
+  root.innerHTML = `
+    <section class="stack narrow">
+      ${pageHead({ title: 'Ajustes', back: state.lang ? `#/${state.lang}/progress` : '#/' })}
+      <h2 class="mini">Estudo</h2>
+      <div class="settings-list">
+        ${row('Meta por dia', 'Uma lição vale 30 pontos', `<select class="input" data-set="dailyGoal">${opts([[20, '20 pontos'], [40, '40 pontos'], [80, '80 pontos'], [120, '120 pontos']], state.dailyGoal)}</select>`)}
+        ${row('Mãos livres', 'O microfone abre sozinho na conversa', `<input type="checkbox" class="switch" data-set="handsFree" ${state.handsFree ? 'checked' : ''}>`)}
+        ${row('Pinyin e romanização', 'Pronúncia do chinês e do coreano em letras latinas', `<input type="checkbox" class="switch" data-set="showRoman" ${state.showRoman ? 'checked' : ''}>`)}
+        ${row('Tema', '', `<select class="input" data-set="theme">${opts([['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Escuro']], state.theme)}</select>`)}
       </div>
-
-      <div class="card stack-sm">
-        <h3 style="margin:0">${icon('record_voice_over', 'ms-sm')} Sotaques & Pacotes de Voz</h3>
-        <div class="card-soft row-between">
-          <span class="small" style="font-weight:700">Sotaque de Inglês</span>
-          <select id="set-accent-en" class="input" style="width:auto">
-            <option value="en-US" ${state.accentEn === 'en-US' ? 'selected' : ''}>EUA (en-US)</option>
-            <option value="en-GB" ${state.accentEn === 'en-GB' ? 'selected' : ''}>Reino Unido (en-GB)</option>
-          </select>
-        </div>
-        <div class="card-soft row-between">
-          <span class="small" style="font-weight:700">Sotaque de Francês</span>
-          <select id="set-accent-fr" class="input" style="width:auto">
-            <option value="fr-FR" ${state.accentFr === 'fr-FR' ? 'selected' : ''}>França (fr-FR)</option>
-            <option value="fr-CA" ${state.accentFr === 'fr-CA' ? 'selected' : ''}>Canadá (fr-CA)</option>
-          </select>
-        </div>
-        <div class="card-soft stack-sm" style="gap:6px">
-          <div class="small" style="font-weight:800">Diagnóstico de vozes instaladas (${vs.total}):</div>
-          <div class="row">
-            ${[['en', 'EN'], ['zh', 'ZH'], ['ko', 'KO'], ['fr', 'FR']].map(([k, lbl]) => `
-              <span class="badge ${vs[k] ? 'badge-ok' : 'badge-warn'}">${lbl}: ${vs[k] ? 'OK' : 'Ausente'}</span>
-            `).join('')}
-          </div>
-          ${(!vs.zh || !vs.ko) ? `<div class="tiny text-warn">Alguns pacotes de voz (ex.: ZH/KO) não foram detectados neste dispositivo. Instale o idioma nas configurações do sistema ou use Chrome/Edge.</div>` : ''}
-          <div class="row mt-1">
-            <button type="button" class="btn btn-outline btn-sm test-v" data-l="en" data-t="Hello, welcome to PoliGlota Studio!">Testar EN</button>
-            <button type="button" class="btn btn-outline btn-sm test-v" data-l="zh" data-t="你好，欢迎学习中文！">Testar ZH</button>
-            <button type="button" class="btn btn-outline btn-sm test-v" data-l="ko" data-t="안녕하세요, 반갑습니다!">Testar KO</button>
-            <button type="button" class="btn btn-outline btn-sm test-v" data-l="fr" data-t="Bonjour et bienvenue !">Testar FR</button>
-          </div>
-        </div>
+      <h2 class="mini">Voz</h2>
+      <div class="settings-list">
+        ${row('Velocidade', '', `<select class="input" data-set="speechRate">${opts([[0.7, 'Devagar'], [0.85, 'Calma'], [0.95, 'Normal'], [1.1, 'Rápida']], state.speechRate)}</select>`)}
+        ${row('Inglês', '', `<select class="input" data-set="accentEn">${opts([['en-US', 'Estados Unidos'], ['en-GB', 'Reino Unido']], state.accentEn)}</select>`)}
+        ${row('Francês', '', `<select class="input" data-set="accentFr">${opts([['fr-FR', 'França'], ['fr-CA', 'Canadá']], state.accentFr)}</select>`)}
+        <div class="switch-row"><span><strong>Testar a voz</strong><small>${missing.length ? `Este aparelho não tem voz em ${missing.join(', ')}. Instale o idioma nas configurações do sistema.` : 'Todas as vozes estão instaladas'}</small></span>
+          <span class="chips">${Object.keys(TEST).map((k) => `<button type="button" class="chip" data-test="${k}">${k.toUpperCase()}</button>`).join('')}</span></div>
       </div>
-    </div>
-
-    <div class="card stack-sm">
-      <h3 style="margin:0">${icon('save', 'ms-sm')} Backup do Progresso</h3>
-      <div class="row">
-        <button type="button" id="btn-export" class="btn btn-primary btn-sm">${icon('download', 'ms-sm')} Exportar JSON</button>
-        <label class="btn btn-outline btn-sm" style="cursor:pointer">
-          ${icon('upload', 'ms-sm')} Importar JSON
-          <input type="file" id="inp-import" accept="application/json" style="display:none" />
-        </label>
-        <button type="button" id="btn-reset" class="btn btn-outline btn-sm" style="color:var(--err);border-color:var(--err)">${icon('delete_forever', 'ms-sm')} Zerar progresso</button>
+      <h2 class="mini">Acessibilidade</h2>
+      ${a11yHtml()}
+      <h2 class="mini">Seus dados</h2>
+      <p class="small">Tudo fica só neste aparelho. Baixe uma cópia para levar a outro.</p>
+      <div class="actions">
+        <button type="button" class="btn btn-soft" data-export>${icon('download')} Baixar cópia</button>
+        <label class="btn btn-soft">${icon('upload')} Abrir cópia<input type="file" accept="application/json,.json" class="sr-only" data-import></label>
+        <button type="button" class="btn btn-ghost-err" data-reset>${icon('delete')} Zerar progresso</button>
       </div>
-    </div>
-  </section>`;
+      <p class="credits small">PoliGlota Studio 5. Dicionário: Free Dictionary API, Wiktionary, Datamuse e MyMemory. Rádios: Radio Browser. Traços: Hanzi Writer.</p>
+    </section>`;
 
-  container.querySelector('#set-dark')?.addEventListener('change', (e) => {
-    state.darkMode = e.target.checked;
+  wireA11y(root);
+  root.querySelectorAll('[data-set]').forEach((el) => el.addEventListener('change', () => {
+    const k = el.dataset.set;
+    state[k] = el.type === 'checkbox' ? el.checked : typeof state[k] === 'number' ? Number(el.value) : el.value;
     saveState();
     applyThemeAndScale();
+  }));
+  root.querySelectorAll('[data-test]').forEach((b) => b.addEventListener('click', () => {
+    if (!speakText(TEST[b.dataset.test], b.dataset.test)) showToast('Este navegador não fala textos em voz alta.', 'warn');
+  }));
+  root.querySelector('[data-export]').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([exportBackup()], { type: 'application/json' }));
+    Object.assign(document.createElement('a'), { href: url, download: `poliglota-${dayKey()}.json` }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
   });
-  container.querySelector('#set-scale')?.addEventListener('input', (e) => {
-    state.fontScale = Number(e.target.value);
-    container.querySelector('#set-scale-lbl').textContent = `${state.fontScale.toFixed(2)}x`;
-    saveState();
-    applyThemeAndScale();
-  });
-  container.querySelector('#set-rate')?.addEventListener('input', (e) => {
-    state.speechRate = Number(e.target.value);
-    container.querySelector('#set-rate-lbl').textContent = `${state.speechRate.toFixed(2)}x`;
-    saveState();
-  });
-  container.querySelector('#set-accent-en')?.addEventListener('change', (e) => { state.accentEn = e.target.value; saveState(); showToast('Sotaque inglês atualizado.', 'ok'); });
-  container.querySelector('#set-accent-fr')?.addEventListener('change', (e) => { state.accentFr = e.target.value; saveState(); showToast('Sotaque francês atualizado.', 'ok'); });
-  container.querySelectorAll('.test-v').forEach((b) => b.addEventListener('click', () => speakText(b.dataset.t, b.dataset.l)));
-
-  container.querySelector('#btn-export')?.addEventListener('click', () => {
-    const blob = new Blob([exportBackup()], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'poliglota-studio-backup.json';
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast('Backup exportado!', 'ok');
-  });
-
-  container.querySelector('#inp-import')?.addEventListener('change', async (e) => {
-    const file = e.target.files?.[0];
+  root.querySelector('[data-import]').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
     if (!file) return;
-    try {
-      const text = await file.text();
-      importBackup(text);
-      showToast('Backup importado com sucesso!', 'ok');
-      renderSettings(container);
-    } catch {
-      showToast('Arquivo JSON inválido.', 'err');
-    }
-  });
-
-  container.querySelector('#btn-reset')?.addEventListener('click', () => {
+    const text = await file.text();
     openModal({
-      title: 'Zerar todo o progresso?',
-      desc: 'Esta ação remove XP, módulos concluídos, flashcards SM-2 e histórico de conversas.',
-      confirmText: 'Sim, zerar',
-      onConfirm: () => { resetProgress(); showToast('Progresso zerado.', 'info'); renderSettings(container); },
+      title: 'Trocar pelos dados da cópia?', desc: 'O progresso e as lições deste aparelho dão lugar aos do arquivo.', confirmText: 'Trocar', danger: true,
+      onConfirm: () => {
+        try { importBackup(text); showToast('Cópia aberta.', 'ok'); setTimeout(() => renderSettings(root)); } catch { showToast('Este arquivo não é uma cópia do PoliGlota.', 'err'); }
+      },
     });
+    e.target.value = '';
   });
+  root.querySelector('[data-reset]').addEventListener('click', () => openModal({
+    title: 'Zerar o progresso?', desc: 'Apaga pontos, lições concluídas, revisão e conversas de todos os idiomas. As lições que você criou ficam.', confirmText: 'Zerar', danger: true,
+    onConfirm: () => { resetProgress(); showToast('Progresso zerado.'); },
+  }));
 }

@@ -1,151 +1,63 @@
-// PoliGlota Studio v4.0 — Quiz Arena (5 Modes: Multiple Choice, Listening, Sentence, Cloze, Dictation)
-import { LANGS, addXP } from '../state.js';
-import { speakText, speakSlow, playSfx } from '../audio.js';
-import { icon, escapeHtml, shuffle, renderBreadcrumb } from '../ui.js';
+// Treino rápido: dez exercícios misturados das lições já feitas
+import { isLessonDone, addXP } from '../state.js';
+import { loadCourse, nextLesson } from '../content.js';
+import { stopSpeaking } from '../speech.js';
+import { makeExercises, runExercises } from '../exercise.js';
+import { icon, shuffle } from '../ui.js';
 
-export function renderQuiz(container, lang, deck = []) {
-  const lg = LANGS[lang];
-  const modes = [
-    { id: 'mc', label: 'Múltipla Escolha' },
-    { id: 'listen', label: 'Escuta' },
-    { id: 'cloze', label: 'Cloze (Lacuna)' },
-    { id: 'dictation', label: 'Ditado' },
-  ];
-  let mode = 'mc';
-  let score = 0;
-  let total = 0;
-  let current = null;
-  let feedback = null;
+const KINDS = [
+  ['mix', 'Misturado', 'casino', null],
+  ['ear', 'Só ouvir', 'hearing', ['hear']],
+  ['build', 'Montar frases', 'extension', ['build']],
+  ['write', 'Ditado', 'keyboard', ['write']],
+];
 
-  function nextQuestion() {
-    if (!deck.length) return;
-    const item = deck[Math.floor(Math.random() * deck.length)];
-    const distractors = shuffle(deck.filter((x) => x.native !== item.native)).slice(0, 3);
-    const options = shuffle([item, ...distractors]);
-    let clozePrompt = '';
-    const words = item.native.split(/\s+/);
-    let clozeAnswer = item.native;
-    if (words.length >= 2) {
-      const targetIdx = Math.floor(words.length / 2);
-      clozeAnswer = words[targetIdx].replace(/[.,!?]/g, '');
-      clozePrompt = words.map((w, i) => (i === targetIdx ? '______' : w)).join(' ');
-    } else {
-      clozePrompt = '______';
-      clozeAnswer = item.native;
-    }
-    current = { item, options, clozePrompt, clozeAnswer };
-    feedback = null;
-    render();
-    if (mode === 'listen') speakText(item.native, lang);
-    if (mode === 'dictation') speakSlow(item.native, lang);
+export async function renderQuiz(root, { lang }) {
+  const course = await loadCourse(lang);
+  const done = course.lessons.filter((l) => isLessonDone(lang, l));
+  const next = nextLesson(course, lang);
+  const unit = course.lessons.filter((l) => l.unit === next.unit);
+  const pool = done.length >= 4 ? done : [...done, ...unit];
+  const words = pool.flatMap((l) => l.vocab);
+
+  function menu() {
+    root.innerHTML = `
+      <section class="player">
+        <div class="player-top"><a class="icon-btn" href="#/${lang}/practice" aria-label="Voltar">${icon('arrow_back')}</a></div>
+        <div class="player-body">
+          <div class="step-head"><h1>Treino rápido</h1><p>Dez perguntas. As que você errar voltam no final.</p></div>
+          <div class="rows">${KINDS.map(([id, name, ic]) => `<button type="button" class="row-link" data-k="${id}"><span class="row-icon">${icon(ic)}</span><span class="grow"><strong>${name}</strong></span>${icon('chevron_right')}</button>`).join('')}</div>
+        </div>
+      </section>`;
+    root.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => run(KINDS.find((k) => k[0] === b.dataset.k))));
   }
 
-  function render() {
-    if (!current) { nextQuestion(); return; }
-    const { item, options, clozePrompt, clozeAnswer } = current;
-
-    let body = '';
-    if (mode === 'mc') {
-      body = `
-        <div class="word-display-lg font-native text-center" style="font-weight:800">${escapeHtml(item.native)}</div>
-        ${item.roman ? `<div class="small text-soft text-center">${escapeHtml(item.roman)}</div>` : ''}
-        <div class="grid grid-2 mt-3" style="gap:10px">
-          ${options.map((o) => `<button type="button" class="btn btn-outline opt-btn" data-val="${escapeHtml(o.pt)}" style="padding:14px">${escapeHtml(o.pt)}</button>`).join('')}
-        </div>`;
-    } else if (mode === 'listen') {
-      body = `
-        <div class="row" style="justify-content:center">
-          <button type="button" class="btn btn-primary speak-btn" data-speak="${escapeHtml(item.native)}">${icon('volume_up', 'ms-sm')} Ouvir normal</button>
-          <button type="button" class="btn btn-warn slow-btn" data-slow="${escapeHtml(item.native)}">${icon('slow_motion_video', 'ms-sm')} Ouvir devagar</button>
-        </div>
-        <div class="grid grid-2 mt-3" style="gap:10px">
-          ${options.map((o) => `<button type="button" class="btn btn-outline opt-btn" data-val="${escapeHtml(o.pt)}" style="padding:14px">${escapeHtml(o.pt)}</button>`).join('')}
-        </div>`;
-    } else if (mode === 'cloze') {
-      body = `
-        <div class="small text-soft text-center">Complete a lacuna: <strong>${escapeHtml(item.pt)}</strong></div>
-        <div class="word-display-lg font-native text-center mt-2" style="font-weight:800">${escapeHtml(clozePrompt)}</div>
-        <form id="cloze-form" class="row mt-3" style="justify-content:center">
-          <input id="cloze-input" class="input" style="max-width:260px" placeholder="Digite a palavra que falta..." autocomplete="off" />
-          <button type="submit" class="btn btn-primary">Verificar</button>
-        </form>`;
-    } else {
-      body = `
-        <div class="small text-soft text-center">Ouça em velocidade lenta e digite exatamente o que escutou:</div>
-        <div class="row mt-2" style="justify-content:center">
-          <button type="button" class="btn btn-warn slow-btn" data-slow="${escapeHtml(item.native)}">${icon('slow_motion_video', 'ms-sm')} Ouvir devagar</button>
-          <button type="button" class="btn btn-primary speak-btn" data-speak="${escapeHtml(item.native)}">${icon('volume_up', 'ms-sm')} Normal</button>
-        </div>
-        <form id="dict-form" class="row mt-3" style="justify-content:center">
-          <input id="dict-input" class="input" style="max-width:320px" placeholder="Digite o que ouviu..." autocomplete="off" />
-          <button type="submit" class="btn btn-primary">Verificar</button>
-        </form>`;
+  function run(kind) {
+    const list = [];
+    for (const l of shuffle([...pool, ...pool, ...pool])) {
+      if (list.length >= 10) break;
+      const made = shuffle(makeExercises(l, lang, { kinds: kind[3], pool: words }));
+      const pick = made.find((x) => !list.some((y) => y.kind === x.kind && y.item.native === x.item.native));
+      if (pick) list.push(pick);
     }
-
-    container.innerHTML = `
-    <section class="stack">
-      ${renderBreadcrumb([
-        { label: 'Início', href: '#/' },
-        { label: lg.name, href: `#/${lang}` },
-        { label: 'Quiz Arena', href: `#/${lang}/quiz` },
-      ])}
-
-      <div class="card row-between">
-        <div>
-          <h1 style="margin:0">${icon('quiz', 'ms-sm')} Quiz Arena — ${escapeHtml(lg.name)}</h1>
-          <p class="small text-muted" style="margin:4px 0 0">Pontuação da sessão: <strong>${score}/${total}</strong></p>
-        </div>
-        <div class="row">
-          ${modes.map((m) => `<button type="button" class="chip qm-btn ${m.id === mode ? 'active' : ''}" data-m="${m.id}">${m.label}</button>`).join('')}
-        </div>
-      </div>
-
-      <div class="card stack-sm">
-        ${body}
-        ${feedback ? `
-        <div class="card-soft mt-3" style="border-color:${feedback.ok ? 'var(--ok)' : 'var(--err)'}">
-          <strong style="color:${feedback.ok ? 'var(--ok)' : 'var(--err)'}">${feedback.ok ? 'Correto! +12 XP' : 'Quase!'}</strong>
-          <div class="small mt-1">${escapeHtml(feedback.msg)}</div>
-          <button type="button" id="next-q" class="btn btn-primary btn-sm mt-2">Próxima pergunta ${icon('chevron_right', 'ms-sm')}</button>
-        </div>` : ''}
-      </div>
-    </section>`;
-
-    container.querySelectorAll('.qm-btn').forEach((b) => b.addEventListener('click', () => { mode = b.dataset.m; nextQuestion(); }));
-    container.querySelectorAll('.opt-btn').forEach((b) => b.addEventListener('click', () => {
-      if (feedback) return;
-      total++;
-      const ok = b.dataset.val === item.pt;
-      if (ok) { score++; addXP(12); }
-      playSfx(ok ? 'ok' : 'err');
-      feedback = { ok, msg: `${item.native} = ${item.pt}` };
-      render();
-    }));
-    container.querySelector('#cloze-form')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (feedback) return;
-      const val = container.querySelector('#cloze-input').value.trim().toLowerCase();
-      total++;
-      const ok = val === clozeAnswer.toLowerCase();
-      if (ok) { score++; addXP(12); }
-      playSfx(ok ? 'ok' : 'err');
-      feedback = { ok, msg: `Resposta: ${clozeAnswer} — (${item.native})` };
-      render();
+    root.innerHTML = `
+      <section class="player">
+        <div class="player-top"><a class="icon-btn" href="#/${lang}/practice" aria-label="Sair do treino">${icon('close')}</a><div class="player-bar"><i></i></div></div>
+        <div class="player-body step-drill"></div>
+      </section>`;
+    const body = root.querySelector('.player-body');
+    runExercises(body, list, lang, {
+      onStep: (p) => { root.querySelector('.player-bar i').style.width = `${p * 100}%`; },
+      onDone: ({ right, total }) => {
+        addXP(right * 3 + 5);
+        body.className = 'player-body';
+        body.innerHTML = `
+          <div class="step-head center"><div class="avatar done">${icon('check')}</div><h1>${right} de ${total} de primeira</h1><p>${right === total ? 'Nenhum tropeço.' : 'As erradas você já refez.'}</p></div>
+          <div class="player-foot"><button type="button" class="btn btn-primary btn-wide" data-again>Treinar mais</button><a class="link" href="#/${lang}">Voltar ao início</a></div>`;
+        body.querySelector('[data-again]').addEventListener('click', () => run(kind));
+      },
     });
-    container.querySelector('#dict-form')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (feedback) return;
-      const clean = (s) => s.toLowerCase().replace(/[.,!?。，！？]/g, '').trim();
-      const val = clean(container.querySelector('#dict-input').value);
-      total++;
-      const ok = val === clean(item.native);
-      if (ok) { score++; addXP(12); }
-      playSfx(ok ? 'ok' : 'err');
-      feedback = { ok, msg: `Original: ${item.native} — ${item.pt}` };
-      render();
-    });
-    container.querySelector('#next-q')?.addEventListener('click', nextQuestion);
   }
-
-  render();
+  menu();
+  return stopSpeaking;
 }

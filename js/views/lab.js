@@ -1,8 +1,9 @@
-// PoliGlota Studio v4.0 — Lab View (Unified 3,779+ items + Hanzi Writer stroke order + Calligraphy Canvas)
-import { LANGS } from '../state.js';
-import { icon, escapeHtml, renderBreadcrumb, renderPagination } from '../ui.js';
+// PoliGlota Studio — Lab View (Unified 3,779+ items + Hanzi Writer stroke order + Calligraphy Canvas)
+import { state, LANGS } from '../state.js';
+import { icon, escapeHtml, pageHead, renderPagination } from '../ui.js';
 
-const PAGE_SIZE = 24;
+const PAGE_SIZE = 18;
+const CAT = { vocabulario: 'Palavras', conjugacao: 'Verbos', escrita: 'Escrita', fonetica: 'Sons', alfabeto: 'Alfabeto', formacao: 'Formação', caligrafia: 'Caligrafia', silabas: 'Sílabas', pinyin: 'Pinyin', tons: 'Tons', radicais: 'Radicais', hangul: 'Hangul', batchim: 'Batchim' };
 
 export function renderLab(container, lang, labItems = []) {
   const lg = LANGS[lang];
@@ -30,7 +31,7 @@ export function renderLab(container, lang, labItems = []) {
     target.innerHTML = '';
     if (typeof window.HanziWriter === 'undefined') {
       target.innerHTML = `<div class="font-native" style="font-size:4.5rem;font-weight:800;line-height:1">${escapeHtml(char)}</div>`;
-      if (status) status.textContent = 'Modo offline: ordem animada requer internet (Hanzi Writer CDN).';
+      if (status) status.textContent = 'A animação dos traços precisa de internet.';
       return;
     }
     try {
@@ -39,7 +40,7 @@ export function renderLab(container, lang, labItems = []) {
         height: 170,
         padding: 10,
         showOutline: true,
-        strokeColor: '#e11d48',
+        strokeColor: '#cf3f2a',
         outlineColor: '#475569',
         radicalColor: '#6366f1',
       });
@@ -63,14 +64,12 @@ export function renderLab(container, lang, labItems = []) {
         ${slice.map((it) => `
           <div class="card-soft stack-sm" style="gap:6px">
             <div class="row-between">
-              <span class="badge badge-neutral">${escapeHtml(it.cat)}</span>
+              <div class="word-display font-native">${escapeHtml(it.native)}</div>
               <div class="row" style="gap:4px">
-                <button type="button" class="btn btn-outline btn-sm btn-icon speak-btn" data-speak="${escapeHtml(it.native)}" title="Ouvir">${icon('volume_up', 'ms-sm')}</button>
-                <button type="button" class="btn btn-warn btn-sm btn-icon slow-btn" data-slow="${escapeHtml(it.native)}" title="Devagar">${icon('slow_motion_video', 'ms-sm')}</button>
-                <button type="button" class="btn btn-outline btn-sm btn-icon mag-btn" data-mag-native="${escapeHtml(it.native)}" data-mag-roman="${escapeHtml(it.roman || '')}" data-mag-pt="${escapeHtml(it.pt || '')}" title="Lupa">${icon('zoom_in', 'ms-sm')}</button>
+                <button type="button" class="btn btn-outline btn-sm btn-icon speak-btn" data-speak="${escapeHtml(it.native)}" aria-label="Ouvir ${escapeHtml(it.native)}">${icon('volume_up', 'ms-sm')}</button>
+                <button type="button" class="btn btn-outline btn-sm btn-icon mag-btn" data-mag-native="${escapeHtml(it.native)}" data-mag-roman="${escapeHtml(it.roman || '')}" data-mag-pt="${escapeHtml(it.pt || '')}" aria-label="Ampliar ${escapeHtml(it.native)}">${icon('zoom_in', 'ms-sm')}</button>
               </div>
             </div>
-            <div class="word-display font-native" style="font-weight:800">${escapeHtml(it.native)}</div>
             ${it.roman ? `<div class="tiny" style="color:${lg.color};font-weight:700">${escapeHtml(it.roman)}</div>` : ''}
             <div class="tiny text-muted">${escapeHtml(it.pt)}</div>
             ${lang === 'zh' && [...String(it.native)].length === 1 ? `<button type="button" class="btn btn-outline btn-sm animate-hz-btn" data-hz="${escapeHtml(it.native)}">${icon('draw', 'ms-sm')} Ver traços</button>` : ''}
@@ -86,7 +85,7 @@ export function renderLab(container, lang, labItems = []) {
         if (hanziWriterInstance && typeof hanziWriterInstance.animateCharacter === 'function') {
           hanziWriterInstance.animateCharacter();
         }
-        container.querySelector('#hanzi-writer-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        container.querySelector('#hanzi-writer-card')?.scrollIntoView({ behavior: state.calm ? 'auto' : 'smooth', block: 'center' });
       });
     });
   }
@@ -95,7 +94,6 @@ export function renderLab(container, lang, labItems = []) {
     const canvas = container.querySelector('#lab-canvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    ctx.strokeStyle = lg.color;
     ctx.lineWidth = 4;
     ctx.lineCap = 'round';
     let drawing = false;
@@ -105,7 +103,7 @@ export function renderLab(container, lang, labItems = []) {
       const pt = e.touches ? e.touches[0] : e;
       return { x: (pt.clientX - r.left) * (canvas.width / r.width), y: (pt.clientY - r.top) * (canvas.height / r.height) };
     };
-    const start = (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
+    const start = (e) => { drawing = true; ctx.strokeStyle = getComputedStyle(canvas).color; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
     const move = (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
     const end = () => { drawing = false; };
 
@@ -121,27 +119,13 @@ export function renderLab(container, lang, labItems = []) {
 
   container.innerHTML = `
   <section class="stack">
-    ${renderBreadcrumb([
-      { label: 'Início', href: '#/' },
-      { label: lg.name, href: `#/${lang}` },
-      { label: 'Laboratório', href: `#/${lang}/lab` },
-    ])}
-
-    <div class="card">
-      <div class="row-between">
-        <div>
-          <h1 style="margin:0">${icon('science', 'ms-sm')} Laboratório de ${escapeHtml(lg.name)}</h1>
-          <p class="small text-muted" style="margin:4px 0 0">${labItems.length} itens unificados de alfabeto, fonética, formação de palavras, sílabas e escrita.</p>
-        </div>
-        <span class="badge" style="background:${lg.color};color:#fff">${lg.short} · ${labItems.length} itens</span>
-      </div>
-    </div>
+    ${pageHead({ title: 'Letras e sons', sub: `${labItems.length} itens de ${lg.name.toLowerCase()} para ouvir e consultar`, back: `#/${lang}/practice` })}
 
     <div class="grid ${lang === 'zh' ? 'grid-2' : ''}">
       ${lang === 'zh' ? `
       <div class="card stack-sm" id="hanzi-writer-card">
         <div class="row-between">
-          <h3 style="margin:0">${icon('draw', 'ms-sm')} Ordem de Traços (Hanzi Writer)</h3>
+          <h3 style="margin:0">${icon('draw', 'ms-sm')} Ordem dos traços</h3>
           <span id="hanzi-writer-status" class="tiny text-soft"></span>
         </div>
         <div class="row" style="justify-content:center">
@@ -155,22 +139,22 @@ export function renderLab(container, lang, labItems = []) {
         </div>
       </div>` : ''}
 
-      <div class="card stack-sm">
-        <div class="row-between">
-          <h3 style="margin:0">${icon('gesture', 'ms-sm')} Quadro de Caligrafia</h3>
+      <details class="card board" ${lang === 'zh' || lang === 'ko' ? 'open' : ''}>
+        <summary><h3>${icon('gesture', 'ms-sm')} Quadro para escrever</h3></summary>
+        <div class="row-between"><span class="small">Desenhe com o dedo ou o mouse</span>
           <button type="button" id="clear-canvas" class="btn btn-outline btn-sm">${icon('delete', 'ms-sm')} Limpar</button>
         </div>
-        <canvas id="lab-canvas" class="calligraphy-grid" width="520" height="190" style="width:100%;height:190px;touch-action:none"></canvas>
-      </div>
+        <canvas id="lab-canvas" role="img" aria-label="Quadro para desenhar" class="calligraphy-grid" width="520" height="190" style="width:100%;height:190px;touch-action:none"></canvas>
+      </details>
     </div>
 
     <div class="card stack-sm">
       <div class="row-between">
         <div class="row">
           <button type="button" class="chip lab-cat active" data-cat="todos">Todos (${labItems.length})</button>
-          ${cats.map((c) => `<button type="button" class="chip lab-cat" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('')}
+          ${cats.map((c) => `<button type="button" class="chip lab-cat" data-cat="${escapeHtml(c)}">${escapeHtml(CAT[c] || c)}</button>`).join('')}
         </div>
-        <input id="lab-search" class="input" style="max-width:240px" placeholder="Buscar no laboratório..." />
+        <input id="lab-search" class="input" style="max-width:240px" placeholder="Buscar" aria-label="Buscar letra, palavra ou som" type="search" />
       </div>
       <div id="lab-list-wrap" class="mt-2"></div>
     </div>

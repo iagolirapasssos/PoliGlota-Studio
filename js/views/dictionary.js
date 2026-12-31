@@ -1,25 +1,19 @@
-// PoliGlota Studio v4.0 — Live Dictionary View
+// PoliGlota Studio — Live Dictionary View
 import { LANGS } from '../state.js';
 import { lookupWord } from '../dictionary.js';
-import { playAudioUrl } from '../audio.js';
-import { icon, escapeHtml, renderBreadcrumb } from '../ui.js';
+import { playAudioUrl } from '../speech.js';
+import { icon, escapeHtml, pageHead } from '../ui.js';
 
 export function renderDictionary(container, lang, initialWord = '') {
   const lg = LANGS[lang];
 
   container.innerHTML = `
   <section class="stack">
-    ${renderBreadcrumb([
-      { label: 'Início', href: '#/' },
-      { label: lg.name, href: `#/${lang}` },
-      { label: 'Dicionário', href: `#/${lang}/dictionary` },
-    ])}
+    ${pageHead({ title: 'Dicionário', sub: 'As buscas feitas ficam guardadas para usar sem internet', back: `#/${lang}/practice` })}
 
     <div class="card stack-sm">
-      <h1 style="margin:0">${icon('translate', 'ms-sm')} Dicionário ao Vivo — ${escapeHtml(lg.name)}</h1>
-      <p class="small text-muted" style="margin:0">Consulta APIs abertas gratuitas (Free Dictionary API, Wiktionary, Datamuse & MyMemory) com cache offline.</p>
       <form id="dict-form" class="row mt-2">
-        <input id="dict-input" class="input" style="flex:1;min-width:220px" placeholder="Digite uma palavra em ${escapeHtml(lg.name)}..." value="${escapeHtml(initialWord)}" />
+        <input id="dict-input" aria-label="Palavra" autocapitalize="off" class="input" style="flex:1;min-width:140px" placeholder="Digite uma palavra em ${escapeHtml(lg.name.toLowerCase())}" value="${escapeHtml(initialWord)}" />
         <button type="submit" class="btn btn-primary">${icon('search', 'ms-sm')} Buscar</button>
       </form>
     </div>
@@ -59,7 +53,7 @@ export function renderDictionary(container, lang, initialWord = '') {
               ${escapeHtml(d.def)}
               ${d.example ? `<div class="tiny text-soft mt-1">Ex.: ${escapeHtml(d.example)}</div>` : ''}
             </div>`).join('')}
-        </div>` : `<div class="small text-soft">Sem definições extras retornadas (verifique a conexão ou tente outra palavra).</div>`}
+        </div>` : `<div class="small text-soft">Sem definições agora. Confira a internet ou tente outra palavra.</div>`}
       ${r.synonyms.length ? `
         <div class="row">
           <span class="small" style="font-weight:800">Relacionadas:</span>

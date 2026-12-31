@@ -1,110 +1,72 @@
-// PoliGlota Studio v4.0 — Flashcards with Real SM-2 Spaced Repetition
-import { state, LANGS, rateCardSM2, getDueCardsCount } from '../state.js';
-import { playSfx } from '../audio.js';
-import { icon, escapeHtml, renderBreadcrumb, showToast } from '../ui.js';
+// Revisão espaçada (SM-2): só o que vence hoje e poucas palavras novas
+import { state, rateCardSM2 } from '../state.js';
+import { reviewDeck, dueCards } from '../content.js';
+import { say, playSfx, stopSpeaking } from '../speech.js';
+import { icon, escapeHtml, LANG_TAG } from '../ui.js';
 
-export function renderFlashcards(container, lang, deck = []) {
-  const lg = LANGS[lang];
-  let onlyDue = true;
-  let idx = 0;
-  let flipped = false;
+const RATES = [[0, 'Errei', 'bad'], [3, 'Difícil', ''], [4, 'Bom', ''], [5, 'Fácil', '']];
 
-  function activeList() {
-    if (!onlyDue) return deck;
-    const now = Date.now();
-    return deck.filter((c) => {
-      const rec = state.srs?.[`${lang}:${c.native}`];
-      return !rec || rec.due <= now;
-    });
-  }
+export async function renderFlashcards(root, { lang }) {
+  const deck = await reviewDeck(lang);
+  const queue = dueCards(lang, deck);
+  const total = queue.length;
+  let seen = 0;
 
-  function render() {
-    const list = activeList();
-    const dueCount = getDueCardsCount(lang, deck);
-    if (idx >= list.length) idx = 0;
-    const card = list[idx];
-    const rec = card ? state.srs?.[`${lang}:${card.native}`] : null;
-
-    container.innerHTML = `
-    <section class="stack">
-      ${renderBreadcrumb([
-        { label: 'Início', href: '#/' },
-        { label: lg.name, href: `#/${lang}` },
-        { label: 'Flashcards SM-2', href: `#/${lang}/flashcards` },
-      ])}
-
-      <div class="card row-between">
-        <div>
-          <h1 style="margin:0">${icon('style', 'ms-sm')} Flashcards SM-2 — ${escapeHtml(lg.name)}</h1>
-          <p class="small text-muted" style="margin:4px 0 0">${deck.length} cards unificados · <strong>${dueCount}</strong> pendentes para revisão hoje.</p>
-        </div>
-        <div class="row">
-          <button type="button" id="fc-due-toggle" class="chip ${onlyDue ? 'active' : ''}">Só pendentes (${dueCount})</button>
-          <button type="button" id="fc-all-toggle" class="chip ${!onlyDue ? 'active' : ''}">Todos (${deck.length})</button>
-        </div>
-      </div>
-
-      ${card ? `
-      <div class="fc-scene" style="max-width:680px;margin:0 auto;width:100%">
-        <div class="fc-card ${flipped ? 'flipped' : ''}" id="fc-flip-target">
-          <div class="fc-face">
-            <span class="badge badge-neutral">${escapeHtml(card.source || '')}</span>
-            <div class="word-display-lg font-native mt-3" style="font-weight:800">${escapeHtml(card.native)}</div>
-            <div class="tiny text-soft mt-3">Clique no card para revelar a resposta</div>
-            <div class="row mt-3">
-              <button type="button" class="btn btn-primary btn-sm speak-btn" data-speak="${escapeHtml(card.native)}">${icon('volume_up', 'ms-sm')} Ouvir</button>
-              <button type="button" class="btn btn-warn btn-sm slow-btn" data-slow="${escapeHtml(card.native)}">${icon('slow_motion_video', 'ms-sm')} Devagar</button>
-              <button type="button" class="btn btn-outline btn-sm mag-btn" data-mag-native="${escapeHtml(card.native)}" data-mag-roman="${escapeHtml(card.roman || '')}" data-mag-pt="${escapeHtml(card.pt)}">${icon('zoom_in', 'ms-sm')} Lupa</button>
-            </div>
-          </div>
-          <div class="fc-face fc-back">
-            <div class="word-display font-native" style="font-weight:800">${escapeHtml(card.native)}</div>
-            ${card.roman ? `<div class="small mt-2" style="color:${lg.color};font-weight:700">${escapeHtml(card.roman)}</div>` : ''}
-            <div style="font-size:1.25rem;font-weight:700;margin-top:10px">${escapeHtml(card.pt)}</div>
-            ${rec ? `<div class="tiny text-soft mt-3">Intervalo atual: ${rec.interval}d · Fator SM-2: ${rec.ease}</div>` : `<div class="tiny text-soft mt-3">Card novo</div>`}
-          </div>
-        </div>
-      </div>
-
-      <div class="card" style="max-width:680px;margin:0 auto;width:100%">
-        <div class="tiny text-soft text-center mb-2" style="font-weight:700">Avalie sua lembrança (Algoritmo SM-2):</div>
-        <div class="grid grid-4" style="gap:8px">
-          <button type="button" class="btn btn-outline sm2-btn" data-q="0" style="border-color:var(--err);color:var(--err)">Errei (1d)</button>
-          <button type="button" class="btn btn-outline sm2-btn" data-q="3" style="border-color:var(--warn);color:var(--warn)">Difícil</button>
-          <button type="button" class="btn btn-ok sm2-btn" data-q="4">Bom</button>
-          <button type="button" class="btn btn-primary sm2-btn" data-q="5">Fácil</button>
-        </div>
-        <div class="row-between mt-3">
-          <span class="tiny text-soft">Card ${idx + 1} de ${list.length}</span>
-          <button type="button" id="fc-skip" class="btn btn-outline btn-sm">Pular ${icon('chevron_right', 'ms-sm')}</button>
-        </div>
-      </div>` : `
-      <div class="card text-center stack-sm">
-        <div style="font-size:2rem;color:var(--ok)">${icon('task_alt', 'ms-xl')}</div>
-        <h3 style="margin:0">Tudo revisado por hoje!</h3>
-        <p class="small text-muted" style="margin:0">Alterne para "Todos" para continuar praticando ou explore o Quiz Arena.</p>
-      </div>`}
+  root.innerHTML = `
+    <section class="player">
+      <div class="player-top"><a class="icon-btn" href="#/${lang}/practice" aria-label="Sair da revisão">${icon('close')}</a><div class="player-bar"><i></i></div><span class="player-step"></span></div>
+      <div class="player-body"></div>
     </section>`;
+  const body = root.querySelector('.player-body');
 
-    container.querySelector('#fc-due-toggle')?.addEventListener('click', () => { onlyDue = true; idx = 0; flipped = false; render(); });
-    container.querySelector('#fc-all-toggle')?.addEventListener('click', () => { onlyDue = false; idx = 0; flipped = false; render(); });
-    container.querySelector('#fc-flip-target')?.addEventListener('click', (e) => {
-      if (e.target.closest('button')) return;
-      flipped = !flipped;
-      e.currentTarget.classList.toggle('flipped', flipped);
-    });
-    container.querySelector('#fc-skip')?.addEventListener('click', () => { idx = (idx + 1) % Math.max(1, list.length); flipped = false; render(); });
-    container.querySelectorAll('.sm2-btn').forEach((b) => b.addEventListener('click', () => {
-      if (!card) return;
-      const q = Number(b.dataset.q);
-      const updated = rateCardSM2(`${lang}:${card.native}`, q);
-      playSfx(q >= 3 ? 'ok' : 'err');
-      showToast(`Próxima revisão em ${updated.interval} dia(s) · +${q >= 3 ? 10 : 4} XP`, q >= 3 ? 'ok' : 'warn');
-      flipped = false;
-      if (!onlyDue) idx = (idx + 1) % list.length;
-      render();
-    }));
+  function nextLabel(card, q) {
+    const prev = state.srs[`${lang}:${card.native}`];
+    if (q < 3) return 'hoje';
+    if (!prev || prev.reps === 0) return 'amanhã';
+    const days = prev.reps === 1 ? 6 : Math.round(prev.interval * prev.ease);
+    return `${days} dias`;
   }
 
-  render();
+  function show() {
+    const card = queue[0];
+    root.querySelector('.player-bar i').style.width = `${total ? Math.min(100, (seen / (seen + queue.length)) * 100) : 100}%`;
+    root.querySelector('.player-step').textContent = queue.length ? `Faltam ${queue.length}` : '';
+    if (!card) {
+      body.innerHTML = `
+        <div class="step-head center"><div class="avatar done">${icon('check')}</div>
+        <h1>${total ? 'Revisão feita' : deck.length ? 'Nada para revisar agora' : 'Ainda não há palavras aqui'}</h1>
+        <p>${deck.length ? 'As palavras voltam no dia certo, um pouco antes de você esquecer.' : 'As palavras das lições que você terminar aparecem aqui sozinhas.'}</p></div>
+        <div class="player-foot"><a class="btn btn-primary btn-wide" href="#/${lang}/${deck.length ? 'quiz' : 'learn'}">${deck.length ? 'Fazer um treino rápido' : 'Ir para as lições'}</a><a class="link" href="#/${lang}">Voltar ao início</a></div>`;
+      return;
+    }
+    body.innerHTML = `
+      <div class="flash">
+        <button type="button" class="icon-btn" data-play aria-label="Ouvir">${icon('volume_up')}</button>
+        <div class="native" lang="${LANG_TAG[lang]}">${escapeHtml(card.native)}</div>
+        <div data-back></div>
+      </div>
+      <div class="player-foot"><button type="button" class="btn btn-primary btn-wide" data-flip>Mostrar resposta</button></div>`;
+    body.querySelector('[data-play]').addEventListener('click', () => say(card.native, lang));
+    const flip = body.querySelector('[data-flip]');
+    flip.focus({ preventScroll: true });
+    say(card.native, lang);
+    flip.addEventListener('click', () => {
+      body.querySelector('[data-back]').innerHTML = `${card.roman ? `<div class="roman">${escapeHtml(card.roman)}</div>` : ''}<div class="flash-pt">${escapeHtml(card.pt)}</div>`;
+      body.querySelector('.player-foot').innerHTML = `
+        <p class="small center">Você lembrou?</p>
+        <div class="rates">${RATES.map(([q, name, cls]) => `<button type="button" class="rate ${cls}" data-q="${q}"><strong>${name}</strong><small>${nextLabel(card, q)}</small></button>`).join('')}</div>`;
+      body.querySelectorAll('[data-q]').forEach((b) => b.addEventListener('click', () => {
+        const q = +b.dataset.q;
+        queue.shift();
+        rateCardSM2(`${lang}:${card.native}`, q);
+        playSfx(q >= 3 ? 'ok' : 'no');
+        if (q < 3) queue.push(card);
+        else seen++;
+        show();
+      }));
+      body.querySelector('[data-q="4"]').focus({ preventScroll: true });
+    });
+  }
+  show();
+  return stopSpeaking;
 }

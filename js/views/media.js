@@ -1,13 +1,14 @@
-// PoliGlota Studio v4.2 — Online Radios (Radio Browser API) & Audio/Video Conversation Hub
+// PoliGlota Studio — Online Radios (Radio Browser API) & Audio/Video Conversation Hub
 import { searchRadios, playStation, getCurrentStation, setRadioErrorHandler } from '../radio.js';
-import { icon, escapeHtml, renderBreadcrumb, showToast } from '../ui.js';
+import { state } from '../state.js';
+import { icon, escapeHtml, pageHead, showToast } from '../ui.js';
 
 export function renderMedia(container, mediaData = { radioPresets: [], resources: [] }) {
-  let radioLang = 'english';
-  let radioTag = 'pop';
+  let radioLang = { en: 'english', fr: 'french', ko: 'korean', zh: 'chinese' }[state.lang] || 'english';
+  let radioTag = 'news';
   let stations = mediaData.radioPresets || [];
   let loading = false;
-  let resFilter = 'all';
+  let resFilter = state.lang || 'all';
 
   async function loadLiveStations() {
     loading = true;
@@ -24,25 +25,20 @@ export function renderMedia(container, mediaData = { radioPresets: [], resources
 
     container.innerHTML = `
     <section class="stack">
-      ${renderBreadcrumb([{ label: 'Início', href: '#/' }, { label: 'Rádios ao Vivo & Mídia', href: '#/media' }])}
+      ${pageHead({ title: 'Rádios e vídeos', sub: 'A rádio continua tocando enquanto você estuda', back: `#/${state.lang || 'en'}/practice` })}
 
-      <div class="card-hero">
-        <span class="badge" style="background:rgba(255,255,255,.15);color:#fff">${icon('radio', 'ms-sm')} Rádio ao Vivo · Radio Browser API</span>
-        <h1 style="margin:8px 0 4px">Rádios Online & Conversação em Áudio e Vídeo</h1>
-        <p class="small" style="color:rgba(255,255,255,.82);margin:0">Ouça estações ao vivo direto no navegador (com mini-player persistente no rodapé) enquanto estuda e explore canais gratuitos de conversação.</p>
-      </div>
-
+      
       <div class="card stack-sm">
         <div class="row-between">
-          <h2 style="margin:0">${icon('music_note', 'ms-sm')} Estações de Rádio ao Vivo</h2>
+          <h2 style="margin:0">${icon('music_note', 'ms-sm')} Rádios ao vivo</h2>
           <div class="row">
-            <select id="radio-lang-sel" class="input" style="width:auto">
+            <select id="radio-lang-sel" aria-label="Idioma da rádio" class="input" style="width:auto">
               <option value="english" ${radioLang === 'english' ? 'selected' : ''}>Inglês</option>
               <option value="french" ${radioLang === 'french' ? 'selected' : ''}>Francês</option>
               <option value="korean" ${radioLang === 'korean' ? 'selected' : ''}>Coreano</option>
               <option value="chinese" ${radioLang === 'chinese' ? 'selected' : ''}>Chinês</option>
             </select>
-            <select id="radio-tag-sel" class="input" style="width:auto">
+            <select id="radio-tag-sel" aria-label="Estilo" class="input" style="width:auto">
               <option value="pop" ${radioTag === 'pop' ? 'selected' : ''}>Pop</option>
               <option value="rock" ${radioTag === 'rock' ? 'selected' : ''}>Rock</option>
               <option value="jazz" ${radioTag === 'jazz' ? 'selected' : ''}>Jazz</option>
@@ -50,11 +46,11 @@ export function renderMedia(container, mediaData = { radioPresets: [], resources
               <option value="news" ${radioTag === 'news' ? 'selected' : ''}>Notícias / Fala</option>
               <option value="chill" ${radioTag === 'chill' ? 'selected' : ''}>Chill / Lo-Fi</option>
             </select>
-            <button type="button" id="radio-search-btn" class="btn btn-primary btn-sm">${icon('search', 'ms-sm')} Buscar ao vivo</button>
+            <button type="button" id="radio-search-btn" class="btn btn-primary btn-sm">${icon('search', 'ms-sm')} Buscar</button>
           </div>
         </div>
 
-        ${loading ? `<div class="small text-soft mt-2">Buscando estações ao vivo na Radio Browser API...</div>` : `
+        ${loading ? `<div class="small text-soft mt-2">Procurando rádios...</div>` : `
         <div class="grid grid-3 mt-2">
           ${stations.map((s, idx) => {
             const isPlaying = active && active.url === s.url;
@@ -75,7 +71,7 @@ export function renderMedia(container, mediaData = { radioPresets: [], resources
 
       <div class="card stack-sm">
         <div class="row-between">
-          <h2 style="margin:0">${icon('play_circle', 'ms-sm')} Conteúdos de Conversação (Áudio & Vídeo)</h2>
+          <h2 style="margin:0">${icon('play_circle', 'ms-sm')} Para ouvir e assistir</h2>
           <div class="row">
             ${[['all', 'Todos'], ['en', 'EN'], ['zh', 'ZH'], ['ko', 'KO'], ['fr', 'FR']].map(([k, lbl]) => `
               <button type="button" class="chip res-f-btn ${resFilter === k ? 'active' : ''}" data-k="${k}">${lbl}</button>

@@ -1,38 +1,26 @@
-// PoliGlota Studio v4.0 — Hash Router (GitHub Pages compatible)
-const VALID_LANGS = ['en', 'zh', 'ko', 'fr'];
+// PoliGlota Studio — rotas por hash (funciona no GitHub Pages e em WebView)
+import { state, LANGS } from './state.js';
 
-export function parseRoute(hashStr = window.location.hash) {
-  const clean = String(hashStr || '#/').replace(/^#/, '').split('?')[0];
-  const parts = clean.split('/').filter(Boolean);
+const PAGES = ['learn', 'talk', 'practice', 'progress', 'lab', 'readings', 'flashcards', 'quiz', 'exams', 'dictionary', 'mine'];
+// Endereços da versão 4 continuam valendo.
+const OLD = { roadmap: 'learn', conversation: 'talk', dialogues: 'talk' };
 
-  if (parts.length === 0) return { name: 'dashboard' };
-  if (parts[0] === 'settings') return { name: 'settings' };
-  if (parts[0] === 'media') return { name: 'media' };
-
-  const lang = parts[0];
-  if (!VALID_LANGS.includes(lang)) return { name: 'dashboard' };
-  if (parts.length === 1) return { name: 'language', lang };
-
-  const section = parts[1];
-  if (section === 'm' && parts[2]) {
-    return { name: 'unit', lang, num: Number(parts[2]) || 1, tab: parts[3] || 'vocab' };
-  }
-  const map = {
-    roadmap: 'roadmap',
-    conversation: 'conversation',
-    dialogues: 'dialogues',
-    dictionary: 'dictionary',
-    lab: 'lab',
-    readings: 'readings',
-    flashcards: 'flashcards',
-    quiz: 'quiz',
-    exams: 'exams',
-    progress: 'progress',
-  };
-  if (map[section]) return { name: map[section], lang };
-  return { name: 'language', lang };
+export function parseRoute(hash = window.location.hash) {
+  const parts = String(hash || '').replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean).map((p) => {
+    try { return decodeURIComponent(p); } catch { return p; }
+  });
+  const [first, second, third, fourth] = parts;
+  if (first === 'settings') return { name: 'settings' };
+  if (first === 'media') return { name: 'media' };
+  if (!first || !Object.hasOwn(LANGS, first)) return { name: 'home', lang: state.lang };
+  const lang = first;
+  if (!second) return { name: 'home', lang };
+  if (second === 'm' && third) return { name: 'lesson', lang, id: `m${Number(third) || 1}` };
+  if (second === 'lesson' && third) return { name: 'lesson', lang, id: third };
+  if (second === 'talk' && third) return { name: 'chat', lang, id: third, role: fourth || '' };
+  if (second === 'mine' && third === 'add') return { name: 'import', lang, code: fourth || '' };
+  if (second === 'mine' && third) return { name: 'editor', lang, id: third === 'new' ? null : third };
+  const page = OLD[second] || second;
+  return PAGES.includes(page) ? { name: page, lang } : { name: 'home', lang };
 }
-
-export function navigate(hash) {
-  window.location.hash = hash;
-}
+export const go = (hash) => { window.location.hash = hash; };
