@@ -226,7 +226,8 @@ html.dark .btn-hero { background: var(--bg); color: var(--text); }
 .goal { display: flex; align-items: center; gap: 16px; padding: 6px 4px; }
 .goal strong, .goal span { display: block; }
 .goal span { color: var(--soft); }
-.mini + :is(.settings-list, .word-list) { margin-top: 0; }
+.stack > .mini { margin-bottom: -10px; }
+
 .ring { overflow: visible; width: 56px; height: 56px; flex: none; transform: rotate(-90deg); }
 .ring circle { fill: none; stroke: var(--line); stroke-width: 9; }
 .ring .ring-on { stroke: var(--sun); stroke-linecap: round; }
