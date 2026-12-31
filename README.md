@@ -71,4 +71,8 @@ Não há etapa de montagem: `python3 -m http.server` na pasta já abre o app. O 
 
 ## Licença
 
-MIT. `js/vendor/nostr.js` reúne nostr-tools (Unlicense), @noble/curves, @noble/hashes e @scure/base (MIT, © Paul Miller). Fontes em [fonts/LICENCAS.md](fonts/LICENCAS.md). Traços do chinês: [Hanzi Writer](https://hanziwriter.org) (MIT).
+Grátis para uso não comercial, pela [PolyForm Noncommercial 1.0.0](LICENSE): estudo, uso pessoal, pesquisa, escolas e outras instituições de ensino, ONGs e órgãos públicos podem usar, mudar e compartilhar. Para uso comercial, peça autorização ao autor, [Francisco Iago Lira Passos](https://github.com/iagolirapasssos).
+
+As versões até a 5.3.0 foram lançadas com a licença MIT e continuam com ela.
+
+Partes de terceiros mantêm as próprias licenças: `js/vendor/nostr.js` reúne nostr-tools (Unlicense), @noble/curves, @noble/hashes e @scure/base (MIT, © Paul Miller). Fontes em [fonts/LICENCAS.md](fonts/LICENCAS.md). Traços do chinês: [Hanzi Writer](https://hanziwriter.org) (MIT).
