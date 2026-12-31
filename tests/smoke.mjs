@@ -41,7 +41,14 @@ Object.defineProperty(globalThis, 'navigator', { value: window.navigator, config
 Object.defineProperty(globalThis, 'location', { value: window.location, configurable: true });
 globalThis.Audio = class { addEventListener() {} play() { return Promise.resolve(); } pause() {} };
 globalThis.requestAnimationFrame = (f) => setTimeout(f, 0);
+const release = {
+  tag_name: 'v9.0.0',
+  assets: ['windows.exe', 'mac.dmg', 'linux.deb', 'linux.AppImage', 'android.apk', 'play-store.aab', 'ios.ipa']
+    .map((f) => ({ name: `PoliGlota-9.0.0-${f}`, size: 5e7, browser_download_url: `https://github.com/iagolirapasssos/PoliGlota-Studio/releases/download/v9.0.0/PoliGlota-9.0.0-${f}` }))
+    .concat({ name: 'x-android.apk', size: 1, browser_download_url: 'https://example.com/x-android.apk' }).reverse(),
+};
 globalThis.fetch = async (url) => {
+  if (String(url).startsWith('https://api.github.com/')) return { ok: true, json: async () => release };
   if (/^https?:/.test(url)) throw new Error('sem internet no teste');
   const text = readFileSync(url, 'utf8');
   return { ok: true, json: async () => JSON.parse(text), text: async () => text };
@@ -93,6 +100,8 @@ for (const lang of ['en', 'fr', 'zh', 'ko']) {
 await visit('#/settings');
 await visit('#/media');
 await visit('#/apps');
+const files = [...document.querySelectorAll('[data-files] a')].map((a) => a.href);
+if (files.length !== 6 || files.some((f) => !f.startsWith('https://github.com/iagolirapasssos/PoliGlota-Studio/releases/download/'))) throw new Error(`Downloads errados: ${files}`);
 
 // 2. Todas as lições abrem
 let lessons = 0;
