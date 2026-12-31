@@ -1,5 +1,6 @@
 // PoliGlota Studio — carrega o curso e junta lições novas, módulos da versão 4 e lições da própria pessoa
 import { state, saveState, isLessonDone } from './state.js';
+import { lessonKey, unitKey } from './ratings.js';
 
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 export const LEVEL_NAMES = {
@@ -76,7 +77,8 @@ export async function loadCourse(lang) {
   const lessons = units.flatMap((u) => u.lessons.map((l) => Object.assign(l, { unit: u.id, icon: l.icon || u.icon })));
   const mine = customLessons(lang);
   const byId = new Map([...lessons, ...mine].map((l) => [l.id, l]));
-  return { units, lessons, mine, byId, about: old.scriptNote || '' };
+  const rateKeys = new Set([...lessons.map((l) => lessonKey(lang, l.id)), ...units.map((u) => unitKey(lang, u.id))]);
+  return { units, lessons, mine, byId, rateKeys, about: old.scriptNote || '' };
 }
 
 /** De quem é cada fala: 0 = quem abre a conversa, 1 = quem responde. */

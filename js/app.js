@@ -6,6 +6,7 @@ import { initRadioBar } from './radio.js';
 import { parseRoute } from './router.js';
 import { icon, escapeHtml, initModal, initMagnifier, openMagnifier, openModal, closeAll, showToast, LANG_TAG } from './ui.js';
 import { openA11y } from './a11y.js';
+import { sendPending } from './ratings.js';
 
 const VIEWS = {
   home: () => import('./views/home.js').then((m) => m.renderHome),
@@ -139,12 +140,14 @@ window.addEventListener('beforeinstallprompt', (e) => {
 window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', applyThemeAndScale);
 window.addEventListener('hashchange', render);
 window.addEventListener('pagehide', stopSpeaking);
+window.addEventListener('online', sendPending);
 
 applyThemeAndScale();
 initModal();
 initMagnifier();
 initRadioBar();
 render();
+sendPending();
 
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));

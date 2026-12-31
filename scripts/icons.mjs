@@ -26,7 +26,7 @@ if (process.argv[1]?.endsWith('icons.mjs')) {
   if (process.argv.includes('--fetch')) {
     const ua = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
     const get = (url, out) => execFileSync('curl', ['-sSf', '-m', '60', '-A', ua, url, ...(out ? ['-o', out] : [])], { encoding: 'utf8' });
-    const css = get(`https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0&icon_names=${icons.join(',')}&display=block`);
+    const css = get(`https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&icon_names=${icons.join(',')}&display=block`);
     get(css.match(/url\(([^)]+)\)/)[1], 'fonts/icons.woff2');
     writeFileSync('fonts/icons.txt', `${icons.join('\n')}\n`);
   }

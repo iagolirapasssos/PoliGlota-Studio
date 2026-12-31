@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { JSDOM, VirtualConsole } from 'jsdom';
+import { WebSocket } from 'ws';
 
 const problems = [];
 const vc = new VirtualConsole();
@@ -70,6 +71,11 @@ async function visit(hash) {
   for (const i of app.querySelectorAll('input:not([type=hidden]), select, textarea')) assert(i.closest('label') || i.getAttribute('aria-label') || app.querySelector(`label[for="${i.id}"]`), `${hash}: campo sem nome: ${i.outerHTML.slice(0, 160)}`);
 }
 
+const { startRelay } = await import('./relay.mjs');
+const relay = await startRelay();
+const { useRelays, scoreOf } = await import('../js/ratings.js');
+globalThis.WebSocket = WebSocket;
+useRelays([relay.url]); // o teste nunca fala com a rede de verdade
 const { state } = await import('../js/state.js');
 const { loadCourse, mySide, sideOf, shareCode, readShareCode, saveCustom, parsePasted } = await import('../js/content.js');
 await import('../js/app.js');
@@ -127,6 +133,18 @@ await talk(lesson, mySide(lesson));
 assert(state.lessonsDone[`en:${lesson.id}`], 'a lição ficou concluída');
 assert(Object.keys(state.words.en).length >= 3, 'as palavras entraram na revisão');
 assert.equal(state.chatDone[`en:${lesson.id}:${mySide(lesson)}`], 100, 'conversa por voz com nota cheia');
+
+// Dar nota no fim da lição
+$('.stars input[value="4"]').click();
+await until(() => /Obrigado/.test($('.rating').textContent), 'nota enviada');
+assert.equal(relay.events.length, 1);
+await visit('#/en/learn');
+$('[data-level="A1"]').click();
+assert.match($(`[data-score="en:l:${lesson.id}"]`).textContent, /4,0 \(1\)/);
+assert($('.unit .rating'), 'módulo começado pode receber nota');
+$('.unit .rating input[value="5"]').click();
+await until(() => scoreOf(`en:u:${lesson.unit}`).count === 1, 'nota do módulo');
+await until(() => /5,0 \(1\)/.test($(`[data-score="en:u:${lesson.unit}"]`).textContent), 'média do módulo na tela');
 
 // 4. Conversa no outro papel, em chinês, montando a frase
 const zh = await loadCourse('zh');

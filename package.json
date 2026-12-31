@@ -1,14 +1,17 @@
 {
   "name": "poliglota-studio",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "private": true,
   "type": "module",
   "license": "MIT",
   "scripts": {
     "check": "node scripts/check.mjs",
-    "test": "node scripts/check.mjs && node tests/smoke.mjs"
+    "test": "node scripts/check.mjs && node tests/ratings.mjs && node tests/smoke.mjs"
   },
   "devDependencies": {
-    "jsdom": "^26.1.0"
+    "esbuild": "^0.28.2",
+    "jsdom": "^26.1.0",
+    "nostr-tools": "^2.27.0",
+    "ws": "^8.23.4"
   }
 }

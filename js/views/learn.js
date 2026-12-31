@@ -2,6 +2,7 @@
 import { LANGS, isLessonDone } from '../state.js';
 import { loadCourse, nextLesson, LEVELS, LEVEL_NAMES } from '../content.js';
 import { icon, escapeHtml, pageHead } from '../ui.js';
+import { lessonKey, unitKey, scoreHtml, paintScores, loadRatings, rateHtml, wireRate } from '../ratings.js';
 
 const remember = {}; // nível aberto em cada idioma, enquanto o app está aberto
 
@@ -10,6 +11,7 @@ export function lessonRow(lang, l, href, { note = '' } = {}) {
   return `<li><a class="lesson-row ${done ? 'done' : ''}" href="${href}">
     <span class="tick">${icon(done ? 'check' : 'play_arrow', 'ms-sm')}</span>
     <span class="grow">${escapeHtml(l.title)}${note ? `<small>${escapeHtml(note)}</small>` : ''}</span>
+    ${l.mine ? '' : scoreHtml(lessonKey(lang, l.id))}
     ${done ? '<span class="sr-only">concluída</span>' : ''}
   </a></li>`;
 }
@@ -55,13 +57,15 @@ export async function renderLearn(root, { lang }) {
         return `<details class="unit" name="unit" ${u === open ? 'open' : ''}>
           <summary>
             <span class="row-icon">${icon(u.icon)}</span>
-            <span class="grow"><strong>${escapeHtml(u.title)}</strong><span>${escapeHtml(u.desc)}</span></span>
+            <span class="grow"><strong>${escapeHtml(u.title)}</strong><span>${escapeHtml(u.desc)}</span>${scoreHtml(unitKey(lang, u.id))}</span>
             <span class="count" aria-label="${n} de ${u.lessons.length} concluídas">${n}/${u.lessons.length}</span>
             ${icon('expand_more')}
           </summary>
           <ol class="lesson-list">${u.lessons.map((l) => lessonRow(lang, l, `#/${lang}/lesson/${l.id}`)).join('')}</ol>
+          ${n ? rateHtml(unitKey(lang, u.id), 'este módulo') : ''}
         </details>`;
       }).join('')}</div>`;
+    wireRate(list, () => paintScores(list));
   }
 
   function drawMine() {
@@ -112,5 +116,5 @@ export async function renderLearn(root, { lang }) {
   q.addEventListener('input', drawSearch);
   if (window.location.hash.endsWith('/mine')) level = 'mine';
   drawLevel();
-
+  loadRatings(lang, course.rateKeys).then((news) => { if (news) paintScores(list); });
 }

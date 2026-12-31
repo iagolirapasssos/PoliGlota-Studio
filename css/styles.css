@@ -21,6 +21,7 @@
   --text: #16211f;
   --soft: #56635f;
   --sun: #ffc83d;
+  --star: #a86400;
   --ok: #1c7a45;
   --ok-bg: #dff3e6;
   --bad: #b3361f;
@@ -39,6 +40,7 @@
 }
 html.dark {
   color-scheme: dark;
+  --star: #ffc83d;
   --lang-en: #86b0ff;
   --lang-fr: #dba0ec;
   --lang-zh: #ff9a86;
@@ -62,7 +64,7 @@ html.contrast {
   --lang-en: #0b3a94; --lang-fr: #5d1a70; --lang-zh: #8a1505; --lang-ko: #00463e; --ok: #00451c; --bad: #7d1400;
 }
 html.contrast.dark {
-  --bg: #000000; --surface: #000000; --surface-2: #000000; --line: #ffffff; --text: #ffffff; --soft: #ececec;
+  --star: #ffd970;  --bg: #000000; --surface: #000000; --surface-2: #000000; --line: #ffffff; --text: #ffffff; --soft: #ececec;
   --lang-en: #b9d2ff; --lang-fr: #f2ccff; --lang-zh: #ffcabf; --lang-ko: #a5f5ea; --ok: #b4ffcf; --bad: #ffcabf; --ok-bg: #000; --bad-bg: #000;
 }
 
@@ -97,6 +99,7 @@ label:has(> .sr-only:focus-visible) { outline: 3px solid var(--accent); outline-
   letter-spacing: normal; word-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; font-feature-settings: 'liga'; user-select: none; vertical-align: -.28em;
 }
 .ms-sm { font-size: 1.2em; }
+.ms-fill { font-variation-settings: 'FILL' 1; }
 .ms-xl { font-size: 2.6em; }
 .grow { flex: 1; min-width: 0; }
 .center { text-align: center; }
@@ -347,6 +350,21 @@ html.dark .btn-hero { background: var(--bg); color: var(--text); }
 .tile:disabled { opacity: .22; }
 .type-row { display: flex; gap: 8px; }
 .type-row .btn { border-radius: 16px; flex: none; }
+
+/* ---------- Notas ---------- */
+.score { color: var(--soft); font-size: .9rem; font-weight: 600; white-space: nowrap; }
+.score:empty { display: none !important; }
+.score .ms { color: var(--star); margin-right: 3px; }
+.rating { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 16px; background: var(--surface); border-radius: var(--r); }
+.unit .rating { margin: 0 14px; padding: 14px 0; border-top: 1px solid var(--line); border-radius: 0; }
+.rating fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.rating legend { font-weight: 700; padding: 0; margin: 0 auto 4px; }
+.stars { display: flex; justify-content: center; }
+.stars label { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; color: var(--soft); font-size: 1.25rem; }
+.stars label.on { color: var(--star); }
+.stars label.on .ms { font-variation-settings: 'FILL' 1; }
+.stars input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.stars label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: -3px; }
 
 /* ---------- Conversa ---------- */
 .chatting { height: calc(100dvh - 80px); flex: none; margin: 0 -16px; padding: 0 16px; overflow: hidden; }
