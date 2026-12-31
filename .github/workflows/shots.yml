@@ -1,0 +1,17 @@
+name: Fotos (temporário)
+on:
+  push:
+    branches: [testes-visuais]
+permissions:
+  contents: write
+jobs:
+  shots:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm i --no-save playwright && npx playwright install --with-deps chromium && node shots.mjs
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f shots && git commit -m "fotos" && git push
