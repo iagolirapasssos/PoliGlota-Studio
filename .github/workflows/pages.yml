@@ -28,7 +28,7 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Separar os arquivos do site
-        run: node scripts/build_www.mjs && cp sw.js www/
+        run: node scripts/build_www.mjs && cp sw.js google329f8a729a90c0e3.html www/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
