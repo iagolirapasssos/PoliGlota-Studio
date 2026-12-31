@@ -36,7 +36,7 @@ function voicePair(bcp47) {
 export function getVoiceStatus() {
   const all = refresh();
   const has = (p) => all.some((v) => norm(v.lang).startsWith(p));
-  return { supported: Boolean(synth), total: all.length, en: has('en'), zh: has('zh'), ko: has('ko'), fr: has('fr') };
+  return { supported: Boolean(synth), total: all.length, en: has('en'), zh: has('zh'), ko: has('ko'), fr: has('fr'), es: has('es') };
 }
 
 let token = 0;

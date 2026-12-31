@@ -12,6 +12,8 @@
   --lang-fr: #8a3f9e;
   --lang-zh: #c23a27;
   --lang-ko: #08766a;
+  --lang-es: #a34d00;
+  --lang-poly: #3f4a8a;
   --accent: var(--lang-en);
 
   --bg: #f2f5f1;
@@ -45,6 +47,8 @@ html.dark {
   --lang-fr: #dba0ec;
   --lang-zh: #ff9a86;
   --lang-ko: #5fd3c3;
+  --lang-es: #ffb37a;
+  --lang-poly: #b9c2ff;
   --bg: #0f1716;
   --surface: #18221f;
   --surface-2: #23302c;
@@ -61,11 +65,11 @@ html.dark {
 }
 html.contrast {
   --bg: #ffffff; --surface: #ffffff; --surface-2: #ffffff; --line: #000000; --text: #000000; --soft: #1d1d1d;
-  --lang-en: #0b3a94; --lang-fr: #5d1a70; --lang-zh: #8a1505; --lang-ko: #00463e; --ok: #00451c; --bad: #7d1400;
+  --lang-en: #0b3a94; --lang-fr: #5d1a70; --lang-zh: #8a1505; --lang-ko: #00463e; --lang-es: #6b3000; --lang-poly: #1d2659; --ok: #00451c; --bad: #7d1400;
 }
 html.contrast.dark {
   --star: #ffd970;  --bg: #000000; --surface: #000000; --surface-2: #000000; --line: #ffffff; --text: #ffffff; --soft: #ececec;
-  --lang-en: #b9d2ff; --lang-fr: #f2ccff; --lang-zh: #ffcabf; --lang-ko: #a5f5ea; --ok: #b4ffcf; --bad: #ffcabf; --ok-bg: #000; --bad-bg: #000;
+  --lang-en: #b9d2ff; --lang-fr: #f2ccff; --lang-zh: #ffcabf; --lang-ko: #a5f5ea; --lang-es: #ffd4b0; --lang-poly: #dfe3ff; --ok: #b4ffcf; --bad: #ffcabf; --ok-bg: #000; --bad-bg: #000;
 }
 
 * { box-sizing: border-box; }
@@ -354,6 +358,23 @@ html.dark .btn-hero { background: var(--bg); color: var(--text); }
 .app-body { padding: 0 14px 16px; display: flex; flex-direction: column; gap: 10px; }
 .apps-link { align-self: center; margin-top: 6px; }
 .welcome .apps-link { margin-top: 20px; }
+
+/* ---------- Poliglota ---------- */
+.lang-card strong small { display: block; margin-top: 6px; font: 500 .85rem/1.3 var(--body); color: var(--soft); }
+.poly-setup { display: flex; flex-direction: column; gap: 14px; }
+.poly-setup h2 { margin: 0; font-size: 1.05rem; }
+.poly-langs { display: flex; flex-wrap: wrap; gap: 8px; }
+.poly-langs button { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 700; }
+.poly-langs button[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+.poly-line { background: var(--surface); border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.poly-line.now, .poly-row.now { outline: 3px solid var(--accent); }
+.poly-line h3 { margin: 0 0 4px; font-size: 1rem; font-weight: 600; color: var(--soft); }
+.poly-row { display: grid; grid-template-columns: 2.4rem 1fr auto; align-items: center; gap: 10px; border-radius: 12px; padding: 2px 4px; }
+.poly-row .code { font-weight: 800; font-size: .85rem; color: var(--accent); }
+.poly-row .native { font-size: 1.12rem; font-weight: 600; }
+.tag { display: block; font-size: .8rem; font-weight: 700; opacity: .85; }
+.bubble .tag { margin-bottom: 2px; }
+.script.poly { display: flex; flex-direction: column; gap: 12px; }
 
 /* ---------- Notas ---------- */
 .score { color: var(--soft); font-size: .9rem; font-weight: 600; white-space: nowrap; }

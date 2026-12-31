@@ -1,405 +1,405 @@
 %A2
 #compras|Compras e serviços|shopping_bag|Lojas, tamanhos, preços, trocas e consertos
 @Só estou olhando|Vendedora|2|"I'm just looking" é a resposta educada para o vendedor deixar você à vontade.
-Olá, posso ajudar?|Hello, can I help you?|Bonjour, je peux vous aider ?|您好，需要帮忙吗？|안녕하세요, 도와드릴까요?
-Não, obrigado. Só estou olhando.|No, thanks. I'm just looking.|Non merci, je regarde seulement.|不用，谢谢，我只是看看。|아니요, 그냥 구경하는 거예요.
-Tudo bem. Hoje os casacos estão em promoção.|All right. Coats are on sale today.|Très bien. Les manteaux sont en promotion aujourd'hui.|好的，今天外套打折。|네. 오늘 외투가 세일이에요.
-É mesmo? Quanto é o desconto?|Really? How much is the discount?|Ah bon ? La réduction est de combien ?|真的吗？打几折？|정말요? 얼마나 할인해요?
-Trinta por cento.|Thirty percent off.|Trente pour cent.|打七折。|삼십 퍼센트요.
-Então vou dar uma olhada neles.|Then I'll take a look at them.|Alors je vais y jeter un œil.|那我去看看。|그럼 한번 볼게요.
-=promoção|sale|promotion|打折|세일
-=desconto|discount|réduction|折扣|할인
-=casaco|coat|manteau|外套|외투
+Olá, posso ajudar?|Hello, can I help you?|Bonjour, je peux vous aider ?|您好，需要帮忙吗？|안녕하세요, 도와드릴까요?|Hola, ¿puedo ayudarle?
+Não, obrigado. Só estou olhando.|No, thanks. I'm just looking.|Non merci, je regarde seulement.|不用，谢谢，我只是看看。|아니요, 그냥 구경하는 거예요.|No, gracias. Solo estoy mirando.
+Tudo bem. Hoje os casacos estão em promoção.|All right. Coats are on sale today.|Très bien. Les manteaux sont en promotion aujourd'hui.|好的，今天外套打折。|네. 오늘 외투가 세일이에요.|Está bien. Hoy los abrigos están en oferta.
+É mesmo? Quanto é o desconto?|Really? How much is the discount?|Ah bon ? La réduction est de combien ?|真的吗？打几折？|정말요? 얼마나 할인해요?|¿En serio? ¿De cuánto es el descuento?
+Trinta por cento.|Thirty percent off.|Trente pour cent.|打七折。|삼십 퍼센트요.|Del treinta por ciento.
+Então vou dar uma olhada neles.|Then I'll take a look at them.|Alors je vais y jeter un œil.|那我去看看。|그럼 한번 볼게요.|Entonces voy a echarles un vistazo.
+=promoção|sale|promotion|打折|세일|oferta
+=desconto|discount|réduction|折扣|할인|descuento
+=casaco|coat|manteau|外套|외투|abrigo
 @Posso experimentar?|Vendedor|1|"Try on" é experimentar roupa. "Can I try this on?" vale em qualquer loja.
-Posso experimentar esta camisa?|Can I try on this shirt?|Je peux essayer cette chemise ?|我可以试试这件衬衫吗？|이 셔츠 입어 봐도 돼요?
-Claro, o provador fica ali.|Sure, the fitting room is over there.|Bien sûr, la cabine est là-bas.|当然，试衣间在那边。|네, 탈의실은 저쪽이에요.
-Está um pouco apertada.|It's a little tight.|Elle est un peu serrée.|有点紧。|조금 껴요.
-Quer um tamanho maior?|Would you like a bigger size?|Vous voulez la taille au-dessus ?|要大一号吗？|더 큰 사이즈로 드릴까요?
-Sim, por favor. Tem em azul também?|Yes, please. Do you have it in blue too?|Oui, s'il vous plaît. Vous l'avez aussi en bleu ?|好的。也有蓝色的吗？|네. 파란색도 있어요?
-Tenho sim. Já trago para você.|Yes, I do. I'll bring it to you.|Oui, je vous l'apporte tout de suite.|有，我马上拿给您。|네, 있어요. 바로 가져다드릴게요.
-=camisa|shirt|chemise|衬衫|셔츠
-=tamanho|size|taille|尺码|사이즈
-=apertado|tight|serré|紧|끼는
+Posso experimentar esta camisa?|Can I try on this shirt?|Je peux essayer cette chemise ?|我可以试试这件衬衫吗？|이 셔츠 입어 봐도 돼요?|¿Puedo probarme esta camisa?
+Claro, o provador fica ali.|Sure, the fitting room is over there.|Bien sûr, la cabine est là-bas.|当然，试衣间在那边。|네, 탈의실은 저쪽이에요.|Claro, el probador está allí.
+Está um pouco apertada.|It's a little tight.|Elle est un peu serrée.|有点紧。|조금 껴요.|Me queda un poco apretada.
+Quer um tamanho maior?|Would you like a bigger size?|Vous voulez la taille au-dessus ?|要大一号吗？|더 큰 사이즈로 드릴까요?|¿Quiere una talla más grande?
+Sim, por favor. Tem em azul também?|Yes, please. Do you have it in blue too?|Oui, s'il vous plaît. Vous l'avez aussi en bleu ?|好的。也有蓝色的吗？|네. 파란색도 있어요?|Sí, por favor. ¿La tiene también en azul?
+Tenho sim. Já trago para você.|Yes, I do. I'll bring it to you.|Oui, je vous l'apporte tout de suite.|有，我马上拿给您。|네, 있어요. 바로 가져다드릴게요.|Sí, la tengo. Ahora se la traigo.
+=camisa|shirt|chemise|衬衫|셔츠|camisa
+=tamanho|size|taille|尺码|사이즈|talla
+=apertado|tight|serré|紧|끼는|apretado
 @Quero trocar isto|Atendente|1|"Exchange" é trocar por outro e "return" é devolver.
-Comprei este tênis ontem e quero trocar.|I bought these sneakers yesterday and I want to exchange them.|J'ai acheté ces baskets hier et je voudrais les échanger.|我昨天买了这双运动鞋，想换一下。|어제 이 운동화를 샀는데 교환하고 싶어요.
-Qual é o problema?|What's the problem?|Quel est le problème ?|有什么问题吗？|무슨 문제가 있어요?
-Ficou pequeno. Preciso de um número maior.|They're too small. I need a bigger size.|Elles sont trop petites. Il me faut une taille plus grande.|太小了，我需要大一号。|너무 작아요. 더 큰 사이즈가 필요해요.
-Você tem o recibo?|Do you have the receipt?|Vous avez le ticket de caisse ?|您有小票吗？|영수증 있으세요?
-Tenho, está aqui na caixa.|Yes, it's here in the box.|Oui, il est ici, dans la boîte.|有，在盒子里。|네, 상자 안에 있어요.
-Perfeito. Vou buscar o outro par.|Perfect. I'll get the other pair.|Parfait. Je vais chercher l'autre paire.|好的，我去拿另一双。|네, 다른 걸로 가져올게요.
-=recibo|receipt|ticket de caisse|小票|영수증
-=trocar|to exchange|échanger|换|교환하다
-=par|pair|paire|一双|켤레
+Comprei este tênis ontem e quero trocar.|I bought these sneakers yesterday and I want to exchange them.|J'ai acheté ces baskets hier et je voudrais les échanger.|我昨天买了这双运动鞋，想换一下。|어제 이 운동화를 샀는데 교환하고 싶어요.|Ayer compré estos tenis y quiero cambiarlos.
+Qual é o problema?|What's the problem?|Quel est le problème ?|有什么问题吗？|무슨 문제가 있어요?|¿Cuál es el problema?
+Ficou pequeno. Preciso de um número maior.|They're too small. I need a bigger size.|Elles sont trop petites. Il me faut une taille plus grande.|太小了，我需要大一号。|너무 작아요. 더 큰 사이즈가 필요해요.|Me quedan chicos. Necesito un número más grande.
+Você tem o recibo?|Do you have the receipt?|Vous avez le ticket de caisse ?|您有小票吗？|영수증 있으세요?|¿Tiene el recibo?
+Tenho, está aqui na caixa.|Yes, it's here in the box.|Oui, il est ici, dans la boîte.|有，在盒子里。|네, 상자 안에 있어요.|Sí, está aquí en la caja.
+Perfeito. Vou buscar o outro par.|Perfect. I'll get the other pair.|Parfait. Je vais chercher l'autre paire.|好的，我去拿另一双。|네, 다른 걸로 가져올게요.|Perfecto. Voy a buscar el otro par.
+=recibo|receipt|ticket de caisse|小票|영수증|recibo
+=trocar|to exchange|échanger|换|교환하다|cambiar
+=par|pair|paire|一双|켤레|par
 @Está muito caro|Vendedor de rua|1|Comparar preço: "cheaper" (mais barato), "more expensive" (mais caro).
-Quanto custa esta bolsa?|How much is this bag?|Combien coûte ce sac ?|这个包多少钱？|이 가방 얼마예요?
-Custa oitenta. É feita à mão.|It's eighty. It's handmade.|Quatre-vingts euros. Il est fait main.|八十块，是手工做的。|팔만 원이에요. 수제품이에요.
-É muito caro para mim. Tem uma mais barata?|It's too expensive for me. Do you have a cheaper one?|C'est trop cher pour moi. Vous en avez un moins cher ?|对我来说太贵了。有便宜一点的吗？|저한테는 너무 비싸요. 더 싼 거 있어요?
-Posso fazer por sessenta.|I can do sixty.|Je peux vous le faire à soixante.|六十块可以卖给你。|육만 원에 드릴게요.
-Se eu levar duas, sai por cem?|If I take two, can you do a hundred?|Si j'en prends deux, vous me les faites à cent ?|我买两个，一百块行吗？|두 개 사면 십만 원에 돼요?
-Está bem, fechado!|All right, deal!|D'accord, marché conclu !|好吧，成交！|좋아요, 그렇게 해요!
-=caro|expensive|cher|贵|비싼
-=barato|cheap|bon marché|便宜|싼
-=feito à mão|handmade|fait main|手工的|수제
+Quanto custa esta bolsa?|How much is this bag?|Combien coûte ce sac ?|这个包多少钱？|이 가방 얼마예요?|¿Cuánto cuesta este bolso?
+Custa oitenta. É feita à mão.|It's eighty. It's handmade.|Quatre-vingts euros. Il est fait main.|八十块，是手工做的。|팔만 원이에요. 수제품이에요.|Cuesta ochenta. Está hecho a mano.
+É muito caro para mim. Tem uma mais barata?|It's too expensive for me. Do you have a cheaper one?|C'est trop cher pour moi. Vous en avez un moins cher ?|对我来说太贵了。有便宜一点的吗？|저한테는 너무 비싸요. 더 싼 거 있어요?|Es muy caro para mí. ¿Tiene uno más barato?
+Posso fazer por sessenta.|I can do sixty.|Je peux vous le faire à soixante.|六十块可以卖给你。|육만 원에 드릴게요.|Se lo puedo dejar en sesenta.
+Se eu levar duas, sai por cem?|If I take two, can you do a hundred?|Si j'en prends deux, vous me les faites à cent ?|我买两个，一百块行吗？|두 개 사면 십만 원에 돼요?|Si llevo dos, ¿me los deja en cien?
+Está bem, fechado!|All right, deal!|D'accord, marché conclu !|好吧，成交！|좋아요, 그렇게 해요!|Está bien, ¡trato hecho!
+=caro|expensive|cher|贵|비싼|caro
+=barato|cheap|bon marché|便宜|싼|barato
+=feito à mão|handmade|fait main|手工的|수제|hecho a mano
 @No caixa|Caixa|2|"Do you have a loyalty card?" pergunta sobre o cartão fidelidade da loja.
-Você tem o cartão da loja?|Do you have a store card?|Vous avez la carte du magasin ?|您有会员卡吗？|회원 카드 있으세요?
-Não, não tenho.|No, I don't.|Non, je n'en ai pas.|没有。|아니요, 없어요.
-Precisa de sacola?|Do you need a bag?|Vous voulez un sac ?|需要袋子吗？|봉투 필요하세요?
-Não, eu trouxe a minha.|No, I brought my own.|Non, j'ai apporté le mien.|不用，我自己带了。|아니요, 제 것을 가져왔어요.
-São vinte e três e cinquenta.|That's twenty-three fifty.|Ça fait vingt-trois cinquante.|一共二十三块五。|이만 삼천오백 원입니다.
-Posso pagar com o celular?|Can I pay with my phone?|Je peux payer avec mon téléphone ?|可以用手机支付吗？|휴대폰으로 결제해도 돼요?
-=sacola|bag|sac|袋子|봉투
-=pagar|to pay|payer|付钱|내다
-=celular|phone|téléphone|手机|휴대폰
+Você tem o cartão da loja?|Do you have a store card?|Vous avez la carte du magasin ?|您有会员卡吗？|회원 카드 있으세요?|¿Tiene la tarjeta de la tienda?
+Não, não tenho.|No, I don't.|Non, je n'en ai pas.|没有。|아니요, 없어요.|No, no la tengo.
+Precisa de sacola?|Do you need a bag?|Vous voulez un sac ?|需要袋子吗？|봉투 필요하세요?|¿Necesita una bolsa?
+Não, eu trouxe a minha.|No, I brought my own.|Non, j'ai apporté le mien.|不用，我自己带了。|아니요, 제 것을 가져왔어요.|No, traje la mía.
+São vinte e três e cinquenta.|That's twenty-three fifty.|Ça fait vingt-trois cinquante.|一共二十三块五。|이만 삼천오백 원입니다.|Son veintitrés con cincuenta.
+Posso pagar com o celular?|Can I pay with my phone?|Je peux payer avec mon téléphone ?|可以用手机支付吗？|휴대폰으로 결제해도 돼요?|¿Puedo pagar con el celular?
+=sacola|bag|sac|袋子|봉투|bolsa
+=pagar|to pay|payer|付钱|내다|pagar
+=celular|phone|téléphone|手机|휴대폰|celular
 @No salão|Cabeleireira|2|"I'd like a haircut" pede o corte. Para tirar só um pouco: "just a trim".
-Como você quer o cabelo?|How would you like your hair?|Vous voulez quelle coupe ?|您想剪什么样的发型？|머리 어떻게 해 드릴까요?
-Só um pouco mais curto, por favor.|Just a little shorter, please.|Juste un peu plus court, s'il vous plaît.|稍微剪短一点就行。|조금만 짧게 잘라 주세요.
-Assim está bom?|Is this okay?|Comme ça, ça va ?|这样可以吗？|이 정도면 괜찮으세요?
-Pode cortar mais dos lados.|You can cut more on the sides.|Vous pouvez couper plus sur les côtés.|两边可以再剪一点。|옆을 더 잘라 주세요.
-Quer lavar também?|Would you like a wash too?|Vous voulez aussi un shampoing ?|也要洗头吗？|머리도 감으시겠어요?
-Não precisa. Gostei muito do resultado!|No need. I really like the result!|Pas besoin. J'aime beaucoup le résultat !|不用了。我很喜欢！|괜찮아요. 정말 마음에 들어요!
-=cabelo|hair|cheveux|头发|머리
-=curto|short|court|短|짧은
-=lados|sides|côtés|两边|옆
+Como você quer o cabelo?|How would you like your hair?|Vous voulez quelle coupe ?|您想剪什么样的发型？|머리 어떻게 해 드릴까요?|¿Cómo quiere el cabello?
+Só um pouco mais curto, por favor.|Just a little shorter, please.|Juste un peu plus court, s'il vous plaît.|稍微剪短一点就行。|조금만 짧게 잘라 주세요.|Solo un poco más corto, por favor.
+Assim está bom?|Is this okay?|Comme ça, ça va ?|这样可以吗？|이 정도면 괜찮으세요?|¿Así está bien?
+Pode cortar mais dos lados.|You can cut more on the sides.|Vous pouvez couper plus sur les côtés.|两边可以再剪一点。|옆을 더 잘라 주세요.|Puede cortar más a los lados.
+Quer lavar também?|Would you like a wash too?|Vous voulez aussi un shampoing ?|也要洗头吗？|머리도 감으시겠어요?|¿También quiere lavárselo?
+Não precisa. Gostei muito do resultado!|No need. I really like the result!|Pas besoin. J'aime beaucoup le résultat !|不用了。我很喜欢！|괜찮아요. 정말 마음에 들어요!|No hace falta. ¡Me gusta mucho cómo quedó!
+=cabelo|hair|cheveux|头发|머리|cabello
+=curto|short|court|短|짧은|corto
+=lados|sides|côtés|两边|옆|lados
 @Consertando o celular|Técnico|1|"It doesn't work" serve para qualquer coisa quebrada, de celular a chuveiro.
-Meu celular caiu e a tela quebrou.|I dropped my phone and the screen broke.|J'ai fait tomber mon téléphone et l'écran s'est cassé.|我的手机掉了，屏幕碎了。|휴대폰을 떨어뜨려서 화면이 깨졌어요.
-Deixe eu ver. Ele ainda liga?|Let me see. Does it still turn on?|Faites voir. Il s'allume encore ?|我看看。还能开机吗？|한번 볼게요. 아직 켜져요?
-Liga, mas a tela não responde.|It does, but the screen doesn't respond.|Oui, mais l'écran ne répond pas.|能，但是屏幕没反应。|켜지는데 화면이 반응을 안 해요.
-Posso trocar a tela até amanhã.|I can replace the screen by tomorrow.|Je peux changer l'écran d'ici demain.|我明天之前可以换好屏幕。|내일까지 화면을 바꿔 드릴 수 있어요.
-Quanto vai custar?|How much will it cost?|Ça va coûter combien ?|要多少钱？|얼마나 들어요?
-Cem, com garantia de três meses.|A hundred, with a three-month warranty.|Cent euros, avec une garantie de trois mois.|一百块，保修三个月。|십만 원이고 삼 개월 보증돼요.
-=tela|screen|écran|屏幕|화면
-=quebrar|to break|casser|坏|깨지다
-=garantia|warranty|garantie|保修|보증
+Meu celular caiu e a tela quebrou.|I dropped my phone and the screen broke.|J'ai fait tomber mon téléphone et l'écran s'est cassé.|我的手机掉了，屏幕碎了。|휴대폰을 떨어뜨려서 화면이 깨졌어요.|Se me cayó el celular y se rompió la pantalla.
+Deixe eu ver. Ele ainda liga?|Let me see. Does it still turn on?|Faites voir. Il s'allume encore ?|我看看。还能开机吗？|한번 볼게요. 아직 켜져요?|Déjeme ver. ¿Todavía enciende?
+Liga, mas a tela não responde.|It does, but the screen doesn't respond.|Oui, mais l'écran ne répond pas.|能，但是屏幕没反应。|켜지는데 화면이 반응을 안 해요.|Enciende, pero la pantalla no responde.
+Posso trocar a tela até amanhã.|I can replace the screen by tomorrow.|Je peux changer l'écran d'ici demain.|我明天之前可以换好屏幕。|내일까지 화면을 바꿔 드릴 수 있어요.|Puedo cambiar la pantalla para mañana.
+Quanto vai custar?|How much will it cost?|Ça va coûter combien ?|要多少钱？|얼마나 들어요?|¿Cuánto va a costar?
+Cem, com garantia de três meses.|A hundred, with a three-month warranty.|Cent euros, avec une garantie de trois mois.|一百块，保修三个月。|십만 원이고 삼 개월 보증돼요.|Cien, con garantía de tres meses.
+=tela|screen|écran|屏幕|화면|pantalla
+=quebrar|to break|casser|坏|깨지다|romper
+=garantia|warranty|garantie|保修|보증|garantía
 @No correio|Atendente|1|"How long does it take?" pergunta quanto tempo algo demora.
-Quero enviar este pacote para o Brasil.|I'd like to send this package to Brazil.|Je voudrais envoyer ce colis au Brésil.|我想把这个包裹寄到巴西。|이 소포를 브라질로 보내고 싶어요.
-O que tem dentro?|What's inside?|Qu'est-ce qu'il y a dedans ?|里面是什么？|안에 뭐가 들어 있어요?
-São livros e uma camiseta.|Books and a T-shirt.|Des livres et un tee-shirt.|书和一件T恤。|책하고 티셔츠예요.
-Normal ou expresso?|Standard or express?|Normal ou express ?|普通还是快递？|일반이요, 빠른우편이요?
-Quanto tempo demora o normal?|How long does standard take?|L'envoi normal prend combien de temps ?|普通的要多久？|일반은 얼마나 걸려요?
-Mais ou menos duas semanas.|About two weeks.|Environ deux semaines.|大概两个星期。|이 주 정도 걸려요.
-=pacote|package|colis|包裹|소포
-=enviar|to send|envoyer|寄|보내다
-=semana|week|semaine|星期|주
+Quero enviar este pacote para o Brasil.|I'd like to send this package to Brazil.|Je voudrais envoyer ce colis au Brésil.|我想把这个包裹寄到巴西。|이 소포를 브라질로 보내고 싶어요.|Quiero enviar este paquete a Brasil.
+O que tem dentro?|What's inside?|Qu'est-ce qu'il y a dedans ?|里面是什么？|안에 뭐가 들어 있어요?|¿Qué hay adentro?
+São livros e uma camiseta.|Books and a T-shirt.|Des livres et un tee-shirt.|书和一件T恤。|책하고 티셔츠예요.|Son libros y una camiseta.
+Normal ou expresso?|Standard or express?|Normal ou express ?|普通还是快递？|일반이요, 빠른우편이요?|¿Normal o exprés?
+Quanto tempo demora o normal?|How long does standard take?|L'envoi normal prend combien de temps ?|普通的要多久？|일반은 얼마나 걸려요?|¿Cuánto tarda el normal?
+Mais ou menos duas semanas.|About two weeks.|Environ deux semaines.|大概两个星期。|이 주 정도 걸려요.|Más o menos dos semanas.
+=pacote|package|colis|包裹|소포|paquete
+=enviar|to send|envoyer|寄|보내다|enviar
+=semana|week|semaine|星期|주|semana
 @Comprando um presente|Vendedora|2|"It's for my..." explica o presente: "It's for my mother".
-Está procurando algo especial?|Are you looking for something special?|Vous cherchez quelque chose de particulier ?|您在找什么特别的东西吗？|특별히 찾으시는 거 있으세요?
-Um presente para a minha mãe.|A present for my mother.|Un cadeau pour ma mère.|给我妈妈的礼物。|어머니 선물이요.
-Do que ela gosta?|What does she like?|Qu'est-ce qu'elle aime ?|她喜欢什么？|뭘 좋아하세요?
-Ela adora plantas e livros.|She loves plants and books.|Elle adore les plantes et les livres.|她很喜欢植物和书。|식물하고 책을 정말 좋아하세요.
-Este livro sobre jardins é lindo.|This book about gardens is beautiful.|Ce livre sur les jardins est magnifique.|这本关于花园的书很漂亮。|이 정원 책이 참 예뻐요.
-Perfeito! Pode embrulhar para presente?|Perfect! Can you gift-wrap it?|Parfait ! Vous pouvez faire un paquet cadeau ?|太好了！可以包装成礼物吗？|좋아요! 선물 포장해 주실 수 있어요?
-=planta|plant|plante|植物|식물
-=jardim|garden|jardin|花园|정원
-=embrulhar|to wrap|emballer|包装|포장하다
+Está procurando algo especial?|Are you looking for something special?|Vous cherchez quelque chose de particulier ?|您在找什么特别的东西吗？|특별히 찾으시는 거 있으세요?|¿Busca algo especial?
+Um presente para a minha mãe.|A present for my mother.|Un cadeau pour ma mère.|给我妈妈的礼物。|어머니 선물이요.|Un regalo para mi mamá.
+Do que ela gosta?|What does she like?|Qu'est-ce qu'elle aime ?|她喜欢什么？|뭘 좋아하세요?|¿Qué le gusta?
+Ela adora plantas e livros.|She loves plants and books.|Elle adore les plantes et les livres.|她很喜欢植物和书。|식물하고 책을 정말 좋아하세요.|Le encantan las plantas y los libros.
+Este livro sobre jardins é lindo.|This book about gardens is beautiful.|Ce livre sur les jardins est magnifique.|这本关于花园的书很漂亮。|이 정원 책이 참 예뻐요.|Este libro sobre jardines es precioso.
+Perfeito! Pode embrulhar para presente?|Perfect! Can you gift-wrap it?|Parfait ! Vous pouvez faire un paquet cadeau ?|太好了！可以包装成礼物吗？|좋아요! 선물 포장해 주실 수 있어요?|¡Perfecto! ¿Me lo puede envolver para regalo?
+=planta|plant|plante|植物|식물|planta
+=jardim|garden|jardin|花园|정원|jardín
+=embrulhar|to wrap|emballer|包装|포장하다|envolver
 @Compra pela internet|Atendimento|1|"It hasn't arrived yet" = ainda não chegou. "Yet" vai no fim da frase.
-Meu pedido ainda não chegou.|My order hasn't arrived yet.|Ma commande n'est pas encore arrivée.|我的订单还没到。|주문한 게 아직 안 왔어요.
-Qual é o número do pedido?|What's the order number?|Quel est le numéro de commande ?|订单号是多少？|주문 번호가 어떻게 되세요?
-É quatro, cinco, oito, nove.|It's four, five, eight, nine.|C'est quatre, cinq, huit, neuf.|四五八九。|사, 오, 팔, 구예요.
-Ele vai ser entregue amanhã.|It will be delivered tomorrow.|Elle sera livrée demain.|明天会送到。|내일 배달될 거예요.
-Posso mudar o endereço de entrega?|Can I change the delivery address?|Je peux changer l'adresse de livraison ?|我可以改送货地址吗？|배송 주소를 바꿀 수 있어요?
-Infelizmente, agora não é possível.|Unfortunately, that's not possible now.|Malheureusement, ce n'est plus possible.|很抱歉，现在不能改了。|죄송하지만 지금은 안 돼요.
-=pedido|order|commande|订单|주문
-=entrega|delivery|livraison|送货|배송
-=mudar|to change|changer|改|바꾸다
+Meu pedido ainda não chegou.|My order hasn't arrived yet.|Ma commande n'est pas encore arrivée.|我的订单还没到。|주문한 게 아직 안 왔어요.|Mi pedido todavía no ha llegado.
+Qual é o número do pedido?|What's the order number?|Quel est le numéro de commande ?|订单号是多少？|주문 번호가 어떻게 되세요?|¿Cuál es el número del pedido?
+É quatro, cinco, oito, nove.|It's four, five, eight, nine.|C'est quatre, cinq, huit, neuf.|四五八九。|사, 오, 팔, 구예요.|Es cuatro, cinco, ocho, nueve.
+Ele vai ser entregue amanhã.|It will be delivered tomorrow.|Elle sera livrée demain.|明天会送到。|내일 배달될 거예요.|Se lo van a entregar mañana.
+Posso mudar o endereço de entrega?|Can I change the delivery address?|Je peux changer l'adresse de livraison ?|我可以改送货地址吗？|배송 주소를 바꿀 수 있어요?|¿Puedo cambiar la dirección de entrega?
+Infelizmente, agora não é possível.|Unfortunately, that's not possible now.|Malheureusement, ce n'est plus possible.|很抱歉，现在不能改了。|죄송하지만 지금은 안 돼요.|Lamentablemente, ahora no es posible.
+=pedido|order|commande|订单|주문|pedido
+=entrega|delivery|livraison|送货|배송|entrega
+=mudar|to change|changer|改|바꾸다|cambiar
 #viagem|Viagem|flight|Aeroporto, hotel, passeios e imprevistos
 @Check-in no aeroporto|Atendente|2|"Window seat" é janela e "aisle seat" é corredor. O S de aisle é mudo.
-Bom dia. Passaporte, por favor.|Good morning. Passport, please.|Bonjour. Votre passeport, s'il vous plaît.|早上好，请出示护照。|안녕하세요. 여권 주세요.
-Aqui está. Tenho uma mala para despachar.|Here you are. I have one bag to check.|Le voici. J'ai une valise à enregistrer.|给您。我有一件行李要托运。|여기 있어요. 부칠 가방이 하나 있어요.
-Você prefere janela ou corredor?|Do you prefer a window or an aisle seat?|Vous préférez hublot ou couloir ?|您要靠窗还是靠过道？|창가 자리와 통로 자리 중 어느 쪽이 좋으세요?
-Janela, se for possível.|Window, if possible.|Hublot, si possible.|可以的话，靠窗。|가능하면 창가요.
-O embarque é no portão doze.|Boarding is at gate twelve.|L'embarquement est porte douze.|在十二号登机口登机。|십이 번 탑승구에서 탑승하세요.
-A que horas começa o embarque?|What time does boarding start?|L'embarquement commence à quelle heure ?|几点开始登机？|탑승은 몇 시에 시작해요?
-=mala|suitcase|valise|行李箱|여행 가방
-=portão|gate|porte|登机口|탑승구
-=corredor|aisle|couloir|过道|통로
+Bom dia. Passaporte, por favor.|Good morning. Passport, please.|Bonjour. Votre passeport, s'il vous plaît.|早上好，请出示护照。|안녕하세요. 여권 주세요.|Buenos días. Pasaporte, por favor.
+Aqui está. Tenho uma mala para despachar.|Here you are. I have one bag to check.|Le voici. J'ai une valise à enregistrer.|给您。我有一件行李要托运。|여기 있어요. 부칠 가방이 하나 있어요.|Aquí tiene. Tengo una maleta para documentar.
+Você prefere janela ou corredor?|Do you prefer a window or an aisle seat?|Vous préférez hublot ou couloir ?|您要靠窗还是靠过道？|창가 자리와 통로 자리 중 어느 쪽이 좋으세요?|¿Prefiere ventana o pasillo?
+Janela, se for possível.|Window, if possible.|Hublot, si possible.|可以的话，靠窗。|가능하면 창가요.|Ventana, si es posible.
+O embarque é no portão doze.|Boarding is at gate twelve.|L'embarquement est porte douze.|在十二号登机口登机。|십이 번 탑승구에서 탑승하세요.|El embarque es por la puerta doce.
+A que horas começa o embarque?|What time does boarding start?|L'embarquement commence à quelle heure ?|几点开始登机？|탑승은 몇 시에 시작해요?|¿A qué hora empieza el embarque?
+=mala|suitcase|valise|行李箱|여행 가방|maleta
+=portão|gate|porte|登机口|탑승구|puerta de embarque
+=corredor|aisle|couloir|过道|통로|pasillo
 @Na imigração|Agente|2|Respostas curtas funcionam melhor aqui: "Vacation", "Ten days", "At a hotel".
-Qual é o motivo da sua viagem?|What's the purpose of your trip?|Quel est le motif de votre voyage ?|您此行的目的是什么？|방문 목적이 무엇입니까?
-Estou de férias.|I'm on vacation.|Je suis en vacances.|我来度假。|휴가로 왔어요.
-Quanto tempo vai ficar?|How long are you staying?|Vous restez combien de temps ?|您要待多久？|얼마나 머무르세요?
-Vou ficar dez dias.|I'm staying for ten days.|Je reste dix jours.|我要待十天。|열흘 동안 있을 거예요.
-Onde vai se hospedar?|Where are you staying?|Où allez-vous loger ?|您住在哪里？|어디에서 묵으세요?
-Em um hotel no centro. Aqui está a reserva.|At a hotel downtown. Here's the booking.|Dans un hôtel au centre. Voici la réservation.|住在市中心的酒店，这是预订单。|시내 호텔이요. 여기 예약 확인서예요.
-=férias|vacation|vacances|假期|휴가
-=ficar|to stay|rester|待|머무르다
-=reserva|booking|réservation|预订|예약
+Qual é o motivo da sua viagem?|What's the purpose of your trip?|Quel est le motif de votre voyage ?|您此行的目的是什么？|방문 목적이 무엇입니까?|¿Cuál es el motivo de su viaje?
+Estou de férias.|I'm on vacation.|Je suis en vacances.|我来度假。|휴가로 왔어요.|Estoy de vacaciones.
+Quanto tempo vai ficar?|How long are you staying?|Vous restez combien de temps ?|您要待多久？|얼마나 머무르세요?|¿Cuánto tiempo se va a quedar?
+Vou ficar dez dias.|I'm staying for ten days.|Je reste dix jours.|我要待十天。|열흘 동안 있을 거예요.|Me voy a quedar diez días.
+Onde vai se hospedar?|Where are you staying?|Où allez-vous loger ?|您住在哪里？|어디에서 묵으세요?|¿Dónde se va a hospedar?
+Em um hotel no centro. Aqui está a reserva.|At a hotel downtown. Here's the booking.|Dans un hôtel au centre. Voici la réservation.|住在市中心的酒店，这是预订单。|시내 호텔이요. 여기 예약 확인서예요.|En un hotel del centro. Aquí está la reservación.
+=férias|vacation|vacances|假期|휴가|vacaciones
+=ficar|to stay|rester|待|머무르다|quedarse
+=reserva|booking|réservation|预订|예약|reservación
 @Chegando ao hotel|Recepcionista|1|"I have a reservation under..." e o sobrenome: assim se faz check-in.
-Boa tarde, tenho uma reserva em nome de Silva.|Good afternoon, I have a reservation under Silva.|Bonjour, j'ai une réservation au nom de Silva.|下午好，我有预订，姓席尔瓦。|안녕하세요, 실바 이름으로 예약했어요.
-Sim, um quarto para três noites.|Yes, one room for three nights.|Oui, une chambre pour trois nuits.|是的，一间房，住三晚。|네, 방 하나, 삼 박이시네요.
-O café da manhã está incluído?|Is breakfast included?|Le petit déjeuner est compris ?|包括早餐吗？|아침 식사가 포함돼요?
-Está. É das sete às dez.|Yes, from seven to ten.|Oui, de sept heures à dix heures.|包括，七点到十点。|네, 일곱 시부터 열 시까지예요.
-E qual é a senha do wi-fi?|And what's the wifi password?|Et quel est le code du wifi ?|无线网密码是什么？|와이파이 비밀번호가 뭐예요?
-Está neste cartão, junto com a chave.|It's on this card, with your key.|Il est sur cette carte, avec la clé.|在这张卡上，还有钥匙。|열쇠와 함께 이 카드에 있어요.
-=quarto|room|chambre|房间|방
-=senha|password|mot de passe|密码|비밀번호
-=incluído|included|compris|包括|포함된
+Boa tarde, tenho uma reserva em nome de Silva.|Good afternoon, I have a reservation under Silva.|Bonjour, j'ai une réservation au nom de Silva.|下午好，我有预订，姓席尔瓦。|안녕하세요, 실바 이름으로 예약했어요.|Buenas tardes, tengo una reservación a nombre de Silva.
+Sim, um quarto para três noites.|Yes, one room for three nights.|Oui, une chambre pour trois nuits.|是的，一间房，住三晚。|네, 방 하나, 삼 박이시네요.|Sí, una habitación para tres noches.
+O café da manhã está incluído?|Is breakfast included?|Le petit déjeuner est compris ?|包括早餐吗？|아침 식사가 포함돼요?|¿El desayuno está incluido?
+Está. É das sete às dez.|Yes, from seven to ten.|Oui, de sept heures à dix heures.|包括，七点到十点。|네, 일곱 시부터 열 시까지예요.|Sí. Es de siete a diez.
+E qual é a senha do wi-fi?|And what's the wifi password?|Et quel est le code du wifi ?|无线网密码是什么？|와이파이 비밀번호가 뭐예요?|¿Y cuál es la contraseña del wifi?
+Está neste cartão, junto com a chave.|It's on this card, with your key.|Il est sur cette carte, avec la clé.|在这张卡上，还有钥匙。|열쇠와 함께 이 카드에 있어요.|Está en esta tarjeta, junto con la llave.
+=quarto|room|chambre|房间|방|habitación
+=senha|password|mot de passe|密码|비밀번호|contraseña
+=incluído|included|compris|包括|포함된|incluido
 @Problema no quarto|Recepcionista|1|Para reclamar com educação, comece com "I'm sorry, but..." e diga o problema.
-Desculpe, o ar-condicionado não funciona.|I'm sorry, but the air conditioning doesn't work.|Excusez-moi, la climatisation ne marche pas.|不好意思，空调坏了。|죄송한데 에어컨이 안 돼요.
-Sinto muito. Qual é o seu quarto?|I'm so sorry. What's your room number?|Je suis désolé. Quel est votre numéro de chambre ?|很抱歉。您住哪个房间？|죄송합니다. 몇 호실이세요?
-Duzentos e quatro. E não tem toalhas.|Two oh four. And there are no towels.|La deux cent quatre. Et il n'y a pas de serviettes.|二零四。而且没有毛巾。|이백사 호예요. 그리고 수건이 없어요.
-Vou mandar alguém agora mesmo.|I'll send someone right now.|J'envoie quelqu'un tout de suite.|我马上派人过去。|지금 바로 사람을 보내 드릴게요.
-Seria possível trocar de quarto?|Would it be possible to change rooms?|Serait-il possible de changer de chambre ?|可以换房间吗？|방을 바꿀 수 있을까요?
-Sim, temos um livre no quinto andar.|Yes, we have one free on the fifth floor.|Oui, nous en avons une libre au cinquième étage.|可以，五楼有一间空房。|네, 오 층에 빈방이 있어요.
-=toalha|towel|serviette|毛巾|수건
-=funcionar|to work|marcher|能用|작동하다
-=ar-condicionado|air conditioning|climatisation|空调|에어컨
+Desculpe, o ar-condicionado não funciona.|I'm sorry, but the air conditioning doesn't work.|Excusez-moi, la climatisation ne marche pas.|不好意思，空调坏了。|죄송한데 에어컨이 안 돼요.|Disculpe, el aire acondicionado no funciona.
+Sinto muito. Qual é o seu quarto?|I'm so sorry. What's your room number?|Je suis désolé. Quel est votre numéro de chambre ?|很抱歉。您住哪个房间？|죄송합니다. 몇 호실이세요?|Lo siento mucho. ¿Cuál es su habitación?
+Duzentos e quatro. E não tem toalhas.|Two oh four. And there are no towels.|La deux cent quatre. Et il n'y a pas de serviettes.|二零四。而且没有毛巾。|이백사 호예요. 그리고 수건이 없어요.|La doscientos cuatro. Y no hay toallas.
+Vou mandar alguém agora mesmo.|I'll send someone right now.|J'envoie quelqu'un tout de suite.|我马上派人过去。|지금 바로 사람을 보내 드릴게요.|Ahora mismo mando a alguien.
+Seria possível trocar de quarto?|Would it be possible to change rooms?|Serait-il possible de changer de chambre ?|可以换房间吗？|방을 바꿀 수 있을까요?|¿Sería posible cambiar de habitación?
+Sim, temos um livre no quinto andar.|Yes, we have one free on the fifth floor.|Oui, nous en avons une libre au cinquième étage.|可以，五楼有一间空房。|네, 오 층에 빈방이 있어요.|Sí, tenemos una libre en el quinto piso.
+=toalha|towel|serviette|毛巾|수건|toalla
+=funcionar|to work|marcher|能用|작동하다|funcionar
+=ar-condicionado|air conditioning|climatisation|空调|에어컨|aire acondicionado
 @Alugando um carro|Atendente|1|Nos EUA, gasolina é "gas". No Reino Unido, é "petrol".
-Quero alugar um carro por dois dias.|I'd like to rent a car for two days.|Je voudrais louer une voiture pour deux jours.|我想租两天车。|이틀 동안 차를 빌리고 싶어요.
-Pequeno ou grande?|Small or large?|Petite ou grande ?|小车还是大车？|작은 차요, 큰 차요?
-Pequeno e automático, por favor.|Small and automatic, please.|Petite et automatique, s'il vous plaît.|小车，自动挡，谢谢。|작은 차, 오토매틱으로요.
-Posso ver a sua carteira de motorista?|May I see your driver's license?|Je peux voir votre permis de conduire ?|可以看一下您的驾照吗？|운전면허증 좀 보여 주시겠어요?
-Claro. O seguro está incluído?|Of course. Is insurance included?|Bien sûr. L'assurance est comprise ?|当然。包括保险吗？|네. 보험이 포함돼요?
-Está. Devolva com o tanque cheio.|It is. Please return it with a full tank.|Oui. Rendez-la avec le plein.|包括。还车时请加满油。|네. 기름을 가득 채워서 반납해 주세요.
-=alugar|to rent|louer|租|빌리다
-=seguro|insurance|assurance|保险|보험
-=carteira de motorista|driver's license|permis de conduire|驾照|운전면허증
+Quero alugar um carro por dois dias.|I'd like to rent a car for two days.|Je voudrais louer une voiture pour deux jours.|我想租两天车。|이틀 동안 차를 빌리고 싶어요.|Quiero alquilar un auto por dos días.
+Pequeno ou grande?|Small or large?|Petite ou grande ?|小车还是大车？|작은 차요, 큰 차요?|¿Pequeño o grande?
+Pequeno e automático, por favor.|Small and automatic, please.|Petite et automatique, s'il vous plaît.|小车，自动挡，谢谢。|작은 차, 오토매틱으로요.|Pequeño y automático, por favor.
+Posso ver a sua carteira de motorista?|May I see your driver's license?|Je peux voir votre permis de conduire ?|可以看一下您的驾照吗？|운전면허증 좀 보여 주시겠어요?|¿Puedo ver su licencia de conducir?
+Claro. O seguro está incluído?|Of course. Is insurance included?|Bien sûr. L'assurance est comprise ?|当然。包括保险吗？|네. 보험이 포함돼요?|Claro. ¿El seguro está incluido?
+Está. Devolva com o tanque cheio.|It is. Please return it with a full tank.|Oui. Rendez-la avec le plein.|包括。还车时请加满油。|네. 기름을 가득 채워서 반납해 주세요.|Sí. Devuélvalo con el tanque lleno.
+=alugar|to rent|louer|租|빌리다|alquilar
+=seguro|insurance|assurance|保险|보험|seguro
+=carteira de motorista|driver's license|permis de conduire|驾照|운전면허증|licencia de conducir
 @Informações turísticas|Guia|1|"What should I see?" pede uma dica. "Should" é a palavra dos conselhos.
-O que devo ver em um dia?|What should I see in one day?|Que faut-il voir en une journée ?|一天的话，应该看什么？|하루 동안 뭘 보면 좋아요?
-Comece pelo castelo e depois vá ao mercado.|Start with the castle, then go to the market.|Commencez par le château, puis allez au marché.|先去城堡，再去市场。|성부터 보고 나서 시장에 가세요.
-O castelo cobra entrada?|Is there an entrance fee for the castle?|L'entrée du château est payante ?|城堡要门票吗？|성은 입장료가 있어요?
-Sim, mas é grátis para estudantes.|Yes, but it's free for students.|Oui, mais c'est gratuit pour les étudiants.|要，但是学生免费。|네, 하지만 학생은 무료예요.
-Tem visita guiada em português?|Is there a guided tour in Portuguese?|Il y a une visite guidée en portugais ?|有葡萄牙语导游吗？|포르투갈어 가이드 투어가 있어요?
-Tem áudio em português no aplicativo.|There's Portuguese audio in the app.|Il y a un audioguide en portugais dans l'application.|应用里有葡萄牙语语音。|앱에 포르투갈어 음성 안내가 있어요.
-=castelo|castle|château|城堡|성
-=grátis|free|gratuit|免费|무료
-=visita guiada|guided tour|visite guidée|导游讲解|가이드 투어
+O que devo ver em um dia?|What should I see in one day?|Que faut-il voir en une journée ?|一天的话，应该看什么？|하루 동안 뭘 보면 좋아요?|¿Qué debo ver en un día?
+Comece pelo castelo e depois vá ao mercado.|Start with the castle, then go to the market.|Commencez par le château, puis allez au marché.|先去城堡，再去市场。|성부터 보고 나서 시장에 가세요.|Empiece por el castillo y luego vaya al mercado.
+O castelo cobra entrada?|Is there an entrance fee for the castle?|L'entrée du château est payante ?|城堡要门票吗？|성은 입장료가 있어요?|¿El castillo cobra la entrada?
+Sim, mas é grátis para estudantes.|Yes, but it's free for students.|Oui, mais c'est gratuit pour les étudiants.|要，但是学生免费。|네, 하지만 학생은 무료예요.|Sí, pero es gratis para estudiantes.
+Tem visita guiada em português?|Is there a guided tour in Portuguese?|Il y a une visite guidée en portugais ?|有葡萄牙语导游吗？|포르투갈어 가이드 투어가 있어요?|¿Hay visita guiada en portugués?
+Tem áudio em português no aplicativo.|There's Portuguese audio in the app.|Il y a un audioguide en portugais dans l'application.|应用里有葡萄牙语语音。|앱에 포르투갈어 음성 안내가 있어요.|Hay audio en portugués en la aplicación.
+=castelo|castle|château|城堡|성|castillo
+=grátis|free|gratuit|免费|무료|gratis
+=visita guiada|guided tour|visite guidée|导游讲解|가이드 투어|visita guiada
 @Perdi minha mala|Atendente|1|"Lost" vale para objeto e para pessoa: "lost luggage", "I'm lost".
-Minha mala não apareceu na esteira.|My suitcase didn't come out on the belt.|Ma valise n'est pas arrivée sur le tapis.|我的行李没出现在传送带上。|제 가방이 안 나왔어요.
-Qual era o seu voo?|What was your flight?|C'était quel vol ?|您坐的是哪个航班？|어느 비행기를 타셨어요?
-Vim de Lisboa, no voo das nove.|I came from Lisbon, on the nine o'clock flight.|Je viens de Lisbonne, par le vol de neuf heures.|我从里斯本来，九点的航班。|리스본에서 아홉 시 비행기로 왔어요.
-Como é a mala?|What does the suitcase look like?|Comment est la valise ?|行李箱是什么样的？|가방이 어떻게 생겼어요?
-É preta, média, com uma fita vermelha.|It's black, medium-sized, with a red ribbon.|Elle est noire, moyenne, avec un ruban rouge.|黑色的，中号，有一条红丝带。|검은색이고 중간 크기에 빨간 리본이 있어요.
-Vamos entregar no seu hotel amanhã.|We'll deliver it to your hotel tomorrow.|Nous la livrerons à votre hôtel demain.|我们明天送到您的酒店。|내일 호텔로 보내 드릴게요.
-=preto|black|noir|黑色|검은색
-=vermelho|red|rouge|红色|빨간색
-=médio|medium|moyen|中号|중간
+Minha mala não apareceu na esteira.|My suitcase didn't come out on the belt.|Ma valise n'est pas arrivée sur le tapis.|我的行李没出现在传送带上。|제 가방이 안 나왔어요.|Mi maleta no salió en la banda.
+Qual era o seu voo?|What was your flight?|C'était quel vol ?|您坐的是哪个航班？|어느 비행기를 타셨어요?|¿Cuál era su vuelo?
+Vim de Lisboa, no voo das nove.|I came from Lisbon, on the nine o'clock flight.|Je viens de Lisbonne, par le vol de neuf heures.|我从里斯本来，九点的航班。|리스본에서 아홉 시 비행기로 왔어요.|Vine de Lisboa, en el vuelo de las nueve.
+Como é a mala?|What does the suitcase look like?|Comment est la valise ?|行李箱是什么样的？|가방이 어떻게 생겼어요?|¿Cómo es la maleta?
+É preta, média, com uma fita vermelha.|It's black, medium-sized, with a red ribbon.|Elle est noire, moyenne, avec un ruban rouge.|黑色的，中号，有一条红丝带。|검은색이고 중간 크기에 빨간 리본이 있어요.|Es negra, mediana, con una cinta roja.
+Vamos entregar no seu hotel amanhã.|We'll deliver it to your hotel tomorrow.|Nous la livrerons à votre hôtel demain.|我们明天送到您的酒店。|내일 호텔로 보내 드릴게요.|Se la llevamos a su hotel mañana.
+=preto|black|noir|黑色|검은색|negro
+=vermelho|red|rouge|红色|빨간색|rojo
+=médio|medium|moyen|中号|중간|mediano
 @Voo atrasado|Passageiro|2|"Delayed" é atrasado e "canceled" é cancelado. Fique de olho no painel.
-Você também vai para Seul?|Are you going to Seoul too?|Vous allez aussi à Séoul ?|你也去首尔吗？|서울에 가세요?
-Vou, mas o voo está atrasado.|Yes, but the flight is delayed.|Oui, mais le vol est retardé.|对，但是航班晚点了。|네, 그런데 비행기가 지연됐어요.
-Sabe quanto tempo?|Do you know how long?|Vous savez de combien ?|你知道晚多久吗？|얼마나요?
-Disseram duas horas, por causa da chuva.|They said two hours, because of the rain.|Ils ont dit deux heures, à cause de la pluie.|他们说两个小时，因为下雨。|비 때문에 두 시간이라고 했어요.
-Então dá tempo de comer alguma coisa.|Then we have time to eat something.|Alors on a le temps de manger quelque chose.|那有时间吃点东西。|그럼 뭐 좀 먹을 시간이 있네요.
-Boa! Vi um café perto do portão.|Good idea! I saw a café near the gate.|Bonne idée ! J'ai vu un café près de la porte.|好啊！我看到登机口旁边有咖啡店。|좋아요! 탑승구 근처에서 카페를 봤어요.
-=atraso|delay|retard|晚点|지연
-=por causa de|because of|à cause de|因为|때문에
-=tempo|time|temps|时间|시간
+Você também vai para Seul?|Are you going to Seoul too?|Vous allez aussi à Séoul ?|你也去首尔吗？|서울에 가세요?|¿Usted también va a Seúl?
+Vou, mas o voo está atrasado.|Yes, but the flight is delayed.|Oui, mais le vol est retardé.|对，但是航班晚点了。|네, 그런데 비행기가 지연됐어요.|Sí, pero el vuelo está retrasado.
+Sabe quanto tempo?|Do you know how long?|Vous savez de combien ?|你知道晚多久吗？|얼마나요?|¿Sabe cuánto tiempo?
+Disseram duas horas, por causa da chuva.|They said two hours, because of the rain.|Ils ont dit deux heures, à cause de la pluie.|他们说两个小时，因为下雨。|비 때문에 두 시간이라고 했어요.|Dijeron dos horas, por la lluvia.
+Então dá tempo de comer alguma coisa.|Then we have time to eat something.|Alors on a le temps de manger quelque chose.|那有时间吃点东西。|그럼 뭐 좀 먹을 시간이 있네요.|Entonces da tiempo de comer algo.
+Boa! Vi um café perto do portão.|Good idea! I saw a café near the gate.|Bonne idée ! J'ai vu un café près de la porte.|好啊！我看到登机口旁边有咖啡店。|좋아요! 탑승구 근처에서 카페를 봤어요.|¡Buena idea! Vi un café cerca de la puerta.
+=atraso|delay|retard|晚点|지연|retraso
+=por causa de|because of|à cause de|因为|때문에|a causa de
+=tempo|time|temps|时间|시간|tiempo
 @Contando sobre a viagem|Amiga|2|"Have you ever been to...?" pergunta se a pessoa já foi a um lugar.
-Como foi a viagem?|How was the trip?|C'était comment, le voyage ?|旅行怎么样？|여행 어땠어요?
-Incrível! Visitei três cidades.|Amazing! I visited three cities.|Incroyable ! J'ai visité trois villes.|太棒了！我去了三个城市。|정말 멋졌어요! 세 도시를 갔어요.
-Qual você achou mais bonita?|Which one was the most beautiful?|Laquelle était la plus belle ?|你觉得哪个最漂亮？|어디가 제일 예뻤어요?
-A última, porque fica nas montanhas.|The last one, because it's in the mountains.|La dernière, parce qu'elle est à la montagne.|最后一个，因为在山里。|마지막 도시요, 산에 있거든요.
-Você provou a comida local?|Did you try the local food?|Tu as goûté la cuisine locale ?|你尝了当地的菜吗？|현지 음식 먹어 봤어요?
-Provei de tudo, até queijo de cabra!|I tried everything, even goat cheese!|J'ai tout goûté, même le fromage de chèvre !|什么都尝了，连羊奶酪都吃了！|다 먹어 봤어요, 염소 치즈까지요!
-=cidade|city|ville|城市|도시
-=montanha|mountain|montagne|山|산
-=provar|to try|goûter|尝|맛보다
+Como foi a viagem?|How was the trip?|C'était comment, le voyage ?|旅行怎么样？|여행 어땠어요?|¿Qué tal el viaje?
+Incrível! Visitei três cidades.|Amazing! I visited three cities.|Incroyable ! J'ai visité trois villes.|太棒了！我去了三个城市。|정말 멋졌어요! 세 도시를 갔어요.|¡Increíble! Visité tres ciudades.
+Qual você achou mais bonita?|Which one was the most beautiful?|Laquelle était la plus belle ?|你觉得哪个最漂亮？|어디가 제일 예뻤어요?|¿Cuál te pareció más bonita?
+A última, porque fica nas montanhas.|The last one, because it's in the mountains.|La dernière, parce qu'elle est à la montagne.|最后一个，因为在山里。|마지막 도시요, 산에 있거든요.|La última, porque está en las montañas.
+Você provou a comida local?|Did you try the local food?|Tu as goûté la cuisine locale ?|你尝了当地的菜吗？|현지 음식 먹어 봤어요?|¿Probaste la comida local?
+Provei de tudo, até queijo de cabra!|I tried everything, even goat cheese!|J'ai tout goûté, même le fromage de chèvre !|什么都尝了，连羊奶酪都吃了！|다 먹어 봤어요, 염소 치즈까지요!|¡Probé de todo, hasta queso de cabra!
+=cidade|city|ville|城市|도시|ciudad
+=montanha|mountain|montagne|山|산|montaña
+=provar|to try|goûter|尝|맛보다|probar
 @Planejando as férias|Amigo|2|"How about...?" dá sugestões: "How about the beach?"
-Para onde vamos nas férias?|Where shall we go on vacation?|On va où en vacances ?|假期我们去哪里？|휴가 때 어디 갈까요?
-Que tal a praia?|How about the beach?|Pourquoi pas la plage ?|去海边怎么样？|바다 어때요?
-De novo? Fomos no ano passado.|Again? We went last year.|Encore ? On y est allés l'année dernière.|又去？我们去年去过了。|또요? 작년에 갔잖아요.
-Então vamos acampar nas montanhas.|Then let's go camping in the mountains.|Alors, allons camper à la montagne.|那我们去山里露营吧。|그럼 산으로 캠핑 가요.
-Gostei! Precisamos de uma barraca.|I like it! We need a tent.|Ça me plaît ! Il nous faut une tente.|我喜欢！我们需要帐篷。|좋아요! 텐트가 필요하겠네요.
-Meu irmão pode emprestar a dele.|My brother can lend us his.|Mon frère peut nous prêter la sienne.|我弟弟可以借给我们。|제 동생이 빌려줄 수 있어요.
-=acampar|to camp|camper|露营|캠핑하다
-=barraca|tent|tente|帐篷|텐트
-=emprestar|to lend|prêter|借|빌려주다
+Para onde vamos nas férias?|Where shall we go on vacation?|On va où en vacances ?|假期我们去哪里？|휴가 때 어디 갈까요?|¿Adónde vamos en las vacaciones?
+Que tal a praia?|How about the beach?|Pourquoi pas la plage ?|去海边怎么样？|바다 어때요?|¿Qué tal la playa?
+De novo? Fomos no ano passado.|Again? We went last year.|Encore ? On y est allés l'année dernière.|又去？我们去年去过了。|또요? 작년에 갔잖아요.|¿Otra vez? Fuimos el año pasado.
+Então vamos acampar nas montanhas.|Then let's go camping in the mountains.|Alors, allons camper à la montagne.|那我们去山里露营吧。|그럼 산으로 캠핑 가요.|Entonces vamos a acampar en las montañas.
+Gostei! Precisamos de uma barraca.|I like it! We need a tent.|Ça me plaît ! Il nous faut une tente.|我喜欢！我们需要帐篷。|좋아요! 텐트가 필요하겠네요.|¡Me gusta! Necesitamos una tienda de campaña.
+Meu irmão pode emprestar a dele.|My brother can lend us his.|Mon frère peut nous prêter la sienne.|我弟弟可以借给我们。|제 동생이 빌려줄 수 있어요.|Mi hermano nos puede prestar la suya.
+=acampar|to camp|camper|露营|캠핑하다|acampar
+=barraca|tent|tente|帐篷|텐트|tienda de campaña
+=emprestar|to lend|prêter|借|빌려주다|prestar
 #saude|Saúde e bem-estar|favorite|Médico, farmácia, exercícios e emoções
 @Marcando consulta|Secretária|1|"Appointment" é hora marcada com médico ou dentista. "Date" é encontro romântico!
-Quero marcar uma consulta, por favor.|I'd like to make an appointment, please.|Je voudrais prendre rendez-vous, s'il vous plaît.|我想预约看医生。|진료 예약을 하고 싶어요.
-É a sua primeira vez aqui?|Is this your first time here?|C'est votre première visite ici ?|您是第一次来吗？|여기 처음이세요?
-Sim. Tem horário esta semana?|Yes. Is there anything this week?|Oui. Vous avez une place cette semaine ?|是的。这周有时间吗？|네. 이번 주에 시간 있어요?
-Quinta-feira às dez está bom?|Is Thursday at ten okay?|Jeudi à dix heures, ça vous va ?|星期四十点可以吗？|목요일 열 시 괜찮으세요?
-De manhã eu trabalho. Pode ser à tarde?|I work in the morning. Could it be in the afternoon?|Je travaille le matin. L'après-midi, c'est possible ?|我上午上班。下午可以吗？|오전에는 일해요. 오후에 돼요?
-Então quinta, às três da tarde.|Then Thursday at three in the afternoon.|Alors jeudi à quinze heures.|那就星期四下午三点。|그럼 목요일 오후 세 시로 할게요.
-=consulta|appointment|rendez-vous|预约|예약
-=quinta-feira|Thursday|jeudi|星期四|목요일
-=à tarde|in the afternoon|l'après-midi|下午|오후에
+Quero marcar uma consulta, por favor.|I'd like to make an appointment, please.|Je voudrais prendre rendez-vous, s'il vous plaît.|我想预约看医生。|진료 예약을 하고 싶어요.|Quiero pedir una cita, por favor.
+É a sua primeira vez aqui?|Is this your first time here?|C'est votre première visite ici ?|您是第一次来吗？|여기 처음이세요?|¿Es su primera vez aquí?
+Sim. Tem horário esta semana?|Yes. Is there anything this week?|Oui. Vous avez une place cette semaine ?|是的。这周有时间吗？|네. 이번 주에 시간 있어요?|Sí. ¿Tiene lugar esta semana?
+Quinta-feira às dez está bom?|Is Thursday at ten okay?|Jeudi à dix heures, ça vous va ?|星期四十点可以吗？|목요일 열 시 괜찮으세요?|¿El jueves a las diez está bien?
+De manhã eu trabalho. Pode ser à tarde?|I work in the morning. Could it be in the afternoon?|Je travaille le matin. L'après-midi, c'est possible ?|我上午上班。下午可以吗？|오전에는 일해요. 오후에 돼요?|Por la mañana trabajo. ¿Puede ser por la tarde?
+Então quinta, às três da tarde.|Then Thursday at three in the afternoon.|Alors jeudi à quinze heures.|那就星期四下午三点。|그럼 목요일 오후 세 시로 할게요.|Entonces el jueves, a las tres de la tarde.
+=consulta|appointment|rendez-vous|预约|예약|cita
+=quinta-feira|Thursday|jeudi|星期四|목요일|jueves
+=à tarde|in the afternoon|l'après-midi|下午|오후에|por la tarde
 @O que você está sentindo?|Médica|2|Junte a parte do corpo com "ache": headache, stomachache, backache.
-O que você está sentindo?|What seems to be the problem?|Qu'est-ce qui ne va pas ?|您哪里不舒服？|어디가 아프세요?
-Estou com dor de cabeça e febre.|I have a headache and a fever.|J'ai mal à la tête et de la fièvre.|我头疼，还发烧。|머리가 아프고 열이 나요.
-Desde quando?|Since when?|Depuis quand ?|从什么时候开始的？|언제부터요?
-Desde ontem à noite.|Since last night.|Depuis hier soir.|从昨天晚上开始的。|어젯밤부터요.
-Tem tosse também?|Do you have a cough too?|Vous toussez aussi ?|也咳嗽吗？|기침도 하세요?
-Um pouco, principalmente à noite.|A little, mostly at night.|Un peu, surtout la nuit.|有一点，主要是晚上。|조금요, 주로 밤에요.
-=dor de cabeça|headache|mal de tête|头疼|두통
-=febre|fever|fièvre|发烧|열
-=tosse|cough|toux|咳嗽|기침
+O que você está sentindo?|What seems to be the problem?|Qu'est-ce qui ne va pas ?|您哪里不舒服？|어디가 아프세요?|¿Qué síntomas tiene?
+Estou com dor de cabeça e febre.|I have a headache and a fever.|J'ai mal à la tête et de la fièvre.|我头疼，还发烧。|머리가 아프고 열이 나요.|Me duele la cabeza y tengo fiebre.
+Desde quando?|Since when?|Depuis quand ?|从什么时候开始的？|언제부터요?|¿Desde cuándo?
+Desde ontem à noite.|Since last night.|Depuis hier soir.|从昨天晚上开始的。|어젯밤부터요.|Desde anoche.
+Tem tosse também?|Do you have a cough too?|Vous toussez aussi ?|也咳嗽吗？|기침도 하세요?|¿También tiene tos?
+Um pouco, principalmente à noite.|A little, mostly at night.|Un peu, surtout la nuit.|有一点，主要是晚上。|조금요, 주로 밤에요.|Un poco, sobre todo por la noche.
+=dor de cabeça|headache|mal de tête|头疼|두통|dolor de cabeza
+=febre|fever|fièvre|发烧|열|fiebre
+=tosse|cough|toux|咳嗽|기침|tos
 @Na farmácia|Farmacêutico|1|"Twice a day" = duas vezes ao dia. "Three times a day" = três vezes.
-Preciso de algo para dor de garganta.|I need something for a sore throat.|J'ai besoin de quelque chose pour le mal de gorge.|我需要治嗓子疼的药。|목 아픈 데 먹는 약이 필요해요.
-Você tem alguma alergia?|Do you have any allergies?|Vous avez des allergies ?|您对什么过敏吗？|알레르기가 있으세요?
-Não que eu saiba.|Not that I know of.|Pas que je sache.|据我所知没有。|제가 알기로는 없어요.
-Estas pastilhas ajudam. Leia a bula antes.|These lozenges help. Read the leaflet first.|Ces pastilles aident. Lisez d'abord la notice.|这种含片有用，请先看说明书。|이 사탕 약이 도움이 돼요. 먼저 설명서를 읽으세요.
-Preciso de receita médica?|Do I need a prescription?|Il faut une ordonnance ?|需要处方吗？|처방전이 필요해요?
-Para estas, não. Se piorar, procure um médico.|Not for these. If it gets worse, see a doctor.|Pas pour celles-ci. Si ça s'aggrave, consultez un médecin.|这个不用。如果更严重，请去看医生。|이건 필요 없어요. 더 심해지면 병원에 가세요.
-=garganta|throat|gorge|嗓子|목
-=receita médica|prescription|ordonnance|处方|처방전
-=alergia|allergy|allergie|过敏|알레르기
+Preciso de algo para dor de garganta.|I need something for a sore throat.|J'ai besoin de quelque chose pour le mal de gorge.|我需要治嗓子疼的药。|목 아픈 데 먹는 약이 필요해요.|Necesito algo para el dolor de garganta.
+Você tem alguma alergia?|Do you have any allergies?|Vous avez des allergies ?|您对什么过敏吗？|알레르기가 있으세요?|¿Tiene alguna alergia?
+Não que eu saiba.|Not that I know of.|Pas que je sache.|据我所知没有。|제가 알기로는 없어요.|Que yo sepa, no.
+Estas pastilhas ajudam. Leia a bula antes.|These lozenges help. Read the leaflet first.|Ces pastilles aident. Lisez d'abord la notice.|这种含片有用，请先看说明书。|이 사탕 약이 도움이 돼요. 먼저 설명서를 읽으세요.|Estas pastillas ayudan. Lea antes el prospecto.
+Preciso de receita médica?|Do I need a prescription?|Il faut une ordonnance ?|需要处方吗？|처방전이 필요해요?|¿Necesito receta médica?
+Para estas, não. Se piorar, procure um médico.|Not for these. If it gets worse, see a doctor.|Pas pour celles-ci. Si ça s'aggrave, consultez un médecin.|这个不用。如果更严重，请去看医生。|이건 필요 없어요. 더 심해지면 병원에 가세요.|Para estas, no. Si empeora, consulte a un médico.
+=garganta|throat|gorge|嗓子|목|garganta
+=receita médica|prescription|ordonnance|处方|처방전|receta médica
+=alergia|allergy|allergie|过敏|알레르기|alergia
 @É uma emergência|Atendente|1|Em emergência, frase curta e clara: "I need an ambulance". Diga logo o endereço.
-Preciso de uma ambulância, rápido!|I need an ambulance, quickly!|J'ai besoin d'une ambulance, vite !|快，我需要救护车！|구급차가 필요해요, 빨리요!
-Onde você está?|Where are you?|Où êtes-vous ?|您在哪里？|지금 어디세요?
-Na Rua Verde, na frente do parque.|On Green Street, in front of the park.|Rue Verte, devant le parc.|在绿街，公园前面。|그린 거리, 공원 앞이에요.
-O que aconteceu?|What happened?|Que s'est-il passé ?|发生了什么事？|무슨 일이에요?
-Um homem caiu e não consegue levantar.|A man fell and can't get up.|Un homme est tombé et ne peut pas se relever.|一个男人摔倒了，站不起来。|한 남자가 넘어져서 못 일어나요.
-Fique com ele. A ajuda está a caminho.|Stay with him. Help is on the way.|Restez avec lui. Les secours arrivent.|请陪着他，救援马上就到。|그분 옆에 계세요. 곧 도착해요.
-=ambulância|ambulance|ambulance|救护车|구급차
-=cair|to fall|tomber|摔倒|넘어지다
-=ajuda|help|aide|帮助|도움
+Preciso de uma ambulância, rápido!|I need an ambulance, quickly!|J'ai besoin d'une ambulance, vite !|快，我需要救护车！|구급차가 필요해요, 빨리요!|¡Necesito una ambulancia, rápido!
+Onde você está?|Where are you?|Où êtes-vous ?|您在哪里？|지금 어디세요?|¿Dónde está?
+Na Rua Verde, na frente do parque.|On Green Street, in front of the park.|Rue Verte, devant le parc.|在绿街，公园前面。|그린 거리, 공원 앞이에요.|En la calle Verde, enfrente del parque.
+O que aconteceu?|What happened?|Que s'est-il passé ?|发生了什么事？|무슨 일이에요?|¿Qué pasó?
+Um homem caiu e não consegue levantar.|A man fell and can't get up.|Un homme est tombé et ne peut pas se relever.|一个男人摔倒了，站不起来。|한 남자가 넘어져서 못 일어나요.|Un hombre se cayó y no puede levantarse.
+Fique com ele. A ajuda está a caminho.|Stay with him. Help is on the way.|Restez avec lui. Les secours arrivent.|请陪着他，救援马上就到。|그분 옆에 계세요. 곧 도착해요.|Quédese con él. La ayuda va en camino.
+=ambulância|ambulance|ambulance|救护车|구급차|ambulancia
+=cair|to fall|tomber|摔倒|넘어지다|caerse
+=ajuda|help|aide|帮助|도움|ayuda
 @No dentista|Dentista|2|Plural irregular: um dente é "tooth", vários são "teeth".
-Qual dente está doendo?|Which tooth hurts?|Quelle dent vous fait mal ?|哪颗牙疼？|어느 이가 아프세요?
-Este aqui, do lado esquerdo.|This one, on the left side.|Celle-ci, du côté gauche.|这颗，左边的。|이거요, 왼쪽이요.
-Dói quando você bebe algo gelado?|Does it hurt when you drink something cold?|Ça fait mal quand vous buvez froid ?|喝冷的东西时疼吗？|차가운 걸 마시면 아파요?
-Dói bastante.|It hurts a lot.|Ça fait très mal.|很疼。|많이 아파요.
-É uma cárie pequena. Vamos tratar hoje.|It's a small cavity. We'll treat it today.|C'est une petite carie. On va la soigner aujourd'hui.|是一个小蛀牙，今天就治。|작은 충치예요. 오늘 치료할게요.
-Vai doer? Estou um pouco nervoso.|Will it hurt? I'm a little nervous.|Ça va faire mal ? Je suis un peu nerveux.|会疼吗？我有点紧张。|아플까요? 조금 긴장돼요.
-=dente|tooth|dent|牙|이
-=doer|to hurt|faire mal|疼|아프다
-=nervoso|nervous|nerveux|紧张|긴장한
+Qual dente está doendo?|Which tooth hurts?|Quelle dent vous fait mal ?|哪颗牙疼？|어느 이가 아프세요?|¿Qué diente le duele?
+Este aqui, do lado esquerdo.|This one, on the left side.|Celle-ci, du côté gauche.|这颗，左边的。|이거요, 왼쪽이요.|Este de aquí, del lado izquierdo.
+Dói quando você bebe algo gelado?|Does it hurt when you drink something cold?|Ça fait mal quand vous buvez froid ?|喝冷的东西时疼吗？|차가운 걸 마시면 아파요?|¿Le duele cuando toma algo frío?
+Dói bastante.|It hurts a lot.|Ça fait très mal.|很疼。|많이 아파요.|Me duele bastante.
+É uma cárie pequena. Vamos tratar hoje.|It's a small cavity. We'll treat it today.|C'est une petite carie. On va la soigner aujourd'hui.|是一个小蛀牙，今天就治。|작은 충치예요. 오늘 치료할게요.|Es una caries pequeña. Vamos a tratarla hoy.
+Vai doer? Estou um pouco nervoso.|Will it hurt? I'm a little nervous.|Ça va faire mal ? Je suis un peu nerveux.|会疼吗？我有点紧张。|아플까요? 조금 긴장돼요.|¿Me va a doler? Estoy un poco nervioso.
+=dente|tooth|dent|牙|이|diente
+=doer|to hurt|faire mal|疼|아프다|doler
+=nervoso|nervous|nerveux|紧张|긴장한|nervioso
 @Começando na academia|Instrutor|2|"How often?" pergunta a frequência. Responda "once", "twice" ou "three times a week".
-Você já treinou antes?|Have you worked out before?|Vous avez déjà fait de la musculation ?|你以前健身过吗？|운동해 본 적 있어요?
-Nunca. Quero começar devagar.|Never. I want to start slowly.|Jamais. Je veux commencer doucement.|从来没有。我想慢慢开始。|아니요. 천천히 시작하고 싶어요.
-Quantas vezes por semana você pode vir?|How many times a week can you come?|Vous pouvez venir combien de fois par semaine ?|你一周能来几次？|일주일에 몇 번 올 수 있어요?
-Três vezes, depois do trabalho.|Three times, after work.|Trois fois, après le travail.|三次，下班以后。|세 번이요, 퇴근 후에요.
-Ótimo. Vamos começar com dez minutos de bicicleta.|Great. Let's start with ten minutes on the bike.|Parfait. On commence par dix minutes de vélo.|很好。先骑十分钟自行车。|좋아요. 자전거 십 분으로 시작해요.
-Tudo bem. Preciso beber mais água também.|Okay. I need to drink more water too.|D'accord. Il faut aussi que je boive plus d'eau.|好的。我也要多喝水。|네. 물도 더 마셔야겠어요.
-=treinar|to work out|s'entraîner|健身|운동하다
-=vezes|times|fois|次|번
-=bicicleta|bike|vélo|自行车|자전거
+Você já treinou antes?|Have you worked out before?|Vous avez déjà fait de la musculation ?|你以前健身过吗？|운동해 본 적 있어요?|¿Ha entrenado antes?
+Nunca. Quero começar devagar.|Never. I want to start slowly.|Jamais. Je veux commencer doucement.|从来没有。我想慢慢开始。|아니요. 천천히 시작하고 싶어요.|Nunca. Quiero empezar poco a poco.
+Quantas vezes por semana você pode vir?|How many times a week can you come?|Vous pouvez venir combien de fois par semaine ?|你一周能来几次？|일주일에 몇 번 올 수 있어요?|¿Cuántas veces por semana puede venir?
+Três vezes, depois do trabalho.|Three times, after work.|Trois fois, après le travail.|三次，下班以后。|세 번이요, 퇴근 후에요.|Tres veces, después del trabajo.
+Ótimo. Vamos começar com dez minutos de bicicleta.|Great. Let's start with ten minutes on the bike.|Parfait. On commence par dix minutes de vélo.|很好。先骑十分钟自行车。|좋아요. 자전거 십 분으로 시작해요.|Muy bien. Vamos a empezar con diez minutos de bicicleta.
+Tudo bem. Preciso beber mais água também.|Okay. I need to drink more water too.|D'accord. Il faut aussi que je boive plus d'eau.|好的。我也要多喝水。|네. 물도 더 마셔야겠어요.|De acuerdo. También tengo que tomar más agua.
+=treinar|to work out|s'entraîner|健身|운동하다|entrenar
+=vezes|times|fois|次|번|veces
+=bicicleta|bike|vélo|自行车|자전거|bicicleta
 @Você parece cansado|Colega|2|"You look tired" = você parece cansado. Look + adjetivo, sem "like".
-Você parece cansado. Está tudo bem?|You look tired. Is everything okay?|Tu as l'air fatigué. Tout va bien ?|你看起来很累，没事吧？|피곤해 보여요. 괜찮아요?
-Dormi mal esta semana.|I slept badly this week.|J'ai mal dormi cette semaine.|我这周没睡好。|이번 주에 잠을 잘 못 잤어요.
-É por causa do trabalho?|Is it because of work?|C'est à cause du travail ?|是因为工作吗？|일 때문이에요?
-Sim, e eu fico no celular até tarde.|Yes, and I stay on my phone until late.|Oui, et je reste sur mon téléphone jusqu'à tard.|是的，而且我玩手机到很晚。|네, 그리고 늦게까지 휴대폰을 봐요.
-Tente desligar uma hora antes de dormir.|Try turning it off an hour before bed.|Essaie de l'éteindre une heure avant de dormir.|睡前一个小时试着关掉手机。|자기 한 시간 전에 꺼 보세요.
-Vou tentar hoje. Obrigado pelo conselho.|I'll try tonight. Thanks for the advice.|Je vais essayer ce soir. Merci pour le conseil.|我今天试试。谢谢你的建议。|오늘 해 볼게요. 조언 고마워요.
-=cansado|tired|fatigué|累|피곤한
-=desligar|to turn off|éteindre|关掉|끄다
-=conselho|advice|conseil|建议|조언
+Você parece cansado. Está tudo bem?|You look tired. Is everything okay?|Tu as l'air fatigué. Tout va bien ?|你看起来很累，没事吧？|피곤해 보여요. 괜찮아요?|Pareces cansado. ¿Está todo bien?
+Dormi mal esta semana.|I slept badly this week.|J'ai mal dormi cette semaine.|我这周没睡好。|이번 주에 잠을 잘 못 잤어요.|Dormí mal esta semana.
+É por causa do trabalho?|Is it because of work?|C'est à cause du travail ?|是因为工作吗？|일 때문이에요?|¿Es por el trabajo?
+Sim, e eu fico no celular até tarde.|Yes, and I stay on my phone until late.|Oui, et je reste sur mon téléphone jusqu'à tard.|是的，而且我玩手机到很晚。|네, 그리고 늦게까지 휴대폰을 봐요.|Sí, y me quedo con el celular hasta tarde.
+Tente desligar uma hora antes de dormir.|Try turning it off an hour before bed.|Essaie de l'éteindre une heure avant de dormir.|睡前一个小时试着关掉手机。|자기 한 시간 전에 꺼 보세요.|Intenta apagarlo una hora antes de dormir.
+Vou tentar hoje. Obrigado pelo conselho.|I'll try tonight. Thanks for the advice.|Je vais essayer ce soir. Merci pour le conseil.|我今天试试。谢谢你的建议。|오늘 해 볼게요. 조언 고마워요.|Lo voy a intentar hoy. Gracias por el consejo.
+=cansado|tired|fatigué|累|피곤한|cansado
+=desligar|to turn off|éteindre|关掉|끄다|apagar
+=conselho|advice|conseil|建议|조언|consejo
 @Estou nervoso com a prova|Amiga|2|"Don't worry" e "You can do it!" são os incentivos mais comuns em inglês.
-Por que você está tão quieto?|Why are you so quiet?|Pourquoi tu es si silencieux ?|你怎么这么安静？|왜 이렇게 조용해요?
-Tenho uma prova amanhã e estou nervoso.|I have an exam tomorrow and I'm nervous.|J'ai un examen demain et je suis stressé.|我明天有考试，很紧张。|내일 시험이 있어서 긴장돼요.
-Você estudou bastante?|Did you study a lot?|Tu as beaucoup étudié ?|你复习得多吗？|공부 많이 했어요?
-Estudei, mas tenho medo de esquecer tudo.|I did, but I'm afraid of forgetting everything.|Oui, mais j'ai peur de tout oublier.|复习了，但是怕全忘了。|했는데 다 잊어버릴까 봐 걱정이에요.
-Não se preocupe. Você consegue!|Don't worry. You can do it!|Ne t'inquiète pas. Tu vas y arriver !|别担心，你一定行！|걱정하지 마세요. 할 수 있어요!
-Obrigado. Já me sinto melhor.|Thanks. I feel better already.|Merci. Je me sens déjà mieux.|谢谢。我感觉好多了。|고마워요. 벌써 기분이 나아졌어요.
-=prova|exam|examen|考试|시험
-=esquecer|to forget|oublier|忘记|잊다
-=medo|fear|peur|害怕|두려움
+Por que você está tão quieto?|Why are you so quiet?|Pourquoi tu es si silencieux ?|你怎么这么安静？|왜 이렇게 조용해요?|¿Por qué estás tan callado?
+Tenho uma prova amanhã e estou nervoso.|I have an exam tomorrow and I'm nervous.|J'ai un examen demain et je suis stressé.|我明天有考试，很紧张。|내일 시험이 있어서 긴장돼요.|Tengo un examen mañana y estoy nervioso.
+Você estudou bastante?|Did you study a lot?|Tu as beaucoup étudié ?|你复习得多吗？|공부 많이 했어요?|¿Estudiaste bastante?
+Estudei, mas tenho medo de esquecer tudo.|I did, but I'm afraid of forgetting everything.|Oui, mais j'ai peur de tout oublier.|复习了，但是怕全忘了。|했는데 다 잊어버릴까 봐 걱정이에요.|Sí, pero tengo miedo de olvidarlo todo.
+Não se preocupe. Você consegue!|Don't worry. You can do it!|Ne t'inquiète pas. Tu vas y arriver !|别担心，你一定行！|걱정하지 마세요. 할 수 있어요!|No te preocupes. ¡Tú puedes!
+Obrigado. Já me sinto melhor.|Thanks. I feel better already.|Merci. Je me sens déjà mieux.|谢谢。我感觉好多了。|고마워요. 벌써 기분이 나아졌어요.|Gracias. Ya me siento mejor.
+=prova|exam|examen|考试|시험|examen
+=esquecer|to forget|oublier|忘记|잊다|olvidar
+=medo|fear|peur|害怕|두려움|miedo
 @Comendo melhor|Irmã|2|"Less" vai com o que não se conta (less sugar) e "fewer" com o que se conta (fewer snacks).
-Você mudou a alimentação?|Have you changed your diet?|Tu as changé ton alimentation ?|你改变饮食了吗？|식단을 바꿨어요?
-Mudei. Agora cozinho mais em casa.|Yes. I cook more at home now.|Oui. Maintenant, je cuisine plus à la maison.|改了。现在我常在家做饭。|네. 이제 집에서 더 요리해요.
-E está gostando?|And do you like it?|Et ça te plaît ?|你喜欢吗？|마음에 들어요?
-Muito. Tenho mais energia.|A lot. I have more energy.|Beaucoup. J'ai plus d'énergie.|很喜欢。我更有精力了。|아주요. 힘이 더 나요.
-O que você come no almoço?|What do you eat for lunch?|Tu manges quoi à midi ?|你午饭吃什么？|점심에 뭐 먹어요?
-Arroz, feijão, salada e frango.|Rice, beans, salad and chicken.|Du riz, des haricots, de la salade et du poulet.|米饭、豆子、沙拉和鸡肉。|밥, 콩, 샐러드, 닭고기요.
-=almoço|lunch|déjeuner|午饭|점심
-=frango|chicken|poulet|鸡肉|닭고기
-=energia|energy|énergie|精力|에너지
+Você mudou a alimentação?|Have you changed your diet?|Tu as changé ton alimentation ?|你改变饮食了吗？|식단을 바꿨어요?|¿Cambiaste tu alimentación?
+Mudei. Agora cozinho mais em casa.|Yes. I cook more at home now.|Oui. Maintenant, je cuisine plus à la maison.|改了。现在我常在家做饭。|네. 이제 집에서 더 요리해요.|Sí. Ahora cocino más en casa.
+E está gostando?|And do you like it?|Et ça te plaît ?|你喜欢吗？|마음에 들어요?|¿Y te está gustando?
+Muito. Tenho mais energia.|A lot. I have more energy.|Beaucoup. J'ai plus d'énergie.|很喜欢。我更有精力了。|아주요. 힘이 더 나요.|Mucho. Tengo más energía.
+O que você come no almoço?|What do you eat for lunch?|Tu manges quoi à midi ?|你午饭吃什么？|점심에 뭐 먹어요?|¿Qué comes en el almuerzo?
+Arroz, feijão, salada e frango.|Rice, beans, salad and chicken.|Du riz, des haricots, de la salade et du poulet.|米饭、豆子、沙拉和鸡肉。|밥, 콩, 샐러드, 닭고기요.|Arroz, frijoles, ensalada y pollo.
+=almoço|lunch|déjeuner|午饭|점심|almuerzo
+=frango|chicken|poulet|鸡肉|닭고기|pollo
+=energia|energy|énergie|精力|에너지|energía
 @Visitando um amigo doente|Amigo doente|1|"Get well soon!" é o nosso "Melhoras!".
-Oi! Trouxe frutas para você.|Hi! I brought you some fruit.|Salut ! Je t'ai apporté des fruits.|你好！我给你带了水果。|안녕하세요! 과일을 가져왔어요.
-Que gentileza! Obrigado por vir.|How kind! Thanks for coming.|C'est gentil ! Merci d'être venu.|你真好！谢谢你来。|친절하시네요! 와 줘서 고마워요.
-Como você está se sentindo?|How are you feeling?|Comment tu te sens ?|你感觉怎么样？|몸은 좀 어때요?
-Melhor, mas ainda estou fraco.|Better, but I'm still weak.|Mieux, mais je suis encore faible.|好多了，但还有点虚弱。|나아졌지만 아직 힘이 없어요.
-Descanse bastante. Precisa de alguma coisa?|Get plenty of rest. Do you need anything?|Repose-toi bien. Tu as besoin de quelque chose ?|多休息。你需要什么吗？|푹 쉬세요. 필요한 거 있어요?
-Só da sua companhia. Sente um pouco!|Just your company. Sit for a while!|Juste de ta compagnie. Assieds-toi un peu !|有你陪着就好。坐一会儿吧！|같이 있어 주면 돼요. 좀 앉으세요!
-=fraco|weak|faible|虚弱|약한
-=trazer|to bring|apporter|带来|가져오다
-=melhor|better|mieux|更好|더 나은
+Oi! Trouxe frutas para você.|Hi! I brought you some fruit.|Salut ! Je t'ai apporté des fruits.|你好！我给你带了水果。|안녕하세요! 과일을 가져왔어요.|¡Hola! Te traje fruta.
+Que gentileza! Obrigado por vir.|How kind! Thanks for coming.|C'est gentil ! Merci d'être venu.|你真好！谢谢你来。|친절하시네요! 와 줘서 고마워요.|¡Qué amable! Gracias por venir.
+Como você está se sentindo?|How are you feeling?|Comment tu te sens ?|你感觉怎么样？|몸은 좀 어때요?|¿Cómo te sientes?
+Melhor, mas ainda estou fraco.|Better, but I'm still weak.|Mieux, mais je suis encore faible.|好多了，但还有点虚弱。|나아졌지만 아직 힘이 없어요.|Mejor, pero todavía estoy débil.
+Descanse bastante. Precisa de alguma coisa?|Get plenty of rest. Do you need anything?|Repose-toi bien. Tu as besoin de quelque chose ?|多休息。你需要什么吗？|푹 쉬세요. 필요한 거 있어요?|Descansa mucho. ¿Necesitas algo?
+Só da sua companhia. Sente um pouco!|Just your company. Sit for a while!|Juste de ta compagnie. Assieds-toi un peu !|有你陪着就好。坐一会儿吧！|같이 있어 주면 돼요. 좀 앉으세요!|Solo tu compañía. ¡Siéntate un rato!
+=fraco|weak|faible|虚弱|약한|débil
+=trazer|to bring|apporter|带来|가져오다|traer
+=melhor|better|mieux|更好|더 나은|mejor
 #amigos|Amigos e tempo livre|sports_esports|Convites, hobbies, festas e conversas leves
 @Quer sair hoje?|Amigo|2|"Do you want to...?" na fala vira "Do you wanna...?". Entenda, mas escreva completo.
-Quer sair hoje à noite?|Do you want to go out tonight?|Tu veux sortir ce soir ?|今晚想出去吗？|오늘 밤에 나갈래요?
-Quero! O que você tem em mente?|Sure! What do you have in mind?|Oui ! Tu penses à quoi ?|好啊！你想做什么？|좋아요! 뭐 할까요?
-Tem um show grátis na praça.|There's a free concert in the square.|Il y a un concert gratuit sur la place.|广场上有免费音乐会。|광장에서 무료 콘서트가 있어요.
-Legal! A que horas começa?|Cool! What time does it start?|Cool ! Ça commence à quelle heure ?|真棒！几点开始？|좋네요! 몇 시에 시작해요?
-Às oito. Nos encontramos às sete e meia?|At eight. Shall we meet at seven thirty?|À huit heures. On se retrouve à sept heures et demie ?|八点。我们七点半见吧？|여덟 시요. 일곱 시 반에 만날까요?
-Combinado! Vejo você lá.|Deal! See you there.|D'accord ! On se voit là-bas.|说定了！到时候见。|좋아요! 거기서 봐요.
-=show|concert|concert|音乐会|콘서트
-=praça|square|place|广场|광장
-=encontrar|to meet|retrouver|见面|만나다
+Quer sair hoje à noite?|Do you want to go out tonight?|Tu veux sortir ce soir ?|今晚想出去吗？|오늘 밤에 나갈래요?|¿Quieres salir esta noche?
+Quero! O que você tem em mente?|Sure! What do you have in mind?|Oui ! Tu penses à quoi ?|好啊！你想做什么？|좋아요! 뭐 할까요?|¡Sí! ¿Qué tienes en mente?
+Tem um show grátis na praça.|There's a free concert in the square.|Il y a un concert gratuit sur la place.|广场上有免费音乐会。|광장에서 무료 콘서트가 있어요.|Hay un concierto gratis en la plaza.
+Legal! A que horas começa?|Cool! What time does it start?|Cool ! Ça commence à quelle heure ?|真棒！几点开始？|좋네요! 몇 시에 시작해요?|¡Genial! ¿A qué hora empieza?
+Às oito. Nos encontramos às sete e meia?|At eight. Shall we meet at seven thirty?|À huit heures. On se retrouve à sept heures et demie ?|八点。我们七点半见吧？|여덟 시요. 일곱 시 반에 만날까요?|A las ocho. ¿Nos vemos a las siete y media?
+Combinado! Vejo você lá.|Deal! See you there.|D'accord ! On se voit là-bas.|说定了！到时候见。|좋아요! 거기서 봐요.|¡De acuerdo! Nos vemos allí.
+=show|concert|concert|音乐会|콘서트|concierto
+=praça|square|place|广场|광장|plaza
+=encontrar|to meet|retrouver|见面|만나다|encontrarse
 @Desculpe, não posso|Colega|2|Para recusar sem ser rude: "I'd love to, but..." e dê um motivo curto.
-Vamos almoçar juntos amanhã?|Shall we have lunch together tomorrow?|On déjeune ensemble demain ?|明天一起吃午饭好吗？|내일 같이 점심 먹을까요?
-Eu adoraria, mas tenho uma reunião.|I'd love to, but I have a meeting.|J'aimerais bien, mais j'ai une réunion.|我很想去，但是我有会。|그러고 싶은데 회의가 있어요.
-Que pena. E na sexta?|That's a shame. How about Friday?|Dommage. Et vendredi ?|真可惜。星期五呢？|아쉽네요. 금요일은요?
-Na sexta estou livre.|I'm free on Friday.|Vendredi, je suis libre.|星期五我有空。|금요일은 시간 있어요.
-Ótimo! Conheço um restaurante novo.|Great! I know a new restaurant.|Super ! Je connais un nouveau restaurant.|太好了！我知道一家新餐厅。|좋아요! 새로 생긴 식당을 알아요.
-Perfeito, pode reservar para nós dois.|Perfect, you can book a table for us.|Parfait, tu peux réserver pour nous deux.|好的，你来订两个人的位子吧。|좋아요, 두 명 예약해 주세요.
-=reunião|meeting|réunion|会议|회의
-=livre|free|libre|有空|한가한
-=sexta-feira|Friday|vendredi|星期五|금요일
+Vamos almoçar juntos amanhã?|Shall we have lunch together tomorrow?|On déjeune ensemble demain ?|明天一起吃午饭好吗？|내일 같이 점심 먹을까요?|¿Almorzamos juntos mañana?
+Eu adoraria, mas tenho uma reunião.|I'd love to, but I have a meeting.|J'aimerais bien, mais j'ai une réunion.|我很想去，但是我有会。|그러고 싶은데 회의가 있어요.|Me encantaría, pero tengo una reunión.
+Que pena. E na sexta?|That's a shame. How about Friday?|Dommage. Et vendredi ?|真可惜。星期五呢？|아쉽네요. 금요일은요?|Qué lástima. ¿Y el viernes?
+Na sexta estou livre.|I'm free on Friday.|Vendredi, je suis libre.|星期五我有空。|금요일은 시간 있어요.|El viernes estoy libre.
+Ótimo! Conheço um restaurante novo.|Great! I know a new restaurant.|Super ! Je connais un nouveau restaurant.|太好了！我知道一家新餐厅。|좋아요! 새로 생긴 식당을 알아요.|¡Perfecto! Conozco un restaurante nuevo.
+Perfeito, pode reservar para nós dois.|Perfect, you can book a table for us.|Parfait, tu peux réserver pour nous deux.|好的，你来订两个人的位子吧。|좋아요, 두 명 예약해 주세요.|Genial, puedes reservar para los dos.
+=reunião|meeting|réunion|会议|회의|reunión
+=livre|free|libre|有空|한가한|libre
+=sexta-feira|Friday|vendredi|星期五|금요일|viernes
 @Qual é o seu hobby?|Conhecida|2|Depois de "good at" use -ing: "I'm good at drawing".
-O que você faz no tempo livre?|What do you do in your free time?|Tu fais quoi pendant ton temps libre ?|你有空的时候做什么？|시간 있을 때 뭐 해요?
-Eu toco violão e desenho.|I play the guitar and draw.|Je joue de la guitare et je dessine.|我弹吉他，也画画。|기타를 치고 그림을 그려요.
-Há quanto tempo você toca?|How long have you been playing?|Tu joues depuis combien de temps ?|你弹了多久了？|얼마나 오래 쳤어요?
-Há uns três anos. E você?|For about three years. And you?|Depuis trois ans environ. Et toi ?|差不多三年了。你呢？|한 삼 년 됐어요. 당신은요?
-Eu gosto de fotografia.|I like photography.|J'aime la photographie.|我喜欢摄影。|저는 사진 찍는 걸 좋아해요.
-Que legal! Quero ver suas fotos.|Cool! I want to see your photos.|Super ! Je veux voir tes photos.|真棒！我想看看你的照片。|멋지네요! 사진 보고 싶어요.
-=violão|guitar|guitare|吉他|기타
-=desenhar|to draw|dessiner|画画|그리다
-=tempo livre|free time|temps libre|空闲时间|여가 시간
+O que você faz no tempo livre?|What do you do in your free time?|Tu fais quoi pendant ton temps libre ?|你有空的时候做什么？|시간 있을 때 뭐 해요?|¿Qué haces en tu tiempo libre?
+Eu toco violão e desenho.|I play the guitar and draw.|Je joue de la guitare et je dessine.|我弹吉他，也画画。|기타를 치고 그림을 그려요.|Toco la guitarra y dibujo.
+Há quanto tempo você toca?|How long have you been playing?|Tu joues depuis combien de temps ?|你弹了多久了？|얼마나 오래 쳤어요?|¿Hace cuánto que tocas?
+Há uns três anos. E você?|For about three years. And you?|Depuis trois ans environ. Et toi ?|差不多三年了。你呢？|한 삼 년 됐어요. 당신은요?|Hace unos tres años. ¿Y tú?
+Eu gosto de fotografia.|I like photography.|J'aime la photographie.|我喜欢摄影。|저는 사진 찍는 걸 좋아해요.|Me gusta la fotografía.
+Que legal! Quero ver suas fotos.|Cool! I want to see your photos.|Super ! Je veux voir tes photos.|真棒！我想看看你的照片。|멋지네요! 사진 보고 싶어요.|¡Qué bien! Quiero ver tus fotos.
+=violão|guitar|guitare|吉他|기타|guitarra
+=desenhar|to draw|dessiner|画画|그리다|dibujar
+=tempo livre|free time|temps libre|空闲时间|여가 시간|tiempo libre
 @Que tipo de música?|Amigo|2|"I'm into..." é um jeito natural de dizer que curte: "I'm into rock".
-Que tipo de música você ouve?|What kind of music do you listen to?|Tu écoutes quel genre de musique ?|你听什么音乐？|어떤 음악을 들어요?
-Um pouco de tudo, mas prefiro rock.|A bit of everything, but I prefer rock.|Un peu de tout, mais je préfère le rock.|什么都听，但更喜欢摇滚。|이것저것 듣지만 록을 더 좋아해요.
-Você já foi a um festival?|Have you ever been to a festival?|Tu es déjà allé à un festival ?|你去过音乐节吗？|페스티벌에 가 본 적 있어요?
-Fui no ano passado. Foi inesquecível!|I went last year. It was unforgettable!|Oui, l'année dernière. C'était inoubliable !|去年去过，太难忘了！|작년에 갔어요. 잊을 수 없었어요!
-Vai ter outro em julho. Vamos?|There's another one in July. Shall we go?|Il y en a un autre en juillet. On y va ?|七月还有一个。我们去吗？|칠월에 또 있어요. 갈래요?
-Vamos! Vou ver os ingressos hoje.|Let's go! I'll check the tickets today.|Allons-y ! Je regarde les billets aujourd'hui.|去！我今天看看票。|가요! 오늘 표를 알아볼게요.
-=ouvir|to listen|écouter|听|듣다
-=ingresso|ticket|billet|门票|입장권
-=inesquecível|unforgettable|inoubliable|难忘|잊을 수 없는
+Que tipo de música você ouve?|What kind of music do you listen to?|Tu écoutes quel genre de musique ?|你听什么音乐？|어떤 음악을 들어요?|¿Qué tipo de música escuchas?
+Um pouco de tudo, mas prefiro rock.|A bit of everything, but I prefer rock.|Un peu de tout, mais je préfère le rock.|什么都听，但更喜欢摇滚。|이것저것 듣지만 록을 더 좋아해요.|Un poco de todo, pero prefiero el rock.
+Você já foi a um festival?|Have you ever been to a festival?|Tu es déjà allé à un festival ?|你去过音乐节吗？|페스티벌에 가 본 적 있어요?|¿Has ido a algún festival?
+Fui no ano passado. Foi inesquecível!|I went last year. It was unforgettable!|Oui, l'année dernière. C'était inoubliable !|去年去过，太难忘了！|작년에 갔어요. 잊을 수 없었어요!|Fui el año pasado. ¡Fue inolvidable!
+Vai ter outro em julho. Vamos?|There's another one in July. Shall we go?|Il y en a un autre en juillet. On y va ?|七月还有一个。我们去吗？|칠월에 또 있어요. 갈래요?|Va a haber otro en julio. ¿Vamos?
+Vamos! Vou ver os ingressos hoje.|Let's go! I'll check the tickets today.|Allons-y ! Je regarde les billets aujourd'hui.|去！我今天看看票。|가요! 오늘 표를 알아볼게요.|¡Vamos! Hoy veo lo de las entradas.
+=ouvir|to listen|écouter|听|듣다|escuchar
+=ingresso|ticket|billet|门票|입장권|entrada
+=inesquecível|unforgettable|inoubliable|难忘|잊을 수 없는|inolvidable
 @Jogando futebol|Colega de time|2|Futebol é "football" no Reino Unido e "soccer" nos EUA.
-Falta uma pessoa no nosso time. Quer jogar?|Our team needs one more person. Want to play?|Il manque quelqu'un dans notre équipe. Tu veux jouer ?|我们队缺一个人。你想踢吗？|우리 팀에 한 명이 부족해요. 뛸래요?
-Quero, mas não jogo muito bem.|Yes, but I don't play very well.|Oui, mais je ne joue pas très bien.|想，但是我踢得不太好。|네, 그런데 잘 못해요.
-Não tem problema, é só por diversão.|No problem, it's just for fun.|Pas grave, c'est juste pour s'amuser.|没关系，只是玩玩。|괜찮아요, 그냥 재미로 하는 거예요.
-Onde vai ser o jogo?|Where is the game?|Le match est où ?|在哪里比赛？|경기는 어디서 해요?
-No campo atrás da escola, às cinco.|On the field behind the school, at five.|Sur le terrain derrière l'école, à cinq heures.|在学校后面的球场，五点。|학교 뒤 운동장에서 다섯 시에요.
-Tudo bem. Vou levar uma bola.|Okay. I'll bring a ball.|D'accord. J'apporte un ballon.|好的。我带球去。|알겠어요. 제가 공을 가져갈게요.
-=time|team|équipe|队|팀
-=jogo|game|match|比赛|경기
-=bola|ball|ballon|球|공
+Falta uma pessoa no nosso time. Quer jogar?|Our team needs one more person. Want to play?|Il manque quelqu'un dans notre équipe. Tu veux jouer ?|我们队缺一个人。你想踢吗？|우리 팀에 한 명이 부족해요. 뛸래요?|Falta una persona en nuestro equipo. ¿Quieres jugar?
+Quero, mas não jogo muito bem.|Yes, but I don't play very well.|Oui, mais je ne joue pas très bien.|想，但是我踢得不太好。|네, 그런데 잘 못해요.|Sí, pero no juego muy bien.
+Não tem problema, é só por diversão.|No problem, it's just for fun.|Pas grave, c'est juste pour s'amuser.|没关系，只是玩玩。|괜찮아요, 그냥 재미로 하는 거예요.|No importa, es solo por diversión.
+Onde vai ser o jogo?|Where is the game?|Le match est où ?|在哪里比赛？|경기는 어디서 해요?|¿Dónde va a ser el partido?
+No campo atrás da escola, às cinco.|On the field behind the school, at five.|Sur le terrain derrière l'école, à cinq heures.|在学校后面的球场，五点。|학교 뒤 운동장에서 다섯 시에요.|En la cancha detrás de la escuela, a las cinco.
+Tudo bem. Vou levar uma bola.|Okay. I'll bring a ball.|D'accord. J'apporte un ballon.|好的。我带球去。|알겠어요. 제가 공을 가져갈게요.|Está bien. Voy a llevar un balón.
+=time|team|équipe|队|팀|equipo
+=jogo|game|match|比赛|경기|partido
+=bola|ball|ballon|球|공|balón
 @Chegando na festa|Anfitriã|2|"Make yourself at home" = fique à vontade. Quem recebe visita diz muito isso.
-Que bom que você veio! Entre!|I'm so glad you came! Come in!|Je suis contente que tu sois venu ! Entre !|你来了真好！请进！|와 줘서 정말 기뻐요! 들어오세요!
-Obrigado pelo convite. Trouxe uma sobremesa.|Thanks for inviting me. I brought dessert.|Merci pour l'invitation. J'ai apporté un dessert.|谢谢你邀请我。我带了甜点。|초대해 줘서 고마워요. 디저트를 가져왔어요.
-Não precisava! Quer beber alguma coisa?|You didn't have to! Would you like a drink?|Il ne fallait pas ! Tu veux boire quelque chose ?|你太客气了！想喝点什么？|안 그래도 되는데! 뭐 마실래요?
-Um suco, por favor. Quem é aquela pessoa?|Juice, please. Who is that person?|Un jus, s'il te plaît. C'est qui, là-bas ?|果汁吧，谢谢。那个人是谁？|주스 주세요. 저 사람은 누구예요?
-É a minha prima. Vou apresentar vocês.|That's my cousin. I'll introduce you.|C'est ma cousine. Je vais vous présenter.|是我表妹。我给你们介绍。|제 사촌이에요. 소개해 줄게요.
-Seria ótimo! Não conheço muita gente aqui.|That would be great! I don't know many people here.|Avec plaisir ! Je ne connais pas grand monde ici.|太好了！这里我认识的人不多。|좋아요! 여기 아는 사람이 별로 없어요.
-=convite|invitation|invitation|邀请|초대
-=sobremesa|dessert|dessert|甜点|디저트
-=apresentar|to introduce|présenter|介绍|소개하다
+Que bom que você veio! Entre!|I'm so glad you came! Come in!|Je suis contente que tu sois venu ! Entre !|你来了真好！请进！|와 줘서 정말 기뻐요! 들어오세요!|¡Qué bueno que viniste! ¡Pasa!
+Obrigado pelo convite. Trouxe uma sobremesa.|Thanks for inviting me. I brought dessert.|Merci pour l'invitation. J'ai apporté un dessert.|谢谢你邀请我。我带了甜点。|초대해 줘서 고마워요. 디저트를 가져왔어요.|Gracias por la invitación. Traje un postre.
+Não precisava! Quer beber alguma coisa?|You didn't have to! Would you like a drink?|Il ne fallait pas ! Tu veux boire quelque chose ?|你太客气了！想喝点什么？|안 그래도 되는데! 뭐 마실래요?|¡No hacía falta! ¿Quieres tomar algo?
+Um suco, por favor. Quem é aquela pessoa?|Juice, please. Who is that person?|Un jus, s'il te plaît. C'est qui, là-bas ?|果汁吧，谢谢。那个人是谁？|주스 주세요. 저 사람은 누구예요?|Un jugo, por favor. ¿Quién es esa persona?
+É a minha prima. Vou apresentar vocês.|That's my cousin. I'll introduce you.|C'est ma cousine. Je vais vous présenter.|是我表妹。我给你们介绍。|제 사촌이에요. 소개해 줄게요.|Es mi prima. Los voy a presentar.
+Seria ótimo! Não conheço muita gente aqui.|That would be great! I don't know many people here.|Avec plaisir ! Je ne connais pas grand monde ici.|太好了！这里我认识的人不多。|좋아요! 여기 아는 사람이 별로 없어요.|¡Me encantaría! No conozco a mucha gente aquí.
+=convite|invitation|invitation|邀请|초대|invitación
+=sobremesa|dessert|dessert|甜点|디저트|postre
+=apresentar|to introduce|présenter|介绍|소개하다|presentar
 @Qual filme vamos ver?|Namorada|2|"What's it about?" pergunta a história do filme, do livro ou da série.
-Qual filme vamos ver?|Which movie are we going to watch?|On regarde quel film ?|我们看哪部电影？|어떤 영화 볼까요?
-Aquele de suspense parece bom.|That thriller looks good.|Ce thriller a l'air bien.|那部悬疑片看起来不错。|저 스릴러가 재미있을 것 같아요.
-É sobre o quê?|What's it about?|Ça parle de quoi ?|讲什么的？|무슨 내용이에요?
-Sobre uma detetive que perde a memória.|It's about a detective who loses her memory.|D'une détective qui perd la mémoire.|讲一个失去记忆的侦探。|기억을 잃은 탐정 이야기예요.
-Interessante! Mas nada de cenas assustadoras.|Interesting! But no scary scenes, please.|Intéressant ! Mais pas de scènes effrayantes.|有意思！但是不要吓人的场面。|재미있겠네요! 하지만 무서운 장면은 싫어요.
-Prometo segurar a sua mão!|I promise to hold your hand!|Je promets de te tenir la main !|我保证牵着你的手！|손 잡아 줄게요, 약속해요!
-=memória|memory|mémoire|记忆|기억
-=cena|scene|scène|场面|장면
-=prometer|to promise|promettre|保证|약속하다
+Qual filme vamos ver?|Which movie are we going to watch?|On regarde quel film ?|我们看哪部电影？|어떤 영화 볼까요?|¿Qué película vamos a ver?
+Aquele de suspense parece bom.|That thriller looks good.|Ce thriller a l'air bien.|那部悬疑片看起来不错。|저 스릴러가 재미있을 것 같아요.|Esa de suspenso parece buena.
+É sobre o quê?|What's it about?|Ça parle de quoi ?|讲什么的？|무슨 내용이에요?|¿De qué trata?
+Sobre uma detetive que perde a memória.|It's about a detective who loses her memory.|D'une détective qui perd la mémoire.|讲一个失去记忆的侦探。|기억을 잃은 탐정 이야기예요.|De una detective que pierde la memoria.
+Interessante! Mas nada de cenas assustadoras.|Interesting! But no scary scenes, please.|Intéressant ! Mais pas de scènes effrayantes.|有意思！但是不要吓人的场面。|재미있겠네요! 하지만 무서운 장면은 싫어요.|¡Interesante! Pero nada de escenas de miedo.
+Prometo segurar a sua mão!|I promise to hold your hand!|Je promets de te tenir la main !|我保证牵着你的手！|손 잡아 줄게요, 약속해요!|¡Prometo tomarte de la mano!
+=memória|memory|mémoire|记忆|기억|memoria
+=cena|scene|scène|场面|장면|escena
+=prometer|to promise|promettre|保证|약속하다|prometer
 @Quanto tempo!|Velha amiga|2|"Long time no see!" é a frase clássica ao reencontrar alguém.
-Quanto tempo! Você não mudou nada!|Long time no see! You haven't changed at all!|Ça fait longtemps ! Tu n'as pas changé !|好久不见！你一点都没变！|오랜만이에요! 하나도 안 변했네요!
-Você também não! O que tem feito?|Neither have you! What have you been up to?|Toi non plus ! Qu'est-ce que tu deviens ?|你也没变！最近在忙什么？|당신도요! 어떻게 지냈어요?
-Mudei de cidade e abri uma loja.|I moved to another city and opened a store.|J'ai changé de ville et ouvert un magasin.|我搬到别的城市，开了一家店。|다른 도시로 이사해서 가게를 열었어요.
-Sério? Parabéns! Loja de quê?|Really? Congratulations! What kind of store?|C'est vrai ? Félicitations ! Quel genre de magasin ?|真的吗？恭喜！什么店？|정말요? 축하해요! 무슨 가게예요?
-De roupas para crianças. E você?|Children's clothes. And you?|Des vêtements pour enfants. Et toi ?|童装店。你呢？|아이 옷 가게요. 당신은요?
-Continuo dando aulas, mas agora de música.|I'm still teaching, but now it's music.|J'enseigne toujours, mais la musique maintenant.|我还在教书，不过现在教音乐。|아직 가르치는데 이제는 음악을 가르쳐요.
-=mudar-se|to move|déménager|搬家|이사하다
-=parabéns|congratulations|félicitations|恭喜|축하해요
-=roupas|clothes|vêtements|衣服|옷
+Quanto tempo! Você não mudou nada!|Long time no see! You haven't changed at all!|Ça fait longtemps ! Tu n'as pas changé !|好久不见！你一点都没变！|오랜만이에요! 하나도 안 변했네요!|¡Cuánto tiempo! ¡No has cambiado nada!
+Você também não! O que tem feito?|Neither have you! What have you been up to?|Toi non plus ! Qu'est-ce que tu deviens ?|你也没变！最近在忙什么？|당신도요! 어떻게 지냈어요?|¡Tú tampoco! ¿Qué has hecho?
+Mudei de cidade e abri uma loja.|I moved to another city and opened a store.|J'ai changé de ville et ouvert un magasin.|我搬到别的城市，开了一家店。|다른 도시로 이사해서 가게를 열었어요.|Me mudé de ciudad y abrí una tienda.
+Sério? Parabéns! Loja de quê?|Really? Congratulations! What kind of store?|C'est vrai ? Félicitations ! Quel genre de magasin ?|真的吗？恭喜！什么店？|정말요? 축하해요! 무슨 가게예요?|¿En serio? ¡Felicidades! ¿Una tienda de qué?
+De roupas para crianças. E você?|Children's clothes. And you?|Des vêtements pour enfants. Et toi ?|童装店。你呢？|아이 옷 가게요. 당신은요?|De ropa para niños. ¿Y tú?
+Continuo dando aulas, mas agora de música.|I'm still teaching, but now it's music.|J'enseigne toujours, mais la musique maintenant.|我还在教书，不过现在教音乐。|아직 가르치는데 이제는 음악을 가르쳐요.|Sigo dando clases, pero ahora de música.
+=mudar-se|to move|déménager|搬家|이사하다|mudarse
+=parabéns|congratulations|félicitations|恭喜|축하해요|felicidades
+=roupas|clothes|vêtements|衣服|옷|ropa
 @Descrevendo alguém|Amiga|2|"What's she like?" pede a personalidade. "What does she look like?" pede a aparência.
-Como é a sua nova chefe?|What's your new boss like?|Elle est comment, ta nouvelle cheffe ?|你的新老板怎么样？|새 상사는 어떤 사람이에요?
-Ela é simpática e muito organizada.|She's friendly and very organized.|Elle est sympa et très organisée.|她很友好，也很有条理。|친절하고 아주 꼼꼼해요.
-Mais que o antigo chefe?|More than the old boss?|Plus que l'ancien chef ?|比以前的老板好吗？|전 상사보다요?
-Muito mais! Ela escuta todo mundo.|Much more! She listens to everyone.|Beaucoup plus ! Elle écoute tout le monde.|好多了！她听每个人的意见。|훨씬요! 모두의 말을 들어 줘요.
-E como ela é fisicamente?|And what does she look like?|Et physiquement, elle est comment ?|她长什么样？|외모는 어때요?
-É alta, de cabelo curto e óculos.|She's tall, with short hair and glasses.|Elle est grande, avec les cheveux courts et des lunettes.|高高的，短头发，戴眼镜。|키가 크고 짧은 머리에 안경을 썼어요.
-=chefe|boss|chef|老板|상사
-=alto|tall|grand|高|키가 큰
-=óculos|glasses|lunettes|眼镜|안경
+Como é a sua nova chefe?|What's your new boss like?|Elle est comment, ta nouvelle cheffe ?|你的新老板怎么样？|새 상사는 어떤 사람이에요?|¿Cómo es tu nueva jefa?
+Ela é simpática e muito organizada.|She's friendly and very organized.|Elle est sympa et très organisée.|她很友好，也很有条理。|친절하고 아주 꼼꼼해요.|Es simpática y muy organizada.
+Mais que o antigo chefe?|More than the old boss?|Plus que l'ancien chef ?|比以前的老板好吗？|전 상사보다요?|¿Más que el jefe anterior?
+Muito mais! Ela escuta todo mundo.|Much more! She listens to everyone.|Beaucoup plus ! Elle écoute tout le monde.|好多了！她听每个人的意见。|훨씬요! 모두의 말을 들어 줘요.|¡Mucho más! Escucha a todo el mundo.
+E como ela é fisicamente?|And what does she look like?|Et physiquement, elle est comment ?|她长什么样？|외모는 어때요?|¿Y cómo es físicamente?
+É alta, de cabelo curto e óculos.|She's tall, with short hair and glasses.|Elle est grande, avec les cheveux courts et des lunettes.|高高的，短头发，戴眼镜。|키가 크고 짧은 머리에 안경을 썼어요.|Es alta, de cabello corto y lentes.
+=chefe|boss|chef|老板|상사|jefe
+=alto|tall|grand|高|키가 큰|alto
+=óculos|glasses|lunettes|眼镜|안경|lentes
 @Combinando pelo celular|Amiga|2|"I'm on my way" = estou a caminho. Ótima para mensagens.
-Oi! Já saiu de casa?|Hi! Have you left home yet?|Salut ! Tu es déjà parti ?|你好！你出门了吗？|안녕! 집에서 출발했어요?
-Já, estou a caminho.|Yes, I'm on my way.|Oui, je suis en route.|出门了，在路上。|네, 가는 중이에요.
-Estou na entrada, perto do relógio.|I'm at the entrance, near the clock.|Je suis à l'entrée, près de l'horloge.|我在入口，钟旁边。|입구 시계 옆에 있어요.
-Chego em dez minutos. Tem trânsito.|I'll be there in ten minutes. There's traffic.|J'arrive dans dix minutes. Il y a des embouteillages.|我十分钟后到，有点堵车。|십 분 후에 도착해요. 차가 막혀요.
-Tranquilo. Vou comprar as bebidas.|No worries. I'll buy the drinks.|Tranquille. Je vais acheter les boissons.|没事，我去买饮料。|괜찮아요. 제가 음료수를 살게요.
-Obrigado! Um chá gelado para mim.|Thanks! An iced tea for me.|Merci ! Un thé glacé pour moi.|谢谢！我要一杯冰茶。|고마워요! 저는 아이스티요.
-=trânsito|traffic|embouteillages|堵车|교통 체증
-=bebida|drink|boisson|饮料|음료수
-=relógio|clock|horloge|钟|시계
+Oi! Já saiu de casa?|Hi! Have you left home yet?|Salut ! Tu es déjà parti ?|你好！你出门了吗？|안녕! 집에서 출발했어요?|¡Hola! ¿Ya saliste de casa?
+Já, estou a caminho.|Yes, I'm on my way.|Oui, je suis en route.|出门了，在路上。|네, 가는 중이에요.|Sí, voy en camino.
+Estou na entrada, perto do relógio.|I'm at the entrance, near the clock.|Je suis à l'entrée, près de l'horloge.|我在入口，钟旁边。|입구 시계 옆에 있어요.|Estoy en la entrada, cerca del reloj.
+Chego em dez minutos. Tem trânsito.|I'll be there in ten minutes. There's traffic.|J'arrive dans dix minutes. Il y a des embouteillages.|我十分钟后到，有点堵车。|십 분 후에 도착해요. 차가 막혀요.|Llego en diez minutos. Hay tráfico.
+Tranquilo. Vou comprar as bebidas.|No worries. I'll buy the drinks.|Tranquille. Je vais acheter les boissons.|没事，我去买饮料。|괜찮아요. 제가 음료수를 살게요.|Tranquilo. Voy a comprar las bebidas.
+Obrigado! Um chá gelado para mim.|Thanks! An iced tea for me.|Merci ! Un thé glacé pour moi.|谢谢！我要一杯冰茶。|고마워요! 저는 아이스티요.|¡Gracias! Un té helado para mí.
+=trânsito|traffic|embouteillages|堵车|교통 체증|tráfico
+=bebida|drink|boisson|饮料|음료수|bebida
+=relógio|clock|horloge|钟|시계|reloj

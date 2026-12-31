@@ -22,6 +22,8 @@ const VIEWS = {
   editor: () => import('./views/mine.js').then((m) => m.renderEditor),
   import: () => import('./views/mine.js').then((m) => m.renderImport),
   progress: () => import('./views/progress.js').then((m) => m.renderProgress),
+  poly: () => import('./views/poly.js').then((m) => m.renderPoly),
+  polylesson: () => import('./views/poly.js').then((m) => m.renderPolyLesson),
   apps: () => import('./views/apps.js').then((m) => m.renderApps),
   settings: () => import('./views/settings.js').then((m) => m.renderSettings),
   lab: () => import('./views/lab.js').then((m) => (el, r) => loadShared(`lab_${r.lang}`).then((d) => m.renderLab(el, r.lang, d))),
@@ -33,7 +35,7 @@ const VIEWS = {
 const TITLES = {
   home: 'Início', learn: 'Lições', mine: 'Minhas lições', lesson: 'Lição', talk: 'Conversar', chat: 'Conversa', practice: 'Praticar',
   quiz: 'Treino rápido', flashcards: 'Revisão', editor: 'Criar lição', import: 'Incluir lições', progress: 'Progresso',
-  settings: 'Ajustes', lab: 'Letras e sons', readings: 'Leituras', exams: 'Simulado', dictionary: 'Dicionário', media: 'Rádios e vídeos', apps: 'Aplicativos',
+  settings: 'Ajustes', lab: 'Letras e sons', readings: 'Leituras', exams: 'Simulado', dictionary: 'Dicionário', media: 'Rádios e vídeos', apps: 'Aplicativos', poly: 'Poliglota', polylesson: 'Lição do Poliglota',
 };
 const NAV = [
   ['home', '', 'home', 'Início'],
@@ -45,9 +47,11 @@ const NAV = [
 const GROUP = {
   home: 'home', learn: 'learn', lesson: 'learn', editor: 'learn', import: 'learn', mine: 'learn', talk: 'talk', chat: 'talk',
   practice: 'practice', quiz: 'practice', flashcards: 'practice', lab: 'practice', readings: 'practice', exams: 'practice',
-  dictionary: 'practice', media: 'practice', apps: 'progress', progress: 'progress', settings: 'progress',
+  dictionary: 'practice', media: 'practice', apps: 'progress', poly: 'learn', polylesson: 'learn', progress: 'progress', settings: 'progress',
 };
-const FOCUSED = ['lesson', 'chat', 'quiz', 'flashcards']; // telas sem menu, para não distrair
+const FOCUSED = ['lesson', 'polylesson', 'chat', 'quiz', 'flashcards']; // telas sem menu, para não distrair
+
+const GROUP_POLY = ['poly', 'polylesson'];
 
 let lang = null;
 let install = null;
@@ -57,11 +61,11 @@ const app = document.getElementById('app');
 
 function drawFrame(route) {
   const root = document.documentElement;
-  root.style.setProperty('--accent', LANGS[lang]?.color || 'var(--lang-en)');
+  root.style.setProperty('--accent', GROUP_POLY.includes(route.name) ? 'var(--lang-poly)' : LANGS[lang]?.color || 'var(--lang-en)');
   document.body.dataset.view = route.name;
   document.body.classList.toggle('focused', FOCUSED.includes(route.name));
-  document.title = `${TITLES[route.name]}${lang && !['settings', 'apps'].includes(route.name) ? `, ${LANGS[lang].name}` : ''} | PoliGlota Studio`;
-  const l = LANGS[lang];
+  document.title = `${TITLES[route.name]}${lang && !['settings', 'apps', 'poly', 'polylesson'].includes(route.name) ? `, ${LANGS[lang].name}` : ''} | PoliGlota Studio`;
+  const l = GROUP_POLY.includes(route.name) ? { name: 'Poliglota' } : LANGS[lang];
   document.getElementById('app-header').innerHTML = `
     <a class="brand" href="#/${lang || ''}" aria-label="PoliGlota Studio, início"><span class="logo" aria-hidden="true"></span><span class="brand-name">PoliGlota</span></a>
     <div class="top-actions">
@@ -88,7 +92,7 @@ function drawFrame(route) {
 function pickLanguage() {
   const box = openModal({
     title: 'O que vamos estudar?', confirmText: 'Fechar', cancelText: '',
-    extraHtml: `<div class="rows">${Object.values(LANGS).map((l) => `<a class="row-link" href="#/${l.code}" style="--accent:${l.color}" ${l.code === lang ? 'aria-current="true"' : ''}><span class="row-icon">${l.short}</span><span class="grow"><strong>${l.name}</strong><span lang="${LANG_TAG[l.code]}">${escapeHtml(l.nativeName)}</span></span>${l.code === lang ? icon('check') : ''}</a>`).join('')}</div>`,
+    extraHtml: `<div class="rows">${Object.values(LANGS).map((l) => `<a class="row-link" href="#/${l.code}" style="--accent:${l.color}" ${l.code === lang ? 'aria-current="true"' : ''}><span class="row-icon">${l.short}</span><span class="grow"><strong>${l.name}</strong><span lang="${LANG_TAG[l.code]}">${escapeHtml(l.nativeName)}</span></span>${l.code === lang ? icon('check') : ''}</a>`).join('')}<a class="row-link" href="#/poly" style="--accent:var(--lang-poly)"><span class="row-icon">${icon('language')}</span><span class="grow"><strong>Poliglota</strong><span>Várias línguas ao mesmo tempo</span></span></a></div>`,
   });
   box.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeAll));
 }
@@ -127,7 +131,7 @@ document.addEventListener('click', (e) => {
   const slow = e.target.closest('.slow-btn');
   const mag = e.target.closest('.mag-btn');
   if (speak || slow) {
-    const ok = speak ? speakText(speak.dataset.speak, lang) : speakSlow(slow.dataset.slow, lang);
+    const ok = speak ? speakText(speak.dataset.speak, speak.dataset.lang || lang) : speakSlow(slow.dataset.slow, lang);
     if (!ok) showToast('Este navegador não fala textos em voz alta.', 'warn');
   } else if (mag) {
     openMagnifier({ native: mag.dataset.magNative || '', roman: mag.dataset.magRoman || '', pt: mag.dataset.magPt || '', lang });

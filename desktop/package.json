@@ -1,8 +1,8 @@
 {
   "name": "poliglota-studio",
   "productName": "PoliGlota Studio",
-  "version": "5.2.0",
-  "description": "Inglês, francês, mandarim e coreano para quem fala português",
+  "version": "5.3.0",
+  "description": "Inglês, espanhol, francês, mandarim e coreano para quem fala português",
   "main": "main.cjs",
   "author": { "name": "Francisco Iago Lira Passos", "email": "iagolirapassos@gmail.com" },
   "license": "MIT",

@@ -7,9 +7,9 @@ import { compare, best, tiles } from '../js/compare.js';
 const errors = [];
 const bad = (m) => errors.push(m);
 const json = (f) => JSON.parse(readFileSync(f, 'utf8'));
-const LANGS = ['en', 'fr', 'zh', 'ko'];
+const LANGS = ['en', 'es', 'fr', 'zh', 'ko'];
 
-// 1. Curso: mesmas lições nos quatro idiomas, tudo preenchido, nada repetido
+// 1. Curso: mesmas lições em todos os idiomas, tudo preenchido, nada repetido
 const ids = {};
 let total = 0;
 for (const lang of LANGS) {
@@ -28,7 +28,7 @@ for (const lang of LANGS) {
       if (!native?.trim() || !pt?.trim()) bad(`${where}: frase vazia`);
       if ((lang === 'zh' || lang === 'ko') && !roman?.trim()) bad(`${where}: sem pronúncia em "${native}"`);
       if (lang === 'zh' && !/\p{Script=Han}/u.test(native)) bad(`${where}: "${native}" não está em chinês`);
-      const built = tiles(native, lang).map((t) => t.replace(/[.,!?;:。，！？；：…]+$/u, '')).filter(Boolean).join(lang === 'zh' ? '' : ' ');
+      const built = tiles(native, lang).map((t) => t.replace(/^[¿¡]+|[.,!?;:。，！？；：…]+$/gu, '')).filter(Boolean).join(lang === 'zh' ? '' : ' ');
       if (compare(native, built, lang).score !== 100) bad(`${where}: a frase montada não confere em "${native}"`);
       if (lang === 'ko' && !/\p{Script=Hangul}/u.test(native)) bad(`${where}: "${native}" não está em coreano`);
     }
@@ -69,6 +69,9 @@ const CASES = [
   ['en', 'Can I have a coffee, please?', 'where is the station', 0, 40],
   ['fr', "Je m'appelle Paul.", 'je m’appelle paul', 100, 100],
   ['fr', 'Il est 7h30.', 'il est sept heures trente', 80, 100],
+  ['es', 'Son las 7:30.', 'son las siete y media', 100, 100],
+  ['es', '¿Cuánto cuestan 35 boletos?', 'cuanto cuestan treinta y cinco boletos', 100, 100],
+  ['es', '¿Dónde está el baño?', 'quiero un café', 0, 30],
   ['zh', '我想喝咖啡。', '我想喝咖啡', 100, 100],
   ['zh', '我想喝咖啡。', '你好', 0, 30],
   ['ko', '커피 한 잔 주세요.', '커피한잔주세요', 100, 100],

@@ -7,6 +7,7 @@ import { publicBase, saveFile } from '../native.js';
 
 const EXAMPLE = {
   en: 'Hi! Are you ready for the science fair? = Oi! Está pronto para a feira de ciências?\nAlmost. My robot needs a new battery. = Quase. Meu robô precisa de uma bateria nova.\n* battery = bateria',
+  es: '¡Hola! ¿Listo para la feria? = Oi! Pronto para a feira?\nCasi. Mi robot necesita una batería. = Quase. Meu robô precisa de uma bateria.\n* batería = bateria',
   fr: 'Salut ! Tu es prêt pour la foire ? = Oi! Está pronto para a feira?\nPresque. Mon robot a besoin d\'une batterie. = Quase. Meu robô precisa de uma bateria.\n* batterie = bateria',
   zh: '你准备好了吗？ = Nǐ zhǔnbèi hǎo le ma? = Você está pronto?\n快好了。 = Kuài hǎo le. = Quase.\n* 准备 = zhǔnbèi = preparar',
   ko: '준비됐어요? = Junbidwaesseoyo? = Está pronto?\n거의요. = Geouiyo. = Quase.\n* 준비 = junbi = preparação',
@@ -120,7 +121,7 @@ export function renderImport(root, { lang, code }) {
   }
   root.querySelector('form').addEventListener('submit', (e) => {
     e.preventDefault();
-    const [, l, c] = e.target.elements.link.value.match(/#\/(en|fr|zh|ko)\/mine\/add\/([\w-]+)/) || [];
+    const [, l, c] = e.target.elements.link.value.match(/#\/(en|es|fr|zh|ko)\/mine\/add\/([\w-]+)/) || [];
     if (c) go(`#/${l}/mine/add/${c}`);
     else fail('Este link não é de uma lição do PoliGlota.');
   });

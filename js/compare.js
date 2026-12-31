@@ -30,6 +30,17 @@ function frNumber(n) {
   if (n < 10000) return `${n >= 2000 ? `${FR_ONES[Math.floor(n / 1000)]} ` : ''}mille${n % 1000 ? ` ${frNumber(n % 1000)}` : ''}`;
   return String(n);
 }
+const ES_ONES = 'cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve'.split(' ');
+const ES_TENS = '   treinta cuarenta cincuenta sesenta setenta ochenta noventa'.split(' ');
+const ES_HUNDREDS = ' ciento doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos'.split(' ');
+function esNumber(n) {
+  if (n < 30) return ES_ONES[n];
+  if (n < 100) return ES_TENS[Math.floor(n / 10)] + (n % 10 ? ` y ${ES_ONES[n % 10]}` : '');
+  if (n === 100) return 'cien';
+  if (n < 1000) return ES_HUNDREDS[Math.floor(n / 100)] + (n % 100 ? ` ${esNumber(n % 100)}` : '');
+  if (n < 10000) return `${n >= 2000 ? `${ES_ONES[Math.floor(n / 1000)]} ` : ''}mil${n % 1000 ? ` ${esNumber(n % 1000)}` : ''}`;
+  return String(n);
+}
 function asianNumber(n, digits, units) {
   if (n === 0) return digits[0];
   let out = '';
@@ -55,17 +66,19 @@ function spellNumbers(text, lang) {
     const n = Number(m);
     if (lang === 'en') return ` ${enNumber(n)} `;
     if (lang === 'fr') return ` ${frNumber(n)} `;
+    if (lang === 'es') return ` ${esNumber(n)} `;
     if (lang === 'zh') return asianNumber(n, ZH_DIGITS, ZH_UNITS);
     return asianNumber(n, KO_DIGITS, KO_UNITS);
   });
 }
 
-/** Divide um texto em unidades comparáveis: palavras (EN/FR) ou caracteres (ZH/KO). */
+/** Divide um texto em unidades comparáveis: palavras (EN/ES/FR) ou caracteres (ZH/KO). */
 export function tokenize(text, lang) {
-  let t = String(text || '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/%/g, lang === 'fr' ? ' pour cent' : lang === 'en' ? ' percent' : '%');
+  let t = String(text || '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/%/g, lang === 'fr' ? ' pour cent' : lang === 'en' ? ' percent' : lang === 'es' ? ' por ciento' : '%');
   t = spellNumbers(t, lang);
   if (lang === 'zh' || lang === 'ko') return [...t.normalize('NFC')].filter((c) => /[\p{L}\p{N}]/u.test(c));
   if (lang === 'fr') t = t.replace(/\bet\b/g, ' ').replace(/\bdemie\b/g, 'trente').replace(/\bquart\b/g, 'quinze').replace(/\bheure\b/g, 'heures'); // "et demie" e "trente" valem o mesmo
+  if (lang === 'es') t = t.replace(/\bmedia\b/g, 'treinta').replace(/\bcuarto\b/g, 'quince').replace(/\by\b/g, ' ');
   if (lang === 'en') EN_CONTRACTIONS.forEach(([re, by]) => { t = t.replace(re, by); });
   t = t.replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   return t.replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ').filter(Boolean);

@@ -1,5 +1,5 @@
 // PoliGlota Studio — treinos curtos criados a partir de cada lição
-import { state } from './state.js';
+import { state, LANGS } from './state.js';
 import { say, playSfx } from './speech.js';
 import { compare } from './compare.js';
 import { buildSentence } from './chat.js';
@@ -11,6 +11,13 @@ const bare = (s) => s.replace(/^to /, '').replace(/\s*\(.*?\)/g, '');
 function optionsFor(item, pool, key) {
   const wrong = shuffle(uniq(pool, key).filter((x) => x[key] !== item[key])).slice(0, 2);
   return wrong.length < 2 ? null : shuffle([item, ...wrong]);
+}
+
+/** Onde a palavra aparece inteira na frase (chinês e coreano não separam palavras do mesmo jeito). */
+function findWord(text, key, lang) {
+  if (lang === 'zh' || lang === 'ko') return text.indexOf(key);
+  const m = text.match(new RegExp(`(?<!\\p{L})${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\p{L})`, 'u'));
+  return m ? m.index : -1;
 }
 
 /** Cria até `max` exercícios variados. `kinds` limita os tipos. */
@@ -30,10 +37,11 @@ export function makeExercises(lesson, lang, { max = 6, kinds = null, pool = null
   if (want('gap')) {
     for (const w of shuffle(vocab)) {
       const key = bare(w.native);
-      const line = lines.find((l) => l.native.includes(key) && l.native.length > key.length + 2);
+      const line = lines.find((l) => findWord(l.native, key, lang) >= 0 && l.native.length > key.length + 2);
       const options = line && optionsFor(w, [...vocab, ...(pool || [])], 'native');
       if (!options) continue;
-      out.push({ kind: 'gap', item: line, answer: w, before: line.native.slice(0, line.native.indexOf(key)), after: line.native.slice(line.native.indexOf(key) + key.length), options });
+      const at = findWord(line.native, key, lang);
+      out.push({ kind: 'gap', item: line, answer: w, before: line.native.slice(0, at), after: line.native.slice(at + key.length), options });
       break;
     }
   }
@@ -58,19 +66,22 @@ const ASK = {
   hear: 'O que você ouviu?',
   build: 'Monte a frase',
   write: 'Escreva o que ouvir',
+  which: 'Em que língua está?',
+  pick: 'Como se diz?',
 };
 
 /** Mostra um exercício e chama onNext(acertou) quando a pessoa segue. */
 export function showExercise(root, ex, lang, onNext) {
   const tag = LANG_TAG[lang];
   const { item } = ex;
-  const audioFirst = ex.kind === 'hear' || ex.kind === 'write';
+  const audioFirst = ['hear', 'write', 'which'].includes(ex.kind);
   const readInstead = audioFirst && state.soundOff;
   const native = `<div class="phrase big"><div class="native" lang="${tag}">${escapeHtml(item.native)}</div>${item.roman ? `<div class="roman">${escapeHtml(item.roman)}</div>` : ''}</div>`;
   const prompt = {
     mean: native,
     gap: `<p class="ex-hint">${escapeHtml(item.pt)}</p><div class="phrase big"><div class="native" lang="${tag}">${escapeHtml(ex.before || '')}<span class="gap" aria-label="lacuna"></span>${escapeHtml(ex.after || '')}</div></div>`,
     build: `<p class="ex-big">${escapeHtml(item.pt)}</p>`,
+    pick: `<p class="ex-big">${escapeHtml(item.pt)}</p>`,
   }[ex.kind] || (readInstead ? native : `
       <div class="listen-row">
         <button type="button" class="mic play" data-play aria-label="Ouvir">${icon('volume_up')}</button>
@@ -79,7 +90,7 @@ export function showExercise(root, ex, lang, onNext) {
 
   root.innerHTML = `
     <div class="exercise">
-      <h2>${readInstead ? (ex.kind === 'write' ? 'Copie a frase' : ASK.mean) : ASK[ex.kind]}</h2>
+      <h2>${readInstead ? (ex.kind === 'write' ? 'Copie a frase' : ex.kind === 'which' ? ASK.which : ASK.mean) : ex.ask || ASK[ex.kind]}</h2>
       ${prompt}
       <div class="ex-body"></div>
       <div class="ex-result" role="status" hidden></div>
@@ -114,10 +125,10 @@ export function showExercise(root, ex, lang, onNext) {
   }
 
   if (ex.options) {
-    const key = ex.kind === 'gap' ? 'native' : 'pt';
+    const key = { gap: 'native', pick: 'native', which: 'lang' }[ex.kind] || 'pt';
     const right = (ex.answer || item)[key];
-    const label = (o) => (ex.kind === 'gap' ? bare(o.native) : o.pt);
-    body.innerHTML = `<div class="options">${ex.options.map((o, i) => `<button type="button" class="option" data-i="${i}" ${ex.kind === 'gap' ? `lang="${tag}"` : ''}>${escapeHtml(label(o))}</button>`).join('')}</div>`;
+    const label = (o) => (key === 'lang' ? LANGS[o.lang].name : key === 'native' ? bare(o.native) : o.pt);
+    body.innerHTML = `<div class="options">${ex.options.map((o, i) => `<button type="button" class="option" data-i="${i}" ${key === 'native' ? `lang="${LANG_TAG[o.lang || lang]}"` : ''}>${escapeHtml(label(o))}</button>`).join('')}</div>`;
     body.querySelectorAll('.option').forEach((b) => b.addEventListener('click', () => {
       const o = ex.options[+b.dataset.i];
       const ok = o[key] === right;
@@ -150,7 +161,7 @@ export function runExercises(root, list, lang, { onStep = null, onDone }) {
   function next() {
     if (current >= queue.length) { onDone({ right, total }); return; }
     const { ex, again } = queue[current];
-    showExercise(root, ex, lang, (ok) => {
+    showExercise(root, ex, ex.lang || lang, (ok) => {
       if (ok && !again) right++;
       if (!ok && !again) queue.push({ ex, again: true });
       done++;

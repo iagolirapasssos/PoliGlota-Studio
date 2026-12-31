@@ -1,5 +1,5 @@
 // PoliGlota Studio — conversa em turnos: o app fala, a pessoa responde e a conversa anda sozinha
-import { state, saveState, recordChat, learnWords } from './state.js';
+import { state, saveState, recordChat, learnWords, LANGS } from './state.js';
 import { say, stopSpeaking, listen, canListen, playSfx } from './speech.js';
 import { compare, best, tiles } from './compare.js';
 import { sideOf } from './content.js';
@@ -13,7 +13,9 @@ const pause = (ms) => new Promise((r) => setTimeout(r, state.calm ? Math.min(ms,
  * `me` é o lado da pessoa (0 ou 1); `show` mostra a frase pronta (sem valor, decide pelo nível).
  */
 export function mountChat(root, { lang, lesson, me, show = null, onDone }) {
-  const tag = LANG_TAG[lang];
+  // No Poliglota, cada fala traz a própria língua.
+  const langOf = (l) => l.lang || lang;
+  const mixed = lesson.lines.some((l) => l.lang);
   const other = escapeHtml(lesson.other);
   const first = !Object.keys(state.chatDone).some((k) => k.startsWith(`${lang}:${lesson.id}:`));
   const showByDefault = show ?? (first && ['A1', 'A2'].includes(lesson.level));
@@ -44,14 +46,16 @@ export function mountChat(root, { lang, lesson, me, show = null, onDone }) {
     const el = document.createElement('div');
     el.className = `bubble ${mine ? 'mine' : 'theirs'}`;
     const text = words
-      ? words.map((w) => (w.ok ? escapeHtml(w.text) : `<mark title="Não ouvi bem esta parte">${escapeHtml(w.text)}</mark>`)).join(lang === 'zh' ? '' : ' ')
+      ? words.map((w) => (w.ok ? escapeHtml(w.text) : `<mark title="Não ouvi bem esta parte">${escapeHtml(w.text)}</mark>`)).join(langOf(l) === 'zh' ? '' : ' ')
       : escapeHtml(l.native);
-    el.innerHTML = `
+    const tag = LANG_TAG[langOf(l)];
+    if (mixed) el.style.setProperty('--accent', LANGS[l.lang].color);
+    el.innerHTML = `${mixed ? `<span class="tag">${LANGS[l.lang].name}</span>` : ''}
       <span class="sr-only">${mine ? 'Você' : other}:</span>
       <button type="button" class="bubble-text" lang="${tag}" aria-label="Ouvir de novo: ${escapeHtml(l.native)}">${text}</button>
       ${l.roman ? `<div class="roman">${escapeHtml(l.roman)}</div>` : ''}
       <button type="button" class="bubble-pt" aria-expanded="${!mine && showByDefault}">${!mine && showByDefault ? escapeHtml(l.pt) : 'Tradução'}</button>`;
-    el.querySelector('.bubble-text').addEventListener('click', () => { stopMic(); say(l.native, lang, { part: mine ? 1 : 0 }); });
+    el.querySelector('.bubble-text').addEventListener('click', () => { stopMic(); say(l.native, langOf(l), { part: mine ? 1 : 0 }); });
     el.querySelector('.bubble-pt').addEventListener('click', (e) => {
       e.currentTarget.textContent = l.pt;
       e.currentTarget.setAttribute('aria-expanded', 'true');
@@ -81,7 +85,7 @@ export function mountChat(root, { lang, lesson, me, show = null, onDone }) {
     const here = turn;
     // Sem esperar o fim da fala para mostrar a próxima ação: quem já entendeu pode responder.
     const nextIsMine = here + 1 < lesson.lines.length && sideOf(lesson, here + 1) === me;
-    const speaking = say(lesson.lines[here].native, lang, { part: 0 });
+    const speaking = say(lesson.lines[here].native, langOf(lesson.lines[here]), { part: 0 });
     if (nextIsMine) {
       turn++;
       startMine(false);
@@ -105,6 +109,7 @@ export function mountChat(root, { lang, lesson, me, show = null, onDone }) {
 
   function drawDock(note = '') {
     const l = line();
+    const tag = LANG_TAG[langOf(l)];
     dock.hidden = false;
     const modes = [
       ...(canListen() ? [['talk', 'mic', 'Falar']] : []),
@@ -113,7 +118,7 @@ export function mountChat(root, { lang, lesson, me, show = null, onDone }) {
     ];
     dock.innerHTML = `
       <div class="dock-top">
-        <span class="dock-label">Sua vez. Diga:</span>
+        <span class="dock-label">Sua vez. Diga${mixed ? ` em <b>${LANGS[l.lang].name.toLowerCase()}</b>` : ''}:</span>
         <div class="seg" role="group" aria-label="Como responder">
           ${modes.map(([id, ic, name]) => `<button type="button" data-mode="${id}" aria-pressed="${mode === id}" title="${name}">${icon(ic)}<span>${name}</span></button>`).join('')}
         </div>
@@ -138,7 +143,7 @@ export function mountChat(root, { lang, lesson, me, show = null, onDone }) {
       if (mode === 'talk') openMic();
     }));
     dock.querySelector('[data-act="show"]')?.addEventListener('click', () => { stopMic(); revealed = true; drawDock(); });
-    dock.querySelector('[data-act="hear"]')?.addEventListener('click', () => { stopMic(); say(l.native, lang, { rate: 0.7, part: 1 }); });
+    dock.querySelector('[data-act="hear"]')?.addEventListener('click', () => { stopMic(); say(l.native, langOf(l), { rate: 0.7, part: 1 }); });
     dock.querySelector('[data-act="skip"]').addEventListener('click', () => accept(null));
     toEnd();
   }
@@ -161,12 +166,12 @@ export function mountChat(root, { lang, lesson, me, show = null, onDone }) {
     btn.classList.add('on');
     btn.setAttribute('aria-label', 'Terminar de falar');
     hint.textContent = 'Estou ouvindo...';
-    const mine = listen(lang, { onPartial: (t) => { if (mic === mine) hint.textContent = t; } });
+    const mine = listen(langOf(line()), { onPartial: (t) => { if (mic === mine) hint.textContent = t; } });
     mic = mine;
     const r = await mine.result;
     if (!alive || mic !== mine) return;
     mic = null;
-    if (r.alternatives) { check(best(line().native, r.alternatives, lang)); return; }
+    if (r.alternatives) { check(best(line().native, r.alternatives, langOf(line()))); return; }
     if (r.error === 'aborted') return;
     if (r.error === 'no-speech') { drawDock('Não ouvi nada. Toque no microfone quando quiser.'); return; }
     mode = 'build';
@@ -178,19 +183,19 @@ export function mountChat(root, { lang, lesson, me, show = null, onDone }) {
   function drawType(body) {
     body.innerHTML = `
       <form class="type-row">
-        <input class="input" lang="${tag}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Escreva sua resposta" placeholder="Escreva sua resposta" />
+        <input class="input" lang="${LANG_TAG[langOf(line())]}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Escreva sua resposta" placeholder="Escreva sua resposta" />
         <button class="btn btn-primary" aria-label="Enviar">${icon('send')}</button>
       </form>`;
     const input = body.querySelector('input');
     input.focus({ preventScroll: true });
     body.querySelector('form').addEventListener('submit', (e) => {
       e.preventDefault();
-      if (input.value.trim()) check(compare(line().native, input.value, lang));
+      if (input.value.trim()) check(compare(line().native, input.value, langOf(line())));
     });
   }
 
   function drawBuild(body) {
-    buildSentence(body, line().native, lang, (text) => check(compare(line().native, text, lang)));
+    buildSentence(body, line().native, langOf(line()), (text) => check(compare(line().native, text, langOf(line()))));
   }
 
   function check(r) {
@@ -202,7 +207,7 @@ export function mountChat(root, { lang, lesson, me, show = null, onDone }) {
     const missed = r.words.filter((w) => !w.ok && !w.silent).map((w) => w.text.replace(/[.,!?。，！？]/g, ''));
     const heard = r.spoken ? `Entendi "${escapeHtml(r.spoken)}". ` : '';
     drawDock(missed.length && missed.length <= 3
-      ? `${heard}Quase! Faltou <b lang="${tag}">${escapeHtml(missed.join(', '))}</b>.`
+      ? `${heard}Quase! Faltou <b lang="${LANG_TAG[langOf(line())]}">${escapeHtml(missed.join(', '))}</b>.`
       : `${heard}Tente mais uma vez, ou siga em frente.`);
   }
 
@@ -232,7 +237,7 @@ export function mountChat(root, { lang, lesson, me, show = null, onDone }) {
     const score = results.length ? Math.round(said.reduce((s, r) => s + r.score, 0) / results.length) : 0;
     const weak = results.filter((r) => r.skipped || r.tries || r.score < 80).map((r) => lesson.lines[r.i]);
     if (said.length) recordChat(lang, lesson, me, score);
-    if (weak.length) learnWords(lang, weak);
+    if (weak.length) weak.forEach((l) => learnWords(langOf(l), [l]));
     else saveState();
     onDone({ score, weak, said: said.length, total: results.length });
   }
@@ -243,7 +248,7 @@ export function mountChat(root, { lang, lesson, me, show = null, onDone }) {
 
 /** Peças para montar uma frase tocando ou pelo teclado. Usada na conversa e nos treinos. */
 export function buildSentence(body, sentence, lang, onReady) {
-  const right = tiles(sentence, lang).map((t) => t.replace(/[.,!?;:。，！？；：…]+$/u, '')).filter(Boolean);
+  const right = tiles(sentence, lang).map((t) => t.replace(/^[¿¡]+|[.,!?;:。，！？；：…]+$/gu, '')).filter(Boolean);
   const order = shuffle(right.map((text, id) => ({ text, id })));
   if (order.length > 1 && order.every((o, i) => o.id === i)) order.push(order.shift());
   const picked = [];

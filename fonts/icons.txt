@@ -35,6 +35,7 @@ home
 insights
 install_mobile
 keyboard
+language
 laptop_mac
 lightbulb
 link

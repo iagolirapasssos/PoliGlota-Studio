@@ -5,8 +5,8 @@ import { icon, escapeHtml, pageHead } from '../ui.js';
 
 export async function renderPractice(root, { lang }) {
   const due = dueCards(lang, await reviewDeck(lang)).length;
-  const alphabet = { en: 'Sons e formação de palavras', fr: 'Sons, acentos e conjugação', zh: 'Pinyin, tons e ordem dos traços', ko: 'Hangul, sílabas e batchim' }[lang];
-  const exam = { en: 'IELTS e TOEFL', fr: 'DELF', zh: 'HSK 1 a 3', ko: 'TOPIK I' }[lang];
+  const alphabet = { en: 'Sons e formação de palavras', es: 'Sons, verbos e falsos amigos', fr: 'Sons, acentos e conjugação', zh: 'Pinyin, tons e ordem dos traços', ko: 'Hangul, sílabas e batchim' }[lang];
+  const exam = { en: 'IELTS e TOEFL', es: 'DELE', fr: 'DELF', zh: 'HSK 1 a 3', ko: 'TOPIK I' }[lang];
   const groups = [
     ['Memória', [
       ['flashcards', 'style', 'Revisar palavras', due ? `${due} esperando por você` : 'Em dia'],

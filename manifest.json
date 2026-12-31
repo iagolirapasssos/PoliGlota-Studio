@@ -1,7 +1,7 @@
 {
   "name": "PoliGlota Studio",
   "short_name": "PoliGlota",
-  "description": "Inglês, francês, chinês e coreano com mais de 200 lições por idioma, conversas por voz e revisão. Grátis e funciona sem internet.",
+  "description": "Inglês, espanhol, francês, chinês e coreano com mais de 200 lições por idioma, conversas por voz e revisão. Grátis e funciona sem internet.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

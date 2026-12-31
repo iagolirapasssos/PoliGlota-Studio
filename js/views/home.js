@@ -6,7 +6,7 @@ import { isApp } from '../native.js';
 
 const appsLink = () => (isApp ? '' : `<a class="link apps-link" href="#/apps">${icon('install_mobile', 'ms-sm')} Baixar o aplicativo</a>`);
 
-const HELLO = { en: 'Hello!', fr: 'Bonjour !', zh: '你好！', ko: '안녕하세요!' };
+const HELLO = { en: 'Hello!', es: '¡Hola!', fr: 'Bonjour !', zh: '你好！', ko: '안녕하세요!' };
 
 export async function renderHome(root, route) {
   if (!route.lang) return renderWelcome(root);
@@ -50,6 +50,10 @@ export async function renderHome(root, route) {
           <span class="row-icon">${icon('style')}</span>
           <span class="grow"><strong>${due ? `Revisar ${due} ${due === 1 ? 'palavra' : 'palavras'}` : 'Revisão em dia'}</strong><span>${due ? 'Leva poucos minutos' : 'Faça uma lição para ganhar palavras novas'}</span></span>${icon('chevron_right')}
         </a>
+        <a class="row-link" href="#/poly">
+          <span class="row-icon">${icon('language')}</span>
+          <span class="grow"><strong>Poliglota</strong><span>Estude várias línguas ao mesmo tempo</span></span>${icon('chevron_right')}
+        </a>
         ${appsLink()}
       </div>
     </section>`;
@@ -66,6 +70,10 @@ function renderWelcome(root) {
             <span class="bubble theirs" lang="${LANG_TAG[l.code]}">${HELLO[l.code]}</span>
             <strong>${l.name}</strong>
           </a>`).join('')}
+        <a class="lang-card" href="#/poly" style="--accent:var(--lang-poly)">
+          <span class="bubble theirs">${icon('language')}</span>
+          <strong>Poliglota<small>Várias ao mesmo tempo</small></strong>
+        </a>
       </div>
       ${appsLink()}
     </section>`;

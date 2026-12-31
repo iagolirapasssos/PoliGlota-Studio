@@ -4,7 +4,7 @@ import { state } from '../state.js';
 import { icon, escapeHtml, pageHead, showToast } from '../ui.js';
 
 export function renderMedia(container, mediaData = { radioPresets: [], resources: [] }) {
-  let radioLang = { en: 'english', fr: 'french', ko: 'korean', zh: 'chinese' }[state.lang] || 'english';
+  let radioLang = { en: 'english', es: 'spanish', fr: 'french', ko: 'korean', zh: 'chinese' }[state.lang] || 'english';
   let radioTag = 'news';
   let stations = mediaData.radioPresets || [];
   let loading = false;
@@ -34,6 +34,7 @@ export function renderMedia(container, mediaData = { radioPresets: [], resources
           <div class="row">
             <select id="radio-lang-sel" aria-label="Idioma da rádio" class="input" style="width:auto">
               <option value="english" ${radioLang === 'english' ? 'selected' : ''}>Inglês</option>
+              <option value="spanish" ${radioLang === 'spanish' ? 'selected' : ''}>Espanhol</option>
               <option value="french" ${radioLang === 'french' ? 'selected' : ''}>Francês</option>
               <option value="korean" ${radioLang === 'korean' ? 'selected' : ''}>Coreano</option>
               <option value="chinese" ${radioLang === 'chinese' ? 'selected' : ''}>Chinês</option>
@@ -73,7 +74,7 @@ export function renderMedia(container, mediaData = { radioPresets: [], resources
         <div class="row-between">
           <h2 style="margin:0">${icon('play_circle', 'ms-sm')} Para ouvir e assistir</h2>
           <div class="row">
-            ${[['all', 'Todos'], ['en', 'EN'], ['zh', 'ZH'], ['ko', 'KO'], ['fr', 'FR']].map(([k, lbl]) => `
+            ${[['all', 'Todos'], ['en', 'EN'], ['es', 'ES'], ['zh', 'ZH'], ['ko', 'KO'], ['fr', 'FR']].map(([k, lbl]) => `
               <button type="button" class="chip res-f-btn ${resFilter === k ? 'active' : ''}" data-k="${k}">${lbl}</button>
             `).join('')}
           </div>
