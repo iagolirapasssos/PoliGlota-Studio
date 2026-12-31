@@ -30,7 +30,7 @@ export async function renderTalk(root, { lang }) {
     list.innerHTML = `
       <a class="row-link feature" href="#/${lang}/talk/${pick.id}">
         <span class="row-icon">${icon('casino')}</span>
-        <span class="grow"><strong>Me surpreenda</strong><span>${escapeHtml(pick.title)}, com ${escapeHtml(pick.other)}</span></span>${icon('chevron_right')}
+        <span class="grow"><strong>Me surpreenda</strong><span>${escapeHtml(pick.title)} (com ${escapeHtml(pick.other)})</span></span>${icon('chevron_right')}
       </a>
       <div class="units">${groups.map((u) => `
         <details class="unit" name="talk">

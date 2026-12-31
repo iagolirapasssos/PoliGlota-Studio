@@ -14,13 +14,13 @@ export function renderSettings(root) {
 
   root.innerHTML = `
     <section class="stack narrow">
-      ${pageHead({ title: 'Ajustes' })}
+      ${pageHead({ title: 'Ajustes', back: state.lang ? `#/${state.lang}/progress` : '#/' })}
       <h2 class="mini">Estudo</h2>
       <div class="settings-list">
         ${row('Meta por dia', 'Uma lição vale 30 pontos', `<select class="input" data-set="dailyGoal">${opts([[20, '20 pontos'], [40, '40 pontos'], [80, '80 pontos'], [120, '120 pontos']], state.dailyGoal)}</select>`)}
         ${row('Mãos livres', 'O microfone abre sozinho na conversa', `<input type="checkbox" class="switch" data-set="handsFree" ${state.handsFree ? 'checked' : ''}>`)}
         ${row('Pinyin e romanização', 'Pronúncia do chinês e do coreano em letras latinas', `<input type="checkbox" class="switch" data-set="showRoman" ${state.showRoman ? 'checked' : ''}>`)}
-        ${row('Tema', '', `<select class="input" data-set="theme">${opts([['auto', 'Como no aparelho'], ['light', 'Claro'], ['dark', 'Escuro']], state.theme)}</select>`)}
+        ${row('Tema', '', `<select class="input" data-set="theme">${opts([['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Escuro']], state.theme)}</select>`)}
       </div>
       <h2 class="mini">Voz</h2>
       <div class="settings-list">

@@ -1,10 +1,9 @@
 // PoliGlota Studio — Certification Mock Exams (IELTS/TOEFL, HSK, TOPIK, DELF)
-import { state, saveState, LANGS, addXP } from '../state.js';
+import { state, saveState, addXP } from '../state.js';
 import { playSfx } from '../speech.js';
 import { icon, escapeHtml, pageHead } from '../ui.js';
 
 export function renderExams(container, lang, examData) {
-  const lg = LANGS[lang];
   const qs = examData?.questions || [];
   let idx = 0;
   let score = 0;
@@ -35,7 +34,7 @@ export function renderExams(container, lang, examData) {
       </div>` : `
       <div class="card stack-sm">
         <div class="row-between">
-          <span class="badge" style="background:${lg.color};color:#fff">${escapeHtml(q.level)}</span>
+          <span class="badge">${escapeHtml(q.level)}</span>
           <span class="small text-soft">Questão ${idx + 1} de ${qs.length}</span>
         </div>
         <h3 style="margin:6px 0">${escapeHtml(q.q)}</h3>

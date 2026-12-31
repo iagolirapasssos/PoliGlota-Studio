@@ -13,7 +13,7 @@ export function renderDictionary(container, lang, initialWord = '') {
 
     <div class="card stack-sm">
       <form id="dict-form" class="row mt-2">
-        <input id="dict-input" aria-label="Palavra" autocapitalize="off" class="input" style="flex:1;min-width:220px" placeholder="Digite uma palavra em ${escapeHtml(lg.name.toLowerCase())}" value="${escapeHtml(initialWord)}" />
+        <input id="dict-input" aria-label="Palavra" autocapitalize="off" class="input" style="flex:1;min-width:140px" placeholder="Digite uma palavra em ${escapeHtml(lg.name.toLowerCase())}" value="${escapeHtml(initialWord)}" />
         <button type="submit" class="btn btn-primary">${icon('search', 'ms-sm')} Buscar</button>
       </form>
     </div>

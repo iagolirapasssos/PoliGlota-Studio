@@ -72,7 +72,7 @@ body {
   margin: 0; min-height: 100dvh; background: var(--bg); color: var(--text);
   font: 400 1.0625rem/1.5 var(--body); -webkit-font-smoothing: antialiased;
 }
-html.spacing body { letter-spacing: .045em; word-spacing: .14em; line-height: 1.85; }
+html.spacing body { letter-spacing: .045em; word-spacing: .14em; line-height: 1.7; }
 h1, h2, h3, h4, p, dl, dd, ol, ul { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
 h1 { font: 700 clamp(1.6rem, 1.3rem + 1.3vw, 2.15rem)/1.12 var(--display); letter-spacing: -.02em; text-wrap: balance; }
@@ -90,7 +90,7 @@ button:disabled { cursor: default; }
 main:focus-visible { outline: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 label:has(> .sr-only:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
-.skip { position: fixed; left: 12px; top: -60px; z-index: 90; background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; }
+.skip { position: fixed; left: 12px; top: -120px; z-index: 90; background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; }
 .skip:focus { top: 12px; }
 .ms {
   font: 500 1.5em/1 'Material Symbols Rounded'; display: inline-block; width: 1em; height: 1em; overflow: hidden; flex: none;
@@ -108,19 +108,19 @@ html.no-roman .roman { display: none; }
 
 /* ---------- Estrutura ---------- */
 #shell { display: grid; min-height: 100dvh; grid-template: 'top' auto 'main' 1fr / minmax(0, 1fr); }
-#app-header { grid-area: top; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: max(12px, env(safe-area-inset-top)) 16px 8px; }
+#app-header { grid-area: top; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding: max(12px, env(safe-area-inset-top)) 16px 8px; }
 main { grid-area: main; width: 100%; max-width: 760px; margin: 0 auto; padding: 12px 16px calc(var(--nav) + 40px); }
 .brand { display: flex; align-items: center; gap: 10px; font: 700 1.2rem/1 var(--display); letter-spacing: -.02em; min-height: 44px; }
 .logo { width: 30px; height: 26px; background: var(--accent); border-radius: 10px 10px 10px 2px; position: relative; }
 .logo::after { content: ''; position: absolute; right: -6px; bottom: -6px; width: 17px; height: 15px; background: var(--sun); border-radius: 6px 6px 2px 6px; border: 2px solid var(--bg); }
-.top-actions { display: flex; align-items: center; gap: 4px; }
+.top-actions { display: flex; margin-left: auto; align-items: center; gap: 4px; }
 .lang-btn { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 10px 0 14px; border-radius: 22px; background: var(--tint-strong); color: var(--text); font-weight: 700; }
 .icon-btn { display: inline-grid; place-items: center; min-width: 44px; height: 44px; border-radius: 50%; flex: none; font-weight: 700; color: var(--text); }
 .icon-btn:hover { background: var(--surface-2); }
 
 #app-nav { position: fixed; z-index: 30; inset: auto 0 0; display: flex; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
 body:has(#app-nav:not([hidden])) { --nav: 68px; }
-#app-nav a { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 2px 8px; color: var(--soft); font-size: .8rem; font-weight: 600; }
+#app-nav a { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 2px 8px; color: var(--soft); font-size: min(.8rem, 14px); letter-spacing: 0; font-weight: 600; }
 #app-nav a .ms { width: 2.2em; text-align: center; border-radius: 14px; padding: 3px 0; height: 1.25em; }
 #app-nav a[aria-current] { color: var(--text); }
 #app-nav a[aria-current] .ms { background: var(--tint-strong); color: var(--accent-text); }
@@ -134,7 +134,7 @@ body.focused { --nav: 0px !important; }
   body:has(#app-nav[hidden]) #shell { grid-template: 'top' auto 'main' 1fr / minmax(0, 1fr); }
   body:has(#app-nav:not([hidden])) { --nav: 0px; }
   #app-nav { grid-area: side; position: sticky; top: 0; inset: auto; height: 100dvh; flex-direction: column; gap: 4px; border: 0; background: none; padding: 78px 12px 16px 20px; }
-  #app-nav a { flex: none; flex-direction: row; gap: 14px; padding: 12px 16px; border-radius: 16px; font-size: 1.05rem; }
+  #app-nav a { flex: none; flex-direction: row; gap: 14px; padding: 12px 16px; border-radius: 16px; font-size: 1.05rem; letter-spacing: inherit; }
   #app-nav a .ms { width: 1em; height: 1em; padding: 0; background: none !important; }
   #app-nav a:hover { background: var(--surface-2); }
   #app-nav a[aria-current] { background: var(--tint-strong); }
@@ -226,7 +226,8 @@ html.dark .btn-hero { background: var(--bg); color: var(--text); }
 .goal { display: flex; align-items: center; gap: 16px; padding: 6px 4px; }
 .goal strong, .goal span { display: block; }
 .goal span { color: var(--soft); }
-.ring { width: 56px; height: 56px; flex: none; transform: rotate(-90deg); }
+.mini + :is(.settings-list, .word-list) { margin-top: 0; }
+.ring { overflow: visible; width: 56px; height: 56px; flex: none; transform: rotate(-90deg); }
 .ring circle { fill: none; stroke: var(--line); stroke-width: 9; }
 .ring .ring-on { stroke: var(--sun); stroke-linecap: round; }
 .ring .ring-on[stroke-dasharray^='0.0'] { stroke: none; }
@@ -255,8 +256,8 @@ html.dark .btn-hero { background: var(--bg); color: var(--text); }
 .lang-card, .row-link[style] { --tint-strong: color-mix(in srgb, var(--accent) 20%, var(--surface)); --accent-text: var(--accent); }
 
 /* ---------- Lições ---------- */
-.levels { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 4px 16px; }
-.levels button { flex: 1 0 auto; min-width: 52px; min-height: 46px; padding: 0 14px; border-radius: 23px; font-weight: 700; text-align: center; color: var(--soft); }
+.levels { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 4px 12px; }
+.levels button { flex: 1 0 auto; min-width: 48px; min-height: 46px; padding: 0 12px; border-radius: 23px; font-weight: 700; text-align: center; color: var(--soft); }
 .levels button:hover { background: var(--surface-2); }
 .levels button:is([aria-selected='true'], [aria-pressed='true']) { background: var(--text); color: var(--bg); }
 .level-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; color: var(--soft); }
@@ -347,7 +348,7 @@ html.dark .btn-hero { background: var(--bg); color: var(--text); }
 .type-row .btn { border-radius: 16px; flex: none; }
 
 /* ---------- Conversa ---------- */
-.chatting { height: calc(100dvh - 80px); flex: none; padding-top: 0; overflow: hidden; }
+.chatting { height: calc(100dvh - 80px); flex: none; margin: 0 -16px; padding: 0 16px; overflow: hidden; }
 .chatting > div { flex: 1; min-height: 0; }
 .chat { display: flex; flex-direction: column; height: 100%; }
 .chat-log { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 8px 2px 16px; }
@@ -361,8 +362,8 @@ html.dark .btn-hero { background: var(--bg); color: var(--text); }
 .typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--soft); animation: blink 1s infinite; }
 .typing i:nth-child(2) { animation-delay: .15s; }
 .typing i:nth-child(3) { animation-delay: .3s; }
-.chat-dock { flex: none; max-height: 72%; overflow-y: auto; background: var(--surface); border-radius: 28px 28px 0 0; margin: 0 -16px; padding: 16px 20px max(12px, env(safe-area-inset-bottom)); animation: rise .2s ease-out; }
-.dock-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.chat-dock { flex: none; max-height: 84%; overflow-y: auto; background: var(--surface); border-radius: 28px 28px 0 0; margin: 0 -16px; padding: 16px 20px max(12px, env(safe-area-inset-bottom)); animation: rise .2s ease-out; }
+.dock-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .dock-label { color: var(--soft); font-weight: 600; }
 .seg { display: flex; background: var(--surface-2); border-radius: 22px; }
 .seg button { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 48px; min-height: 44px; padding: 0 12px; border-radius: 22px; color: var(--soft); font-weight: 700; font-size: .95rem; }

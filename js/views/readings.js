@@ -1,10 +1,8 @@
 // PoliGlota Studio — Graded Readings (click-any-word lookup) & False Cognates
-import { LANGS } from '../state.js';
 import { icon, escapeHtml, pageHead, openMagnifier } from '../ui.js';
 import { lookupWord } from '../dictionary.js';
 
 export function renderReadings(container, lang, readings = [], cognates = []) {
-  const lg = LANGS[lang];
   let tab = 'readings';
 
   function clickableText(txt) {
@@ -39,7 +37,7 @@ export function renderReadings(container, lang, readings = [], cognates = []) {
           <div class="card stack-sm">
             <div class="row-between">
               <div class="row">
-                <span class="badge" style="background:${lg.color};color:#fff">${escapeHtml(r.level)}</span>
+                <span class="badge">${escapeHtml(r.level)}</span>
                 <strong>${escapeHtml(r.title)}</strong>
               </div>
               <div class="row">
