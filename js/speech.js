@@ -1,4 +1,5 @@
 // PoliGlota Studio — ouvir (síntese) e falar (reconhecimento), com cancelamento seguro
+import './native.js'; // primeiro: nos celulares, ele põe a voz do sistema no lugar da do navegador
 import { state, getActiveVoiceLang } from './state.js';
 
 const synth = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null;

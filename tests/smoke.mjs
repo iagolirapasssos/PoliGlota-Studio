@@ -92,6 +92,7 @@ for (const lang of ['en', 'fr', 'zh', 'ko']) {
 }
 await visit('#/settings');
 await visit('#/media');
+await visit('#/apps');
 
 // 2. Todas as lições abrem
 let lessons = 0;

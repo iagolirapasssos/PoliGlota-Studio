@@ -3,6 +3,7 @@ import { LANGS, saveState } from '../state.js';
 import { customLessons, saveCustom, deleteCustom, cleanLesson, parsePasted, toPasted, shareCode, readShareCode, LEVELS } from '../content.js';
 import { icon, escapeHtml, pageHead, phrase, openModal, showToast } from '../ui.js';
 import { go } from '../router.js';
+import { publicBase, saveFile } from '../native.js';
 
 const EXAMPLE = {
   en: 'Hi! Are you ready for the science fair? = Oi! Está pronto para a feira de ciências?\nAlmost. My robot needs a new battery. = Quase. Meu robô precisa de uma bateria nova.\n* battery = bateria',
@@ -11,12 +12,7 @@ const EXAMPLE = {
   ko: '준비됐어요? = Junbidwaesseoyo? = Está pronto?\n거의요. = Geouiyo. = Quase.\n* 준비 = junbi = preparação',
 };
 
-function download(name, data) {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
-  const a = Object.assign(document.createElement('a'), { href: url, download: name });
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-}
+const download = (name, data) => saveFile(name, JSON.stringify(data, null, 2)).catch(() => showToast('Não consegui criar o arquivo.', 'err'));
 
 export function renderEditor(root, { lang, id }) {
   const old = id ? customLessons(lang).find((l) => l.id === id) : null;
@@ -79,7 +75,7 @@ export function renderEditor(root, { lang, id }) {
 }
 
 function share(lang, lesson) {
-  const link = `${window.location.href.split('#')[0]}#/${lang}/mine/add/${shareCode(lesson)}`;
+  const link = `${publicBase()}#/${lang}/mine/add/${shareCode(lesson)}`;
   const long = link.length > 6000;
   const box = openModal({
     title: 'Compartilhar lição',
@@ -102,6 +98,7 @@ export function renderImport(root, { lang, code }) {
     <section class="stack narrow">
       ${pageHead({ title: 'Incluir lições', sub: 'De um arquivo do PoliGlota ou de um link que você recebeu', back: `#/${lang}/mine` })}
       <label class="drop" ${code ? 'hidden' : ''}>${icon('upload', 'ms-xl')}<strong>Escolher arquivo</strong><span>Arquivo .json salvo pelo PoliGlota</span><input type="file" accept="application/json,.json"></label>
+      <form class="type-row" ${code ? 'hidden' : ''}><input class="input" name="link" type="url" inputmode="url" placeholder="Ou cole o link da lição" aria-label="Link da lição" /><button class="btn btn-soft">Abrir</button></form>
       <p class="form-error" role="alert" hidden></p>
       <div data-preview></div>
       ${customLessons(lang).length && !code ? `<button type="button" class="link start" data-export>${icon('download', 'ms-sm')} Baixar todas as minhas lições de ${LANGS[lang].name.toLowerCase()}</button>` : ''}
@@ -121,6 +118,12 @@ export function renderImport(root, { lang, code }) {
       go(ids.length === 1 ? `#/${target}/lesson/${ids[0]}` : `#/${target}/mine`);
     });
   }
+  root.querySelector('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const [, l, c] = e.target.elements.link.value.match(/#\/(en|fr|zh|ko)\/mine\/add\/([\w-]+)/) || [];
+    if (c) go(`#/${l}/mine/add/${c}`);
+    else fail('Este link não é de uma lição do PoliGlota.');
+  });
   if (code) {
     try { found = [readShareCode(code)]; preview(); } catch { fail('Este link está incompleto. Peça para enviarem de novo.'); }
   }

@@ -2,6 +2,9 @@
 import { state, saveState, LANGS, todayXP, currentStreak, countLessons } from '../state.js';
 import { loadCourse, nextLesson, reviewDeck, dueCards, mySide, sideOf } from '../content.js';
 import { icon, escapeHtml, ring, LANG_TAG } from '../ui.js';
+import { isApp } from '../native.js';
+
+const appsLink = () => (isApp ? '' : `<a class="link apps-link" href="#/apps">${icon('install_mobile', 'ms-sm')} Baixar o aplicativo</a>`);
 
 const HELLO = { en: 'Hello!', fr: 'Bonjour !', zh: '你好！', ko: '안녕하세요!' };
 
@@ -47,6 +50,7 @@ export async function renderHome(root, route) {
           <span class="row-icon">${icon('style')}</span>
           <span class="grow"><strong>${due ? `Revisar ${due} ${due === 1 ? 'palavra' : 'palavras'}` : 'Revisão em dia'}</strong><span>${due ? 'Leva poucos minutos' : 'Faça uma lição para ganhar palavras novas'}</span></span>${icon('chevron_right')}
         </a>
+        ${appsLink()}
       </div>
     </section>`;
 }
@@ -63,6 +67,7 @@ function renderWelcome(root) {
             <strong>${l.name}</strong>
           </a>`).join('')}
       </div>
+      ${appsLink()}
     </section>`;
   root.querySelectorAll('[data-lang]').forEach((a) => a.addEventListener('click', () => { state.lang = a.dataset.lang; saveState(); }));
 }

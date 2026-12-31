@@ -6,6 +6,7 @@ import { initRadioBar } from './radio.js';
 import { parseRoute } from './router.js';
 import { icon, escapeHtml, initModal, initMagnifier, openMagnifier, openModal, closeAll, showToast, LANG_TAG } from './ui.js';
 import { openA11y } from './a11y.js';
+import { isApp } from './native.js';
 import { sendPending } from './ratings.js';
 
 const VIEWS = {
@@ -21,6 +22,7 @@ const VIEWS = {
   editor: () => import('./views/mine.js').then((m) => m.renderEditor),
   import: () => import('./views/mine.js').then((m) => m.renderImport),
   progress: () => import('./views/progress.js').then((m) => m.renderProgress),
+  apps: () => import('./views/apps.js').then((m) => m.renderApps),
   settings: () => import('./views/settings.js').then((m) => m.renderSettings),
   lab: () => import('./views/lab.js').then((m) => (el, r) => loadShared(`lab_${r.lang}`).then((d) => m.renderLab(el, r.lang, d))),
   readings: () => import('./views/readings.js').then((m) => (el, r) => Promise.all([loadShared('readings'), loadShared('cognates')]).then(([a, b]) => m.renderReadings(el, r.lang, a[r.lang] || [], b[r.lang] || []))),
@@ -31,7 +33,7 @@ const VIEWS = {
 const TITLES = {
   home: 'Início', learn: 'Lições', mine: 'Minhas lições', lesson: 'Lição', talk: 'Conversar', chat: 'Conversa', practice: 'Praticar',
   quiz: 'Treino rápido', flashcards: 'Revisão', editor: 'Criar lição', import: 'Incluir lições', progress: 'Progresso',
-  settings: 'Ajustes', lab: 'Letras e sons', readings: 'Leituras', exams: 'Simulado', dictionary: 'Dicionário', media: 'Rádios e vídeos',
+  settings: 'Ajustes', lab: 'Letras e sons', readings: 'Leituras', exams: 'Simulado', dictionary: 'Dicionário', media: 'Rádios e vídeos', apps: 'Aplicativos',
 };
 const NAV = [
   ['home', '', 'home', 'Início'],
@@ -43,7 +45,7 @@ const NAV = [
 const GROUP = {
   home: 'home', learn: 'learn', lesson: 'learn', editor: 'learn', import: 'learn', mine: 'learn', talk: 'talk', chat: 'talk',
   practice: 'practice', quiz: 'practice', flashcards: 'practice', lab: 'practice', readings: 'practice', exams: 'practice',
-  dictionary: 'practice', media: 'practice', progress: 'progress', settings: 'progress',
+  dictionary: 'practice', media: 'practice', apps: 'progress', progress: 'progress', settings: 'progress',
 };
 const FOCUSED = ['lesson', 'chat', 'quiz', 'flashcards']; // telas sem menu, para não distrair
 
@@ -58,7 +60,7 @@ function drawFrame(route) {
   root.style.setProperty('--accent', LANGS[lang]?.color || 'var(--lang-en)');
   document.body.dataset.view = route.name;
   document.body.classList.toggle('focused', FOCUSED.includes(route.name));
-  document.title = `${TITLES[route.name]}${lang && route.name !== 'settings' ? `, ${LANGS[lang].name}` : ''} | PoliGlota Studio`;
+  document.title = `${TITLES[route.name]}${lang && !['settings', 'apps'].includes(route.name) ? `, ${LANGS[lang].name}` : ''} | PoliGlota Studio`;
   const l = LANGS[lang];
   document.getElementById('app-header').innerHTML = `
     <a class="brand" href="#/${lang || ''}" aria-label="PoliGlota Studio, início"><span class="logo" aria-hidden="true"></span><span class="brand-name">PoliGlota</span></a>
@@ -149,6 +151,6 @@ initRadioBar();
 render();
 sendPending();
 
-if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+if (!isApp && 'serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 }

@@ -1,0 +1,48 @@
+{
+  "name": "poliglota-studio",
+  "productName": "PoliGlota Studio",
+  "version": "5.2.0",
+  "description": "Inglês, francês, mandarim e coreano para quem fala português",
+  "main": "main.cjs",
+  "author": { "name": "Francisco Iago Lira Passos", "email": "iagolirapassos@gmail.com" },
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://iagolirapasssos.github.io/PoliGlota-Studio/",
+  "repository": { "type": "git", "url": "https://github.com/iagolirapasssos/PoliGlota-Studio.git" },
+  "scripts": {
+    "prepare-app": "node ../scripts/build_www.mjs desktop/app",
+    "start": "npm run prepare-app && electron .",
+    "dist": "npm run prepare-app && electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.iagolirapasssos.poliglota",
+    "productName": "PoliGlota Studio",
+    "copyright": "Francisco Iago Lira Passos",
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["main.cjs", "app/**/*", "build/icon.png"],
+    "electronLanguages": ["pt-BR", "pt_BR", "en", "en-US"],
+    "mac": {
+      "category": "public.app-category.education",
+      "artifactName": "PoliGlota-${version}-mac.${ext}",
+      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "hardenedRuntime": false
+    },
+    "win": {
+      "artifactName": "PoliGlota-${version}-windows.${ext}",
+      "target": [{ "target": "nsis", "arch": ["x64"] }]
+    },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "perMachine": false },
+    "linux": {
+      "category": "Education",
+      "artifactName": "PoliGlota-${version}-linux.${ext}",
+      "target": ["AppImage", "deb"],
+      "maintainer": "Francisco Iago Lira Passos <iagolirapassos@gmail.com>"
+    },
+    "deb": { "recommends": ["speech-dispatcher", "speech-dispatcher-espeak-ng"] },
+    "publish": null
+  }
+}

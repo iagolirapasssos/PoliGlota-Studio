@@ -351,6 +351,10 @@ html.dark .btn-hero { background: var(--bg); color: var(--text); }
 .type-row { display: flex; gap: 8px; }
 .type-row .btn { border-radius: 16px; flex: none; }
 
+.app-body { padding: 0 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.apps-link { align-self: center; margin-top: 6px; }
+.welcome .apps-link { margin-top: 20px; }
+
 /* ---------- Notas ---------- */
 .score { color: var(--soft); font-size: .9rem; font-weight: 600; white-space: nowrap; }
 .score:empty { display: none !important; }
