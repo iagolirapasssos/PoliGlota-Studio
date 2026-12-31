@@ -41,7 +41,6 @@ menu_book
 mic
 music_note
 open_in_new
-pause
 play_arrow
 play_circle
 podcasts
@@ -59,6 +58,7 @@ share
 shopping_bag
 slow_motion_video
 sports_esports
+star
 stop
 style
 swap_horiz

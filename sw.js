@@ -1,9 +1,9 @@
 // PoliGlota Studio 5 — guarda o app inteiro para funcionar sem internet
-const VERSION = 'poliglota-5.0.0';
+const VERSION = 'poliglota-5.1.0';
 const ASSETS = [
   './', './index.html', './manifest.json', './favicon.svg', './icon-192.png', './icon-512.png', './css/styles.css',
   './fonts/icons.woff2', './fonts/atkinson.woff2', './fonts/bricolage.woff2',
-  ...['app', 'state', 'content', 'router', 'ui', 'a11y', 'speech', 'compare', 'chat', 'exercise', 'radio', 'dictionary'].map((f) => `./js/${f}.js`),
+  ...['app', 'state', 'content', 'router', 'ui', 'a11y', 'speech', 'compare', 'chat', 'exercise', 'radio', 'dictionary', 'ratings', 'nostr', 'vendor/nostr'].map((f) => `./js/${f}.js`),
   ...['home', 'learn', 'lesson', 'talk', 'practice', 'quiz', 'flashcards', 'mine', 'progress', 'settings', 'lab', 'readings', 'exams', 'dictionary', 'media'].map((f) => `./js/views/${f}.js`),
   ...['en', 'fr', 'zh', 'ko'].flatMap((l) => [`./js/data/${l}.json`, `./js/data/course_${l}.json`, `./js/data/lab_${l}.json`]),
   ...['readings', 'cognates', 'exams', 'media'].map((f) => `./js/data/${f}.json`),

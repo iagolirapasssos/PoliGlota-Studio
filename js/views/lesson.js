@@ -5,6 +5,7 @@ import { say, sayLines, stopSpeaking } from '../speech.js';
 import { makeExercises, runExercises } from '../exercise.js';
 import { mountChat } from '../chat.js';
 import { icon, escapeHtml, phrase, speakBtn, LANG_TAG } from '../ui.js';
+import { lessonKey, rateHtml, wireRate } from '../ratings.js';
 
 const STEPS = { listen: 'Ouvir', words: 'Palavras', drill: 'Treinar', chat: 'Conversar', end: 'Pronto' };
 
@@ -156,11 +157,13 @@ export async function renderLesson(root, route) {
       ${chat?.weak.length ? `
         <h2 class="mini">Vale repetir</h2>
         <ul class="word-list">${chat.weak.slice(0, 3).map((l) => `<li>${speakBtn(l.native)}<div class="grow">${phrase(l, lang)}</div></li>`).join('')}</ul>` : ''}
+      ${lesson.mine ? '' : rateHtml(lessonKey(lang, lesson.id), 'esta lição')}
       <div class="player-foot">
         ${after ? `<a class="btn btn-primary btn-wide" href="#/${lang}/lesson/${after.id}">Próxima: ${escapeHtml(after.title)}</a>` : `<a class="btn btn-primary btn-wide" href="#/${lang}/learn">Ver as lições</a>`}
         <a class="link" href="#/${lang}/talk/${lesson.id}/${mySide(lesson) ? 'a' : 'b'}">Repetir a conversa no papel de ${escapeHtml(lesson.other)}</a>
         <a class="link" href="#/${lang}">Voltar ao início</a>
       </div>`;
+    wireRate(body);
   }
 
   show(0);

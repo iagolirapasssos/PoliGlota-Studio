@@ -38,6 +38,9 @@ const DEFAULT_STATE = {
   chatDone: {}, // { "en:comer-1:0": 92 }, um por papel
   words: {}, // { en: { "coffee": { roman, pt } } } palavras já vistas
   custom: {}, // { en: [lição, ...] } criadas ou importadas
+  ratings: {}, // { "en:l:comer-1": { value, at, sent } } notas dadas neste aparelho
+  ratingsOff: false,
+  raterSeed: '', // segredo que gera as chaves anônimas das notas
   speechRate: 0.95,
   accentEn: 'en-US',
   accentFr: 'fr-FR',

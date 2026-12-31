@@ -3,6 +3,7 @@ import { state, saveState, applyThemeAndScale, exportBackup, importBackup, reset
 import { getVoiceStatus, speakText } from '../speech.js';
 import { a11yHtml, wireA11y } from '../a11y.js';
 import { icon, pageHead, showToast, openModal } from '../ui.js';
+import { sendPending } from '../ratings.js';
 
 const TEST = { en: 'Hello! Nice to meet you.', fr: 'Bonjour ! Enchanté.', zh: '你好！很高兴认识你。', ko: '안녕하세요! 만나서 반가워요.' };
 
@@ -20,6 +21,7 @@ export function renderSettings(root) {
         ${row('Meta por dia', 'Uma lição vale 30 pontos', `<select class="input" data-set="dailyGoal">${opts([[20, '20 pontos'], [40, '40 pontos'], [80, '80 pontos'], [120, '120 pontos']], state.dailyGoal)}</select>`)}
         ${row('Mãos livres', 'O microfone abre sozinho na conversa', `<input type="checkbox" class="switch" data-set="handsFree" ${state.handsFree ? 'checked' : ''}>`)}
         ${row('Pinyin e romanização', 'Pronúncia do chinês e do coreano em letras latinas', `<input type="checkbox" class="switch" data-set="showRoman" ${state.showRoman ? 'checked' : ''}>`)}
+        ${row('Notas das lições', 'Mostra a média e deixa você avaliar. As notas são públicas e anônimas', `<input type="checkbox" class="switch" data-ratings ${state.ratingsOff ? '' : 'checked'}>`)}
         ${row('Tema', '', `<select class="input" data-set="theme">${opts([['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Escuro']], state.theme)}</select>`)}
       </div>
       <h2 class="mini">Voz</h2>
@@ -33,16 +35,17 @@ export function renderSettings(root) {
       <h2 class="mini">Acessibilidade</h2>
       ${a11yHtml()}
       <h2 class="mini">Seus dados</h2>
-      <p class="small">Tudo fica só neste aparelho. Baixe uma cópia para levar a outro.</p>
+      <p class="small">Seu progresso fica só neste aparelho. Só as notas das lições saem daqui, sem nome. Baixe uma cópia para levar a outro.</p>
       <div class="actions">
         <button type="button" class="btn btn-soft" data-export>${icon('download')} Baixar cópia</button>
         <label class="btn btn-soft">${icon('upload')} Abrir cópia<input type="file" accept="application/json,.json" class="sr-only" data-import></label>
         <button type="button" class="btn btn-ghost-err" data-reset>${icon('delete')} Zerar progresso</button>
       </div>
-      <p class="credits small">PoliGlota Studio 5. Dicionário: Free Dictionary API, Wiktionary, Datamuse e MyMemory. Rádios: Radio Browser. Traços: Hanzi Writer.</p>
+      <p class="credits small">PoliGlota Studio 5.1. Notas pela rede Nostr, com a base do Sigilo. Dicionário: Free Dictionary API, Wiktionary, Datamuse e MyMemory. Rádios: Radio Browser. Traços: Hanzi Writer.</p>
     </section>`;
 
   wireA11y(root);
+  root.querySelector('[data-ratings]').addEventListener('change', (e) => { state.ratingsOff = !e.target.checked; saveState(); if (!state.ratingsOff) sendPending(); });
   root.querySelectorAll('[data-set]').forEach((el) => el.addEventListener('change', () => {
     const k = el.dataset.set;
     state[k] = el.type === 'checkbox' ? el.checked : typeof state[k] === 'number' ? Number(el.value) : el.value;
