@@ -5,7 +5,7 @@
   "description": "Inglês, espanhol, francês, mandarim e coreano para quem fala português",
   "main": "main.cjs",
   "author": { "name": "Francisco Iago Lira Passos", "email": "iagolirapassos@gmail.com" },
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "private": true,
   "homepage": "https://iagolirapasssos.github.io/PoliGlota-Studio/",
   "repository": { "type": "git", "url": "https://github.com/iagolirapasssos/PoliGlota-Studio.git" },
