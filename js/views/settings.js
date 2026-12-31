@@ -6,11 +6,11 @@ import { icon, pageHead, showToast, openModal } from '../ui.js';
 import { sendPending } from '../ratings.js';
 import { saveFile } from '../native.js';
 
-const TEST = { en: 'Hello! Nice to meet you.', fr: 'Bonjour ! Enchanté.', zh: '你好！很高兴认识你。', ko: '안녕하세요! 만나서 반가워요.' };
+const TEST = { en: 'Hello! Nice to meet you.', es: '¡Hola! Mucho gusto.', fr: 'Bonjour ! Enchanté.', zh: '你好！很高兴认识你。', ko: '안녕하세요! 만나서 반가워요.' };
 
 export function renderSettings(root) {
   const voices = getVoiceStatus();
-  const missing = [['en', 'inglês'], ['fr', 'francês'], ['zh', 'chinês'], ['ko', 'coreano']].filter(([k]) => !voices[k]).map(([, n]) => n);
+  const missing = [['en', 'inglês'], ['es', 'espanhol'], ['fr', 'francês'], ['zh', 'chinês'], ['ko', 'coreano']].filter(([k]) => !voices[k]).map(([, n]) => n);
   const opts = (list, cur) => list.map(([v, t]) => `<option value="${v}" ${String(cur) === String(v) ? 'selected' : ''}>${t}</option>`).join('');
   const row = (name, sub, control) => `<label class="switch-row"><span><strong>${name}</strong>${sub ? `<small>${sub}</small>` : ''}</span>${control}</label>`;
 
@@ -29,6 +29,7 @@ export function renderSettings(root) {
       <div class="settings-list">
         ${row('Velocidade', '', `<select class="input" data-set="speechRate">${opts([[0.7, 'Devagar'], [0.85, 'Calma'], [0.95, 'Normal'], [1.1, 'Rápida']], state.speechRate)}</select>`)}
         ${row('Inglês', '', `<select class="input" data-set="accentEn">${opts([['en-US', 'Estados Unidos'], ['en-GB', 'Reino Unido']], state.accentEn)}</select>`)}
+        ${row('Espanhol', '', `<select class="input" data-set="accentEs">${opts([['es-MX', 'América Latina'], ['es-ES', 'Espanha']], state.accentEs)}</select>`)}
         ${row('Francês', '', `<select class="input" data-set="accentFr">${opts([['fr-FR', 'França'], ['fr-CA', 'Canadá']], state.accentFr)}</select>`)}
         <div class="switch-row"><span><strong>Testar a voz</strong><small>${missing.length ? `Este aparelho não tem voz em ${missing.join(', ')}. Instale o idioma nas configurações do sistema.` : 'Todas as vozes estão instaladas'}</small></span>
           <span class="chips">${Object.keys(TEST).map((k) => `<button type="button" class="chip" data-test="${k}">${k.toUpperCase()}</button>`).join('')}</span></div>
@@ -43,7 +44,7 @@ export function renderSettings(root) {
         <button type="button" class="btn btn-ghost-err" data-reset>${icon('delete')} Zerar progresso</button>
       </div>
       <p class="small"><a href="#/apps">Aplicativos para computador e celular</a></p>
-      <p class="credits small">PoliGlota Studio 5.2. Notas pela rede Nostr, com a base do Sigilo. Dicionário: Free Dictionary API, Wiktionary, Datamuse e MyMemory. Rádios: Radio Browser. Traços: Hanzi Writer.</p>
+      <p class="credits small">PoliGlota Studio 5.3. Notas pela rede Nostr, com a base do Sigilo. Dicionário: Free Dictionary API, Wiktionary, Datamuse e MyMemory. Rádios: Radio Browser. Traços: Hanzi Writer.</p>
     </section>`;
 
   wireA11y(root);

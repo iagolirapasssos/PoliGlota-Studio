@@ -3,6 +3,7 @@ const STORAGE_KEY = 'poliglota_studio_v4';
 
 export const LANGS = {
   en: { code: 'en', name: 'Inglês', nativeName: 'English', short: 'EN', color: 'var(--lang-en)', bcp47: 'en-US' },
+  es: { code: 'es', name: 'Espanhol', nativeName: 'Español', short: 'ES', color: 'var(--lang-es)', bcp47: 'es-MX' },
   fr: { code: 'fr', name: 'Francês', nativeName: 'Français', short: 'FR', color: 'var(--lang-fr)', bcp47: 'fr-FR' },
   zh: { code: 'zh', name: 'Chinês', nativeName: '中文', short: 'ZH', color: 'var(--lang-zh)', bcp47: 'zh-CN' },
   ko: { code: 'ko', name: 'Coreano', nativeName: '한국어', short: 'KO', color: 'var(--lang-ko)', bcp47: 'ko-KR' },
@@ -36,6 +37,8 @@ const DEFAULT_STATE = {
   handsFree: true,
   lessonsDone: {}, // { "en:comer-1": { best, at } }
   chatDone: {}, // { "en:comer-1:0": 92 }, um por papel
+  poly: { langs: ['en', 'es'] }, // línguas do Poliglota, na ordem de aparecer
+  polyDone: {}, // { "comer-1": { best, langs, at } }
   words: {}, // { en: { "coffee": { roman, pt } } } palavras já vistas
   custom: {}, // { en: [lição, ...] } criadas ou importadas
   ratings: {}, // { "en:l:comer-1": { value, at, sent } } notas dadas neste aparelho
@@ -44,6 +47,7 @@ const DEFAULT_STATE = {
   speechRate: 0.95,
   accentEn: 'en-US',
   accentFr: 'fr-FR',
+  accentEs: 'es-MX',
   xp: 0,
   xpHistory: {},
   streak: 0,
@@ -130,6 +134,7 @@ export function isModuleDone(lang, num) {
 export function getActiveVoiceLang(lang) {
   if (lang === 'en') return state.accentEn || 'en-US';
   if (lang === 'fr') return state.accentFr || 'fr-FR';
+  if (lang === 'es') return state.accentEs || 'es-MX';
   return LANGS[lang]?.bcp47 || 'en-US';
 }
 
@@ -188,6 +193,15 @@ export function learnWords(lang, items) {
   saveState();
 }
 
+/** Lição do Poliglota: as palavras vão para a revisão de cada língua. */
+export function finishPoly(id, langs, items, score) {
+  const already = Boolean(state.polyDone[id]);
+  state.polyDone[id] = { best: Math.max(state.polyDone[id]?.best || 0, score), langs: [...langs], at: Date.now() };
+  for (const l of langs) learnWords(l, items.map((w) => ({ ...w.all[l], pt: w.pt })));
+  addXP(already ? 10 : 15 * langs.length);
+  return !already;
+}
+
 export function recordChat(lang, lesson, role, score) {
   const key = `${lang}:${lesson.id}:${role}`;
   state.chatDone[key] = Math.max(state.chatDone[key] || 0, score);
@@ -242,7 +256,7 @@ export function importBackup(jsonText) {
 /** Zera só o progresso: as lições criadas e as preferências ficam. */
 export function resetProgress() {
   const zero = ['xp', 'xpHistory', 'streak', 'lastActiveDate', 'completedModules', 'srs', 'convDone', 'convBest',
-    'convLast', 'roadmapChecks', 'examBest', 'lessonsDone', 'chatDone', 'words'];
+    'convLast', 'roadmapChecks', 'examBest', 'lessonsDone', 'chatDone', 'polyDone', 'words'];
   for (const k of zero) state[k] = structuredClone(DEFAULT_STATE[k]);
   saveState();
 }

@@ -3,7 +3,7 @@ import { state, LANGS } from '../state.js';
 import { icon, escapeHtml, pageHead, renderPagination } from '../ui.js';
 
 const PAGE_SIZE = 18;
-const CAT = { vocabulario: 'Palavras', conjugacao: 'Verbos', escrita: 'Escrita', fonetica: 'Sons', alfabeto: 'Alfabeto', formacao: 'Formação', caligrafia: 'Caligrafia', silabas: 'Sílabas', pinyin: 'Pinyin', tons: 'Tons', radicais: 'Radicais', hangul: 'Hangul', batchim: 'Batchim' };
+const CAT = { vocabulario: 'Palavras', conjugacao: 'Verbos', escrita: 'Escrita', fonetica: 'Sons', alfabeto: 'Alfabeto', formacao: 'Formação', caligrafia: 'Caligrafia', silabas: 'Sílabas', pinyin: 'Pinyin', tons: 'Tons', radicais: 'Radicais', hangul: 'Hangul', batchim: 'Batchim', falsos: 'Falsos amigos' };
 
 export function renderLab(container, lang, labItems = []) {
   const lg = LANGS[lang];

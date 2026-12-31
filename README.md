@@ -1,6 +1,6 @@
 # PoliGlota Studio
 
-Aprenda **inglês, francês, chinês e coreano** conversando. Grátis, sem cadastro, funciona sem internet e instala como aplicativo.
+Aprenda **inglês, espanhol, francês, chinês e coreano** conversando. Grátis, sem cadastro, funciona sem internet e instala como aplicativo.
 
 Abrir: https://iagolirapasssos.github.io/PoliGlota-Studio/
 
@@ -10,6 +10,7 @@ Abrir: https://iagolirapasssos.github.io/PoliGlota-Studio/
 - **Lição guiada em quatro passos:** ouvir a conversa, aprender as palavras, treinar e conversar.
 - **Conversa em turnos.** O app fala, o microfone abre na sua vez e a conversa segue sozinha. Dá para falar, montar a frase ou digitar, e trocar de papel.
 - **Correção tolerante:** aceita contrações, números falados e pequenas trocas, e mostra só o que faltou.
+- **Poliglota:** escolha de 2 a 5 línguas e estude a mesma conversa em todas ao mesmo tempo, com treinos misturados e uma conversa que troca de língua.
 - **Minhas lições:** crie ou cole suas conversas, abra de um arquivo e compartilhe por link.
 - **Notas:** cada pessoa dá de 1 a 5 estrelas para as lições e os módulos que fez, e todos veem a média. Sem cadastro.
 - **Acessibilidade:** tamanho e espaçamento do texto, alto contraste, uso sem microfone ou sem som, mais tempo para falar, menos movimento, teclado e leitor de tela.

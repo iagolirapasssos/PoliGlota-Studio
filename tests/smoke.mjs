@@ -87,11 +87,11 @@ const { state } = await import('../js/state.js');
 const { loadCourse, mySide, sideOf, shareCode, readShareCode, saveCustom, parsePasted } = await import('../js/content.js');
 await import('../js/app.js');
 await until(() => $('.page'), 'primeira tela');
-assert.equal(app.querySelectorAll('a[href^="#/"]').length >= 4, true, 'a primeira tela oferece os quatro idiomas');
+assert.equal(app.querySelectorAll('a[href^="#/"]').length >= 6, true, 'a primeira tela oferece os idiomas');
 
-// 1. Todas as telas, nos quatro idiomas
+// 1. Todas as telas, em todos os idiomas
 let screens = 0;
-for (const lang of ['en', 'fr', 'zh', 'ko']) {
+for (const lang of ['en', 'es', 'fr', 'zh', 'ko']) {
   for (const p of ['', '/learn', '/talk', '/practice', '/progress', '/mine', '/mine/new', '/mine/add', '/quiz', '/flashcards', '/lab', '/readings', '/exams', '/dictionary', '/m/1', '/roadmap', '/conversation', '/dialogues']) {
     await visit(`#/${lang}${p}`);
     screens++;
@@ -105,7 +105,7 @@ if (files.length !== 6 || files.some((f) => !f.startsWith('https://github.com/ia
 
 // 2. Todas as lições abrem
 let lessons = 0;
-for (const lang of ['en', 'fr', 'zh', 'ko']) {
+for (const lang of ['en', 'es', 'fr', 'zh', 'ko']) {
   const course = await loadCourse(lang);
   assert(course.lessons.length >= 200, `${lang} tem ${course.lessons.length} lições`);
   for (const l of course.lessons) { await visit(`#/${lang}/lesson/${l.id}`); lessons++; }
@@ -155,6 +155,57 @@ assert($('.unit .rating'), 'módulo começado pode receber nota');
 $('.unit .rating input[value="5"]').click();
 await until(() => scoreOf(`en:u:${lesson.unit}`).count === 1, 'nota do módulo');
 await until(() => /5,0 \(1\)/.test($(`[data-score="en:u:${lesson.unit}"]`).textContent), 'média do módulo na tela');
+
+// 3b. Poliglota: escolher as línguas e fazer uma lição inteira, com a conversa trocando de língua
+await visit('#/poly');
+assert.equal(app.querySelectorAll('[data-l][aria-pressed="true"]').length, 2);
+$('[data-n="5"]').click();
+assert.equal(app.querySelectorAll('[data-l][aria-pressed="true"]').length, 5);
+$('[data-n="3"]').click();
+assert.deepEqual(state.poly.langs, ['en', 'es', 'fr']);
+$('[data-l="fr"]').click();
+$('[data-l="ko"]').click();
+assert.deepEqual(state.poly.langs, ['en', 'es', 'ko']);
+const { loadPoly, polyExercises } = await import('../js/views/poly.js');
+const all = ['en', 'es', 'fr', 'zh', 'ko'];
+const poly = await loadPoly(all);
+assert(poly.lessons.length >= 200);
+for (let size = 2; size <= 5; size++) {
+  for (const l of poly.lessons) {
+    for (const ex of polyExercises(l, all.slice(5 - size))) {
+      if (!ex.options) continue;
+      const key = { pick: 'native', which: 'lang' }[ex.kind] || 'pt';
+      const values = ex.options.map((o) => o[key]);
+      assert(values.length >= 2 && new Set(values).size === values.length && values.includes(ex.item[key]), `${l.id} ${ex.kind}: ${values}`);
+    }
+  }
+}
+const pl = poly.lessons[0];
+await visit(`#/poly/${pl.id}`);
+assert.equal(app.querySelectorAll('.poly-row').length, pl.lines.length * 3);
+$('[data-next]').click();
+$('[data-next]').click();
+n = 0;
+while (!$('[data-start]')) {
+  assert(n++ < 40, 'os treinos do Poliglota não terminam');
+  await until(() => $('.exercise') || $('[data-start]'), 'treino do Poliglota');
+  if ($('.option')) $('.option').click();
+  else if ($('.tile')) {
+    while ($('.tiles .tile:not([disabled])')) $('.tiles .tile:not([disabled])').click();
+    $('[data-ok]').click();
+  }
+  await until(() => $('.ex-result:not([hidden]) button'), 'resultado do treino do Poliglota');
+  $('.ex-result button').click();
+}
+$('[data-start]').click();
+voice = () => {
+  const name = $('.dock-label b').textContent;
+  const lang = Object.entries({ en: 'inglês', es: 'espanhol', ko: 'coreano' }).find(([, v]) => v === name)[0];
+  return pl.lines.find((l) => l.pt === $('.dock-pt').textContent).all[lang].native;
+};
+await until(() => $('.avatar.done'), 'fim do Poliglota', 20000);
+assert.equal(state.chatDone[`poly:${pl.id}:1`], 100, 'conversa em três línguas com nota cheia');
+assert(state.polyDone[pl.id] && state.words.ko && state.words.es, 'as palavras entraram na revisão das três línguas');
 
 // 4. Conversa no outro papel, em chinês, montando a frase
 const zh = await loadCourse('zh');

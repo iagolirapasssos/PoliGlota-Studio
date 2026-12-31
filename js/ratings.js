@@ -41,7 +41,7 @@ async function secretFor(key) {
 export function readVote(e) {
   if (e?.kind !== KIND || !Array.isArray(e.tags)) return null;
   const tag = (n) => e.tags.find((t) => t[0] === n)?.[1];
-  const [, key] = String(tag('d') || '').match(/^poliglota-studio:((?:en|fr|zh|ko):[lu]:[\w-]{1,40})$/) || [];
+  const [, key] = String(tag('d') || '').match(/^poliglota-studio:((?:en|es|fr|zh|ko):[lu]:[\w-]{1,40})$/) || [];
   const value = Number(tag('rating'));
   if (!key || !Number.isInteger(value) || value < 0 || value > 5) return null; // 0 = nota retirada
   if (!(e.created_at <= nowSec() + 600)) return null;

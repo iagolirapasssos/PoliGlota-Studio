@@ -51,10 +51,10 @@ export function phrase(item, lang, { pt = true, size = '' } = {}) {
     ${pt ? `<div class="pt">${escapeHtml(item.pt)}</div>` : ''}
   </div>`;
 }
-export const LANG_TAG = { en: 'en', fr: 'fr', zh: 'zh-Hans', ko: 'ko' };
+export const LANG_TAG = { en: 'en', es: 'es', fr: 'fr', zh: 'zh-Hans', ko: 'ko' };
 
-export const speakBtn = (text, label = 'Ouvir') =>
-  `<button type="button" class="icon-btn speak-btn" data-speak="${escapeHtml(text)}" aria-label="${label}: ${escapeHtml(text)}">${icon('volume_up')}</button>`;
+export const speakBtn = (text, label = 'Ouvir', lang = '') =>
+  `<button type="button" class="icon-btn speak-btn" data-speak="${escapeHtml(text)}" ${lang ? `data-lang="${lang}"` : ''} aria-label="${label}: ${escapeHtml(text)}">${icon('volume_up')}</button>`;
 
 export function ring(value, goal, label) {
   const pct = Math.min(1, goal ? value / goal : 0);

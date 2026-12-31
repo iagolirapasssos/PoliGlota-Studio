@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera js/data/course_{en,fr,zh,ko}.json a partir de content/*.txt.
+"""Gera js/data/course_{en,fr,zh,ko,es}.json a partir de content/*.txt.
 
 Uso:  pip install pypinyin && python3 scripts/build_course.py
 
@@ -7,14 +7,14 @@ Formato dos arquivos em content/ (veja content/LEIA-ME.md):
   %A1                                  nível
   #id|Título|ícone|Descrição           unidade
   @Título|Outra pessoa|1 ou 2|Dica     lição (1 = o aluno começa; 2 = a outra pessoa começa)
-  pt|en|fr|zh|ko                       fala (as pessoas se alternam)
-  =pt|en|fr|zh|ko                      palavra-chave
+  pt|en|fr|zh|ko|es                    fala (as pessoas se alternam)
+  =pt|en|fr|zh|ko|es                   palavra-chave
 """
 import json, pathlib, re, sys
 from pypinyin import lazy_pinyin, Style
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-LANGS = ['en', 'fr', 'zh', 'ko']
+LANGS = ['en', 'fr', 'zh', 'ko', 'es']
 
 # ---------- Coreano: romanização revisada, com as ligações de som mais comuns ----------
 INI = ['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h']
@@ -114,7 +114,7 @@ def parse():
                 unit['lessons'].append(lesson)
             else:
                 cells = body if head == '=' else line.split('|')
-                assert len(cells) == 5 and all(c.strip() for c in cells), where
+                assert len(cells) == 6 and all(c.strip() for c in cells), where
                 lesson['vocab' if head == '=' else 'lines'].append([c.strip() for c in cells])
     return units
 
