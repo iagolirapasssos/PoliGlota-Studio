@@ -4,6 +4,7 @@ import { getVoiceStatus, speakText } from '../speech.js';
 import { a11yHtml, wireA11y } from '../a11y.js';
 import { icon, pageHead, showToast, openModal } from '../ui.js';
 import { sendPending } from '../ratings.js';
+import { saveFile } from '../native.js';
 
 const TEST = { en: 'Hello! Nice to meet you.', fr: 'Bonjour ! Enchanté.', zh: '你好！很高兴认识你。', ko: '안녕하세요! 만나서 반가워요.' };
 
@@ -41,7 +42,8 @@ export function renderSettings(root) {
         <label class="btn btn-soft">${icon('upload')} Abrir cópia<input type="file" accept="application/json,.json" class="sr-only" data-import></label>
         <button type="button" class="btn btn-ghost-err" data-reset>${icon('delete')} Zerar progresso</button>
       </div>
-      <p class="credits small">PoliGlota Studio 5.1. Notas pela rede Nostr, com a base do Sigilo. Dicionário: Free Dictionary API, Wiktionary, Datamuse e MyMemory. Rádios: Radio Browser. Traços: Hanzi Writer.</p>
+      <p class="small"><a href="#/apps">Aplicativos para computador e celular</a></p>
+      <p class="credits small">PoliGlota Studio 5.2. Notas pela rede Nostr, com a base do Sigilo. Dicionário: Free Dictionary API, Wiktionary, Datamuse e MyMemory. Rádios: Radio Browser. Traços: Hanzi Writer.</p>
     </section>`;
 
   wireA11y(root);
@@ -56,9 +58,7 @@ export function renderSettings(root) {
     if (!speakText(TEST[b.dataset.test], b.dataset.test)) showToast('Este navegador não fala textos em voz alta.', 'warn');
   }));
   root.querySelector('[data-export]').addEventListener('click', () => {
-    const url = URL.createObjectURL(new Blob([exportBackup()], { type: 'application/json' }));
-    Object.assign(document.createElement('a'), { href: url, download: `poliglota-${dayKey()}.json` }).click();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    saveFile(`poliglota-${dayKey()}.json`, exportBackup()).catch(() => showToast('Não consegui criar o arquivo.', 'err'));
   });
   root.querySelector('[data-import]').addEventListener('change', async (e) => {
     const file = e.target.files[0];

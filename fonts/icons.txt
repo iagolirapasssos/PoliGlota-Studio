@@ -1,5 +1,6 @@
 accessibility_new
 add
+android
 arrow_back
 article
 auto_stories
@@ -14,6 +15,7 @@ chevron_right
 close
 cloud_off
 delete
+desktop_windows
 devices
 diversity_3
 download
@@ -33,6 +35,7 @@ home
 insights
 install_mobile
 keyboard
+laptop_mac
 lightbulb
 link
 local_fire_department
@@ -41,6 +44,7 @@ menu_book
 mic
 music_note
 open_in_new
+phone_iphone
 play_arrow
 play_circle
 podcasts
@@ -62,6 +66,7 @@ star
 stop
 style
 swap_horiz
+terminal
 translate
 upload
 videocam

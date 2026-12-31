@@ -1,3 +1,8 @@
+node_modules/
+www/
+desktop/app/
+desktop/release/
+*.p12
 # Logs
 logs
 *.log

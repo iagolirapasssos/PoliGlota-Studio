@@ -1,4 +1,5 @@
 // PoliGlota Studio — ouvir (síntese) e falar (reconhecimento), com cancelamento seguro
+import './native.js'; // primeiro: nos celulares, ele põe a voz do sistema no lugar da do navegador
 import { state, getActiveVoiceLang } from './state.js';
 
 const synth = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null;
@@ -14,13 +15,17 @@ function rank(v) {
   if (/natural|neural|premium|enhanced|siri/i.test(v.name)) s += 4;
   if (/google/i.test(v.name)) s += 3;
   if (/compact|espeak|eloquence/i.test(v.name)) s -= 3;
+  if (/\+/.test(v.name)) s -= 1; // variações do espeak, no Linux
+  if (/latn|pinyin|-x-/i.test(v.lang)) s -= 6; // leem letras latinas ou outro sotaque
   return s;
 }
+
+// O Linux chama o mandarim de "cmn".
+const norm = (l) => String(l || '').toLowerCase().replaceAll('_', '-').replace(/^cmn/, 'zh');
 
 /** Até duas vozes diferentes do idioma, da melhor para a pior: uma para cada pessoa da conversa. */
 function voicePair(bcp47) {
   const all = voices.length ? voices : refresh();
-  const norm = (l) => String(l || '').toLowerCase().replace('_', '-');
   const want = norm(bcp47);
   let list = all.filter((v) => norm(v.lang) === want);
   if (!list.length) list = all.filter((v) => norm(v.lang).startsWith(want.split('-')[0]));
@@ -30,7 +35,7 @@ function voicePair(bcp47) {
 
 export function getVoiceStatus() {
   const all = refresh();
-  const has = (p) => all.some((v) => String(v.lang).toLowerCase().startsWith(p));
+  const has = (p) => all.some((v) => norm(v.lang).startsWith(p));
   return { supported: Boolean(synth), total: all.length, en: has('en'), zh: has('zh'), ko: has('ko'), fr: has('fr') };
 }
 

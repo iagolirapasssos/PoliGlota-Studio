@@ -11,6 +11,7 @@ export function parseRoute(hash = window.location.hash) {
   });
   const [first, second, third, fourth] = parts;
   if (first === 'settings') return { name: 'settings' };
+  if (first === 'apps') return { name: 'apps' };
   if (first === 'media') return { name: 'media' };
   if (!first || !Object.hasOwn(LANGS, first)) return { name: 'home', lang: state.lang };
   const lang = first;

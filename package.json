@@ -1,15 +1,25 @@
 {
   "name": "poliglota-studio",
-  "version": "5.1.0",
+  "version": "5.2.0",
   "private": true,
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "www": "node scripts/build_www.mjs",
     "check": "node scripts/check.mjs",
-    "test": "node scripts/check.mjs && node tests/ratings.mjs && node tests/smoke.mjs"
+    "test": "node scripts/check.mjs && node tests/ratings.mjs && node tests/native.mjs && node tests/smoke.mjs"
   },
   "devDependencies": {
+    "@capacitor-community/speech-recognition": "^9.0.0",
+    "@capacitor-community/text-to-speech": "^9.0.1",
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/share": "^9.0.3",
     "esbuild": "^0.28.2",
+    "hanzi-writer": "^3.7.3",
     "jsdom": "^26.1.0",
     "nostr-tools": "^2.27.0",
     "ws": "^8.23.4"

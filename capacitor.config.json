@@ -1,0 +1,8 @@
+{
+  "appId": "io.github.iagolirapasssos.poliglota",
+  "appName": "PoliGlota Studio",
+  "webDir": "www",
+  "server": { "androidScheme": "https", "iosScheme": "https" },
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false },
+  "ios": { "contentInset": "never" }
+}

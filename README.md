@@ -19,6 +19,22 @@ O progresso fica só no aparelho. As notas são a exceção: são públicas e an
 
 A conversa por voz usa o reconhecimento do navegador, que funciona melhor no Chrome e no Edge e costuma precisar de internet. Sem ele, as outras formas de responder continuam disponíveis.
 
+## Aplicativos
+
+Windows, Linux, Mac e Android em https://iagolirapasssos.github.io/PoliGlota-Studio/#/apps. No iPhone, o app se instala pelo Safari. São as mesmas telas do site, com a voz do próprio aparelho.
+
+| Pasta | O que é |
+| --- | --- |
+| `android/`, `ios/` | projetos do Capacitor 9 (`npm run www && npx cap sync`, com Node 24) |
+| `desktop/` | Electron (`cd desktop && npm install && npm start`) |
+| `js/native.js` | liga a voz e o microfone do celular ao app |
+
+Os aplicativos são assinados por Francisco Iago Lira Passos. A assinatura é criada uma vez, com `scripts/criar-assinatura.sh`, e fica só no computador dele e nos segredos do repositório.
+
+Para lançar uma versão nova: `npm version minor` e push na `main`. O workflow `apps.yml` monta, assina, cria a tag e publica o lançamento, e a página de download passa a mostrar os arquivos novos. Sem a assinatura nos segredos, ele monta só para teste e não lança nada.
+
+O certificado é próprio, não comprado. Por isso o Windows e o Mac mostram um aviso na primeira abertura, e o arquivo do iPhone só instala depois de assinado com uma conta de desenvolvedor da Apple. Nos aplicativos de computador não há reconhecimento de voz, porque o do Chrome depende de um serviço do Google.
+
 ## Acrescentar lições ao curso
 
 O conteúdo fica em `content/*.txt`, com o formato explicado em [content/LEIA-ME.md](content/LEIA-ME.md).
